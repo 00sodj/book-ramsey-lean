@@ -1,0 +1,32 @@
+SHA-256  293BEB23D048FC0E4214B6CE32158FB9E9A31424DC0620743DD0B0D6B9B12635  Book267.lean
+Mathlib  fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lake env lean -j1 -DwarningAsError=true -o Book267.olean Book267.lean
+def Book.Contains : {V : Type} → (V → V → Bool) → Bool → ℕ → Prop :=
+fun {V} c t k => ∃ x y, x ≠ y ∧ c x y = t ∧ ∃ f, ∀ (i : Fin k), f i ≠ x ∧ f i ≠ y ∧ c x (f i) = t ∧ c y (f i) = t
+def Book.Forces : ℕ → ℕ → ℕ → Prop :=
+fun N a b =>
+  ∀ (c : Fin N → Fin N → Bool), (∀ (x y : Fin N), c x y = c y x) → Book.Contains c false a ∨ Book.Contains c true b
+def Book.IsBookRamsey : ℕ → ℕ → ℕ → Prop :=
+fun a b N => Book.Forces N a b ∧ ∀ m < N, ¬Book.Forces m a b
+Book.gap_two_upper (n : ℕ) (hn : 3 ≤ n) (he : n ≠ 6) : Book.Forces (4 * n - 3) (n - 2) n
+'Book.gap_two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Book.Propus.Triple.exact_value {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {a c d : G → ℤ}
+  (h : Book.Propus.Triple a c d) (hp : 0 < Fintype.card G) :
+  Book.IsBookRamsey (2 * Fintype.card G - 1) (2 * Fintype.card G + 1) (8 * Fintype.card G + 1)
+'Book.Propus.Triple.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Book.Propus.Case267.checked : Book.Propus.Triple Book.Propus.Case267.a Book.Propus.Case267.c Book.Propus.Case267.d
+'Book.Propus.Case267.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Book.value_265_267 : Book.IsBookRamsey 265 267 1065
+'Book.value_265_267' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+python check_graphs.py --only-267
+R(B265, B267) >= 1065
+  red : 282226 edges, max 264 < 265, pages -> edges {0: 266, 264: 281960}
+  blue: 283290 edges, max 266 < 267, pages -> edges {2: 266, 266: 283024}
+  Verified all 565516 unordered pairs.
+The 1064-vertex colouring passed. The upper bound is proved in Lean.
+Python exit status 0
+lake env leanchecker -v Book267 (with project directory on LEAN_PATH)
+replaying Book267
+leanchecker exit status 0

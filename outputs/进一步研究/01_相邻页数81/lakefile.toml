@@ -1,0 +1,14 @@
+name = "Book81"
+version = "1.0.0"
+defaultTargets = ["Book81", "Book81Rows"]
+
+[[lean_lib]]
+name = "Book81"
+
+[[lean_lib]]
+name = "Book81Rows"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>书图 Ramsey 数 · 成果总览</title>
+<style>
+:root{--ink:#192f3b;--sub:#49626d;--teal:#00675d;--pale:#e7f4ef;--rule:#cfdfdd;--red:#a63238}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:16px/1.72 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{width:min(calc(100% - 40px),1024px);margin:32px auto;background:white;padding:38px clamp(22px,5vw,64px) 30px;border:1px solid #dde6e2;border-radius:12px}
+header,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 24px}
+header{padding:0 0 15px;border-bottom:1px solid var(--rule);color:var(--teal);font-weight:700}
+header span:last-child,footer{font-size:13px;color:var(--sub);font-weight:400}
+h1,h2,p,ul{margin:0}
+h1{font-size:clamp(26px,3.3vw,38px);line-height:1.3;letter-spacing:.01em}
+h2{font-size:21px;line-height:1.4;margin:30px 0 11px}
+.hero{display:grid;grid-template-columns:1fr 190px;gap:24px;align-items:center;margin:28px 0 21px}
+.eq{font-family:Cambria,"Times New Roman",serif;font-size:clamp(30px,4vw,44px);line-height:1.42;color:var(--teal);margin:7px 0 5px;font-weight:600}
+sub,sup{line-height:0}
+figcaption{font-size:12px;text-align:center;color:var(--sub)}
+figure{margin:0}svg{width:100%;display:block}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#284ba2}
+a:focus-visible{outline:3px solid #ab7514;outline-offset:3px}
+nav a{border:1px solid var(--rule);border-radius:8px;font-weight:700;padding:13px 15px;line-height:1.55;text-decoration:none}
+nav a:first-child{background:var(--teal);border-color:var(--teal);color:white}
+nav a:hover{box-shadow:0 0 0 2px var(--teal)}
+nav small{display:block;font-weight:400;font-size:13px;margin-top:4px}
+.note{font-size:14px;color:var(--sub)}
+.notice{border-left:4px solid var(--teal);background:var(--pale);padding:13px 18px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;text-align:left}
+th{background:#edf5f2;color:var(--teal);font-size:14px;font-weight:700}
+td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--rule)}
+td:first-child{width:21%;font-weight:700}td:last-child{width:32%}
+code,pre{font-family:Consolas,"Courier New",monospace;font-size:14px;overflow-wrap:anywhere}
+pre{line-height:1.6;white-space:pre-wrap;padding:14px;background:#f0f5f4;margin:10px 0}
+ul{padding-left:1.3em}li{margin:6px 0}
+li::marker{color:var(--teal)}
+.red{color:var(--red)}.blue{color:#225895}
+details{margin:14px 0;border:1px solid var(--rule);padding:11px 15px;border-radius:6px}
+summary{color:var(--teal);cursor:pointer;font-weight:700}
+details p{margin-top:9px}
+footer{border-top:1px solid var(--rule);margin-top:24px;padding-top:13px}
+@media(max-width:760px){header{font-size:15px}nav a,.hero div{min-width:0}table{table-layout:fixed}main{width:100%;margin:0;border:0;border-radius:0;padding:22px 19px}.hero{grid-template-columns:1fr;gap:0}.hero figure{display:none}nav{grid-template-columns:1fr;gap:8px}nav a{padding:10px 14px}nav small{margin-top:1px}td,th{padding:10px 7px}td:last-child,th:last-child{display:none}th:first-child,td:first-child{width:30%}}
+@media print{body{background:white;font-size:10pt}main{width:100%;border:0;padding:0;margin:0}header{padding-bottom:8px}.hero{margin:14px 0;grid-template-columns:1fr 145px}.eq{font-size:26pt}h1{font-size:20pt}h2{font-size:14pt;margin:14px 0 7px}nav a,nav a:first-child{color:var(--teal);background:white}nav a{padding:6px 9px}td,th,.note,code{font-size:9pt}td,th{padding:5px 6px}details{display:none}tr,li,.notice{break-inside:avoid}.notice{padding:6px 10px;margin:8px 0}footer{margin-top:12px}}
+</style>
+</head>
+<body><main>
+<header><span>组合数学　/　Lean 形式化证明</span><span>2026 年 12 月 29 日整理</span></header>
+<div class="hero">
+<div>
+<h1>书图 Ramsey 数研究小结</h1>
+<div class="eq"><i>R</i>(<i>B</i><sub>265</sub>, <i>B</i><sub>267</sub>) = 1065</div>
+<p>书图 <i>B</i><sub>k</sub> 由共用一条边的 <i>k</i> 个三角形组成。在 1065 个顶点的完全图中，把每条边任意染成红色或蓝色，必有<span class="red">红色 265 页书</span>或<span class="blue">蓝色 267 页书</span>。少一个顶点就能同时避开两者。</p>
+</div>
+<figure>
+<svg viewBox="0 0 200 153" role="img" aria-label="五个三角形共用底部的粗线边">
+<g fill="none" stroke="#69a49b" stroke-width="1.8" stroke-linejoin="round">
+<path d="M42 129 12 71 158 129 M42 129 46 29 158 129 M42 129 100 13 158 129 M42 129 154 29 158 129 M42 129 188 71 158 129"/>
+</g><path d="M42 129 H158" stroke="#0a605b" stroke-width="6"/>
+<g fill="#00675d" stroke="white" stroke-width="1.6"><circle cx="42" cy="129" r="8"/><circle cx="158" cy="129" r="8"/><circle cx="12" cy="71" r="6"/><circle cx="46" cy="29" r="6"/><circle cx="100" cy="13" r="6"/><circle cx="154" cy="29" r="6"/><circle cx="188" cy="71" r="6"/></g>
+</svg><figcaption>五页书示意图，粗线为书脊</figcaption>
+</figure>
+</div>
+<nav aria-label="主要文件">
+<a href="BookRamsey.pdf#page=23">阅读中文报告 <small>共 31 页，单题详见第 23–24 页</small></a>
+<a href="Book267.lean">查看单题证明 <small>Book267.lean · 第 863 行是结论</small></a>
+<a href="BookRamsey-Lean.zip">保存完整复现包 <small>含源码、依赖清单、证书与日志</small></a>
+</nav>
+<h2>证明是怎样完成的</h2>
+<ul>
+<li><strong>证明上界。</strong>在 Lean 中重证 Dai 与 Lin 的一般上界，代入 <i>n</i> = 267 得到 1065。<a href="BookRamsey.pdf#page=4">查看计数与迹的证明</a></li>
+<li><strong>构造下界。</strong>搜索得到三条长度为 133 的序列。Lean 检查所有循环位移，再由通用定理把它们转成 1064 个顶点的染色。<a href="核验记录/red_265_267_odd.csv">查看红色邻接矩阵</a></li>
+<li><strong>独立计数。</strong>Python 对 565,516 条边逐条取同色邻居的交集。红边最多有 264 个红色公共邻点，蓝边最多有 266 个蓝色公共邻点，两者都比目标少 1。</li>
+</ul>
+<h2>还证明了哪些结论</h2>
+<table><thead><tr><th>问题</th><th>已证明的范围</th><th>Lean 声明（省略 Book.）</th></tr></thead><tbody>
+<tr><td>相差两页的书图</td><td>3 ≤ <i>n</i> ≤ 63 时，<i>R</i>(<i>B</i><sub>n−2</sub>, <i>B</i><sub>n</sub>) = 4<i>n</i>−3，唯一例外是 <i>R</i>(<i>B</i><sub>4</sub>, <i>B</i><sub>6</sub>) = 22。</td><td><code>gap_two_through_63</code></td></tr>
+<tr><td>奇数参数</td><td>3 到 267 的每个奇数都得到 4<i>n</i>−3。另有单独证明 <i>R</i>(<i>B</i><sub>267</sub>, <i>B</i><sub>269</sub>) = 1073。</td><td><code>gap_two_odd_through_267</code><br><code>value_267_269</code></td></tr>
+<tr><td>偶数实例</td><td><i>R</i>(<i>B</i><sub>64</sub>, <i>B</i><sub>66</sub>) = 261。这是 <i>n</i> = 66 的结论，本项目未解决 <i>n</i> = 64。</td><td><code>value_64_66</code></td></tr>
+<tr><td>二部宿主</td><td>2 ≤ <i>n</i> ≤ 161 时，<i>b</i>(<i>K</i><sub>2,n</sub>, <i>K</i><sub>2,n</sub>) = 4<i>n</i>−3。这里的数值指宿主完全二部图每一侧的顶点数。</td><td><code>Bip.through_161</code></td></tr>
+<tr><td>三个数同时相等</td><td>无论指定奇数还是偶数，都有任意大的 <i>n</i>，使书图以及两种宿主中的 <i>K</i><sub>2,n</sub> Ramsey 数同时等于 4<i>n</i>−3。例如 <i>n</i> = 96 时均为 381，<i>n</i> = 333 时均为 1329。</td><td><code>triple_parity</code><br><a href="BookRamsey.pdf#page=18">偶数构造</a> · <a href="BookRamsey.pdf#page=22">奇数构造</a></td></tr>
+</tbody></table>
+<p class="notice"><strong>结论边界</strong>　本项目证明了若干具体实例、区间和无穷族，尚未解决相邻页数的 Wesley 猜想。<i>n</i> = 59、103、183 的相邻页数例已有公开构造。Lean 验证定理的正确性，不能判定学术首创性。</p>
+<h2>核验依据与文件位置</h2>
+<p>单题版与<a href="BookRamsey.lean">完整源码</a>均在 Lean 4.36.0 下通过严格编译与 <code>leanchecker</code> 内核重放。所列公理依赖仅涉及 <code>propext</code>、<code>Classical.choice</code> 和 <code>Quot.sound</code>。本次整理核对了文件校验值，并从复现包重新运行 Python 图检查。Lean 结果见原始运行日志。</p>
+<p style="margin-top:8px"><a href="核验记录/verification267.txt">单题核验日志</a>　<a href="核验记录/verification.txt">完整核验日志</a>　<a href="核验记录/SHA256SUMS.txt">文件校验值</a></p>
+<details><summary>如何单独复查 1065 这个结论</summary>
+<p>解压复现包，在含有 <code>lakefile.toml</code> 的目录运行下列命令。需要 Git、elan 和 Python 3.9 或更高版本。首次获取依赖需要联网。</p>
+<pre>lake exe cache get Book267.lean
+lake env lean -j1 -DwarningAsError=true -o Book267.olean Book267.lean
+python check_graphs.py --only-267</pre>
+<p>Lean 应显示 <code>Book.value_265_267 : Book.IsBookRamsey 265 267 1065</code>。如需在 PowerShell 中重放已编译的单题证明，接着运行</p>
+<pre>$env:LEAN_PATH = (Get-Location).Path
+lake env leanchecker -v Book267</pre>
+<p class="note">完整项目的命令见压缩包内的 README.md。两个 Lean 文件各自包含相同定义，请分开编译。</p>
+</details>
+<footer><span>原交付文件保留在 outputs。研究过程文件按七类归入 work / 归档。</span><span>离线索引 · 与同目录文件一起使用</span></footer>
+</main></body>
+</html>

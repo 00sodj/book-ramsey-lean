@@ -1,0 +1,65 @@
+Lean 4.36.0
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+Book151.lean   SHA-256 4f5b74b5be78803cc0173cbc55789a1b99ca2a898ad17cad7219b51aa8047f57
+lean -j1 -DwarningAsError=true -o Book151.olean Book151.lean
+Book.Contains {V : Type} (c : V → V → Bool) (t : Bool) (k : ℕ) : Prop
+Book.Forces (N a b : ℕ) : Prop
+Book.IsBookRamsey (a b N : ℕ) : Prop
+Book.MarkedHadamard.solve {T : Type} [Fintype T] {H : Book.MarkedHadamard.Index T → Book.MarkedHadamard.Index T → ℤ}
+  (h : Book.MarkedHadamard.Marked H) {n : ℕ} (size : Fintype.card T + 2 = 4 * n) :
+  Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.GoodBlocks.checked76 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words76)
+Book.Kiyasu.projective_swap {F : Type} [Field F] [Fintype F] [DecidableEq F] {c : F} (hq : Fintype.card F % 4 = 1)
+  (hc : (quadraticChar F) c = -1) : Book.Kiyasu.Swap Book.Kiyasu.projective (Book.Kiyasu.reverse c) Book.Kiyasu.scale
+Book.Kiyasu.hadamard {T : Type} [Fintype T] [DecidableEq T] {S M N : T → T → ℤ} (h : Book.BipSkew.Core S)
+  (a : Book.Kiyasu.Split M N) : Book.Barrier.Hadamard (Book.Kiyasu.matrix S M N)
+Book.Kiyasu.marked {T : Type} [Fintype T] [DecidableEq T] {S M N : T → T → ℤ} (h : Book.BipSkew.Core S)
+  (a : Book.Kiyasu.Split M N) (x : Book.Kiyasu.Index T) (n₀ : x ≠ Sum.inl 0) (n₂ : x ≠ Sum.inl 2) :
+  Book.Kiyasu.matrix S M N x x = Book.Kiyasu.matrix S M N x (Sum.inl 0) * Book.Kiyasu.matrix S M N x (Sum.inl 2)
+Book.Kiyasu.prime_power {X : Type} [Fintype X] {S : X → X → ℤ} (h : Book.BipSkew.Conference S) (p e : ℕ)
+  (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) (size : 2 * Fintype.card X = p ^ e + 3) :
+  Book.IsBookRamsey (p ^ e + 1) (p ^ e + 2) (4 * p ^ e + 7)
+Book.value_150_151 : Book.IsBookRamsey 150 151 603
+'Book.consecutive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.MarkedHadamard.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Kiyasu.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_150_151' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+leanchecker -v Book151
+replaying Book151
+leanchecker exit status 0
+
+Book151Rows.lean   SHA-256 910180431dccc189a8338baad138726b2a845b058bda89810e5de075147abd7f
+lean -j1 -DwarningAsError=true -o Book151Rows.olean Book151Rows.lean
+Book.Contains {V : Type} (c : V → V → Bool) (t : Bool) (k : ℕ) : Prop
+Book.Forces (N a b : ℕ) : Prop
+Book.IsBookRamsey (a b N : ℕ) : Prop
+Book.Direct.verify {N n : ℕ} (order : N + 2 = 4 * n) (w : Fin N → ℕ) (small : N < 65535)
+  (size : ∀ (i : Fin N), w i >>> (16 * N) = 0) (bin : ∀ (i j : Fin N), Book.Direct.digit (w i) ↑j ≤ 1)
+  (diag : ∀ (i : Fin N), Book.Direct.digit (w i) ↑i = 0)
+  (symm : ∀ (i j : Fin N), Book.Direct.digit (w i) ↑j = Book.Direct.digit (w j) ↑i)
+  (wt : ∀ (i : Fin N), 2 * (w i % 65535) + 2 = N)
+  (dist : ∀ (i j : Fin N), i ≠ j → N + 4 * Book.Direct.digit (w i) ↑j ≤ 2 * ((w i ^^^ w j) % 65535) + 2) :
+  Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.Direct151.exact : Book.IsBookRamsey 150 151 603
+'Book.consecutive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Direct.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Direct151.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+leanchecker -v Book151Rows
+replaying Book151Rows
+leanchecker exit status 0
+
+python -B check.py --graph-only
+Vertices 602 undirected edges 180901
+Red degrees [300] pages -> edges {148: 22575, 149: 67725}
+Blue degrees [301] pages -> edges {149: 22575, 150: 68026}
+Adjacency SHA-256 467f46b981f3f5d6d078aa94be8a121e488018ff85fbb5d56db6b10de70887ba
+Vertices 2408 undirected edges 2898028
+Red degrees [1202, 1203] pages -> edges {598: 180600, 600: 1267210}
+Blue degrees [1204, 1205] pages -> edges {600: 180600, 602: 1269618}
+Adjacency SHA-256 effb2542a5bd8e6cdbc9dd4e577919f2ccb93ca16c891927914105ab2b8fec43
+16 skew seeds, 7 small blocks, 602 Lean rows, adjacency text and both graph6 files agree.
+Python exit status 0

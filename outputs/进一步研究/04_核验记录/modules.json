@@ -1,0 +1,1210 @@
+{
+  "BookRamsey": {
+    "sha256": "dc106c8c22982d6049c0f0bf0a5dbb58592632dbcc25833cf07543f851a6884d",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "BookRamsey.txt",
+    "axiom_reports": 379,
+    "replay": "replaying BookRamsey"
+  },
+  "BookTwins": {
+    "sha256": "7c311241ec09f10f747b61b73dbfc962400154ba576cc6928e26be5dae99d248",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTwins"
+  },
+  "BookRanges": {
+    "sha256": "caad705640542a14d8273ba35c065573fb0ec01f083073ff6f07e82712657225",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookRanges"
+  },
+  "BookTiles": {
+    "sha256": "5774a49fb2fb7c7ff6b2befbeac9b90cb63b57dc65cfa67f9bf5c8869c19007d",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTiles"
+  },
+  "BookOrdinary": {
+    "sha256": "3e43e78f88537ca05600a35364fbdd65a55c69518367b3e17586298b04b26514",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookOrdinary"
+  },
+  "BookGS": {
+    "sha256": "cb283e2f4a81bd870c405ee1437a05dc4e3fd02cc71d9b399281534393d06684",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookGS"
+  },
+  "BookBipartite": {
+    "sha256": "49d43c1115906174080efd5d4d236bad765b13df7a828f875a0235910416841a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipartite"
+  },
+  "BookMarked": {
+    "sha256": "9f5c220161afc77713250b4f32f56d5552055092804a6d6ec11c2c4f5258e57b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookMarked"
+  },
+  "BookComplementary": {
+    "sha256": "f5a66926b2e931e79f08f031af0abbca137bcc80de3dc0d4a5aee7d96cf4666d",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookComplementary"
+  },
+  "BookObstruction": {
+    "sha256": "70378beadb6ecabd5a26321d9a5af659cb98b3e58cd8dd2e21133f52d926a3af",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookObstruction"
+  },
+  "BookMore": {
+    "sha256": "6a7da2b7b830081c935ad371e1c5ae8fe39e00a7a78850fe898c187a62d2e386",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookMore"
+  },
+  "BookSaturation": {
+    "sha256": "e68be9aacfc3f5b558b7dddfc581cc14366bd6ed13c998132a5cfc3ddb466f12",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookSaturation"
+  },
+  "BookAdjacent": {
+    "sha256": "587df4850437560929ef1019973ae9c75467f2801838afddaf6d6bed20f3d099",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookAdjacent"
+  },
+  "BookGolay": {
+    "sha256": "1c2f709a6843f3a9f34605312e2ccac93ff4995976ae103d3e627847b7d3dc2a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookGolay"
+  },
+  "BookPropagation": {
+    "sha256": "507db34eb3704ba3a91fd99bbf6ef28b5df0141e30c090bd0b5b8b9059e1730f",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPropagation"
+  },
+  "BookDoubling": {
+    "sha256": "1fae3e5a5a5f3732ab217e11af92480e989322c89eb52415106d84146919f22a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookDoubling"
+  },
+  "BookSymmetry": {
+    "sha256": "b24bbb29c7dab2e580aba89733882c22450cdcd81484d7734bc1eb45c7ef3ef2",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookSymmetry"
+  },
+  "BookHigher": {
+    "sha256": "2eadcb7ededb7946924b71d7aa3e5c8c401bba0d29f1319141355563c8a4f65d",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookHigher"
+  },
+  "BookKiyasu": {
+    "sha256": "d1f93bc4a460dff05a0fa4a54270227456b5fd8a695afd9332a6cfe3b06db43b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookKiyasu"
+  },
+  "BookFactorFive": {
+    "sha256": "27ab307978b5b2328022fcb22946c0794bc9ed48764903d7671e0c78711b1717",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookFactorFive"
+  },
+  "BookExtendedTiles": {
+    "sha256": "a553eb501dea5872d4cb5f740612d2c3a6471e604b454017011ac591af81ed52",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookExtendedTiles"
+  },
+  "BookDoubleField": {
+    "sha256": "bd07441f386d80680867055ab441f01281904ff279e3be36cdf00abf51de9f53",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookDoubleField"
+  },
+  "BookNine": {
+    "sha256": "d2f389ac4c42875a3af8371595731d1b1b2227953a8a205addbd20faba471602",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookNine"
+  },
+  "BookTenTiles": {
+    "sha256": "06964ac7a29f5cf6312ec4e7c25f39f5cd4549b7c595fe1587b6ee7f3bd53501",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTenTiles"
+  },
+  "BookNinePlus": {
+    "sha256": "9b4a808b158aa5500b2104fba9292435dc54711d136edf96a8f8590ba418a860",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookNinePlus"
+  },
+  "BookPrimeCycles": {
+    "sha256": "dc9169d44bbd2fef8cd52284d8f88000829776bcbc6efdf569f5c3376cfdb073",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPrimeCycles"
+  },
+  "BookTransitive": {
+    "sha256": "48188d3b97dc171df6245e061ccbf2e88495213556b3c61f62202394f605bcfe",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTransitive"
+  },
+  "BookRigidity": {
+    "sha256": "ffcb9a30ff6a2d777996870ca339c893dcc3598c425993e9984c726837015d28",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookRigidity"
+  },
+  "BookBipOdd": {
+    "sha256": "2954e92ca0c1b2a26512039ea806f053439cc81ba13af286cdd2eeaf247d63bf",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipOdd"
+  },
+  "BookTileSeeds": {
+    "sha256": "75f05c5e506e585c8968cd9049dfc952831663244028a8eedf6a1f9195bb9a86",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTileSeeds"
+  },
+  "BookSmallRanges": {
+    "sha256": "45a7bb24e781ab5505c896748e2dbbee7b92e0a5dbb317146b4e2cab90e04942",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookSmallRanges"
+  },
+  "BookGraph405": {
+    "sha256": "3bc96861c4766497a9b56cf74c1ec0d5735ef1591c2006dbc61aa141609ddeff",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookGraph405"
+  },
+  "BookKiyasuSquares": {
+    "sha256": "109e252a9caad96afa5d463828703e09b7569fc7a22e5f47860b361ba2d167db",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookKiyasuSquares"
+  },
+  "BookTernary": {
+    "sha256": "a426aede799a9615fd697af5db7a012d1f3fb6dbb17c2406f127d9cb146cdf1a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTernary"
+  },
+  "BookEightResults": {
+    "sha256": "198ff82f7038b301f6ca8177c7b756049b1a3850f671e3248d217554601fff8d",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookEightResults"
+  },
+  "BookAutomorphisms": {
+    "sha256": "a9c42a2cbfa82ddb09c3edb16fbd0dfa3c4c844e9ad54c89f92021899ffde540",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookAutomorphisms"
+  },
+  "BookOrbitBounds": {
+    "sha256": "b3c23f0e83e412f3cbb81c038194253fa0fedcdb48fd8ac0efa15379f214d421",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookOrbitBounds"
+  },
+  "BookPlaneSigns": {
+    "sha256": "d4ac061b7f63b614605774c70f1a42c8d04f3f2ac81e9667b21ba4295428cc6c",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPlaneSigns"
+  },
+  "BookPlaneOrder": {
+    "sha256": "82383398dee70961bd2925dfe27d5d55b9dd05413b580fa8639b9450be4ff22a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPlaneOrder"
+  },
+  "BookTwistedLayers": {
+    "sha256": "276fd8e352e0fb62d2a5fe132f4cb269f4c52390d0e30cccf9a49b9d1ffe3c60",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTwistedLayers"
+  },
+  "BookCentralizer": {
+    "sha256": "6df8fc38bdbfc8bd9570d3aef7f9fe1e6c71a801963d7f4466a8fd935bfa9fd6",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookCentralizer"
+  },
+  "BookNormal": {
+    "sha256": "37e7d802caa4b631a8cca9021aa7581303a733536e095c6dc47f647a5d1aff83",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookNormal"
+  },
+  "BookSeven": {
+    "sha256": "a1195d02974e668c219a2aa73e61353210484efaa2a0f1f6b368f5c8ea692e51",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookSeven"
+  },
+  "BookQuartet": {
+    "sha256": "48d5676cb0985b15374e6926f60e7d743d6dd39bf6c00b011c16b307b4606acf",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookQuartet"
+  },
+  "BookSplitNorm": {
+    "sha256": "d79c13395b22e859d39309cedee5a25c6c8409185a595d655626a2b149e88536",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookSplitNorm"
+  },
+  "BookSixth": {
+    "sha256": "307b71f965b29afa89a5b84e5feda72a6a3838308edd48acdf4550a5004ffebb",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookSixth"
+  },
+  "BookQuadruple": {
+    "sha256": "596f82c972e5aa2e0bba6e701d46f2aa4258e8a421459c4e5587b71ef28b5704",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookQuadruple"
+  },
+  "BookPerfect": {
+    "sha256": "b3a823e3b4ae546d12bdc33e8807e13eb654f830ed544ae3fcacfa47edc2b0d1",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPerfect"
+  },
+  "BookQuasi": {
+    "sha256": "bfbaa86c7c40084ccc6dc5ee1e2e9fc1ffcbcc52860b641d45f479cb84b4e5ca",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookQuasi"
+  },
+  "BookPrimeCounting": {
+    "sha256": "c0ee88f5d84c04ad95c952deb19a63de9f0a475f437ec0a49f0b48bcc62e826b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPrimeCounting"
+  },
+  "BookWalsh427": {
+    "sha256": "63424dbc4bb24ac42818c42ec1f39ce10f14360d261b4ed6e31c041156e726d2",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWalsh427"
+  },
+  "BookShortOrbit": {
+    "sha256": "95388055fa6f9a76e004161b32fcd6dcf3176a749e2e12c01ac3aacbe2ea97c7",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookShortOrbit"
+  },
+  "BookPeriods": {
+    "sha256": "596e2c18490d2933362cb5215510f36276b33bbeedd2b421f84a559b63999f7d",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPeriods"
+  },
+  "BookVariance": {
+    "sha256": "acc4dc14711239cb924b045d6985980542b145b9eba678be88824b7e516c7b5a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookVariance"
+  },
+  "BookOffset": {
+    "sha256": "f8682db4b9ddc7406d987eeb0e89e4aeaebe08b10b0cf62716d598050901d86e",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookOffset"
+  },
+  "BookTransitive261": {
+    "sha256": "fb5c82df10f529d2e904e60a2b5595ab8f10c9fde2ba69602381ba722408a47b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTransitive261"
+  },
+  "BookRows58": {
+    "sha256": "ab6222df024f1fc04efd2ecc8609c5bec5667da37286293bee4d5e2ade2c432c",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookRows58"
+  },
+  "BookAdjacentInterval": {
+    "sha256": "0bebfe083c05ebeac54d1517c5c35908928dba7083175b905d89cfdf1b6a4b08",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookAdjacentInterval"
+  },
+  "BookCorner": {
+    "sha256": "5880c14c4ac0a0718ec4f4a76269dd93b2ef0aca86a46d251dc2ccdc5fb8075f",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookCorner"
+  },
+  "BookPolarity": {
+    "sha256": "4ad4627cb1ee871bbe57c505f0ae6cc29d4b78c19a61efd51c2d65da0798d6da",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPolarity"
+  },
+  "BookBip298": {
+    "sha256": "f950d5851d3856ad16331ffa9a59831a259428dee9bb2933eaa78e86955f5954",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBip298"
+  },
+  "BookPageParity": {
+    "sha256": "90a86e987c0341649ff56c2449e4d5bc37de540b8fcf252ec3e3211d6ad3276d",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPageParity"
+  },
+  "BookFourPrime": {
+    "sha256": "94f9b6fe5da9aab62a836f14df858524de567c30aa50ac1f832c3356008c6261",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookFourPrime"
+  },
+  "BookCutTrace": {
+    "sha256": "60da465d3d2960454e3bad8db2709009dc7fa4d0b841580b56f5e5cd87d32c2c",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookCutTrace"
+  },
+  "BookDeleted": {
+    "sha256": "66772ec2aaf1ce7d5910846afeb98692de7c472de06e5f1a698dbfe2e62f90ee",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookDeleted"
+  },
+  "BookTileDouble": {
+    "sha256": "0cd056db1519abb6958f62807a0248e8f347e47a74ce63123b643399c96d4e5b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTileDouble"
+  },
+  "BookDoubleKiyasu": {
+    "sha256": "53aaec51981f39b08c6a2835778ab2660006090d36d55b7c069f94d6d7cc2aa6",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookDoubleKiyasu"
+  },
+  "BookRows78": {
+    "sha256": "1762789b4a6008390d779c10030be46f0cbf9031736c54e0d897cfbf25e2cb1f",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookRows78"
+  },
+  "BookCyclicDouble": {
+    "sha256": "d2c992bcb93d2c652b117f18b587443ba55330fc138270dd1ae4e1414c032f8c",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookCyclicDouble"
+  },
+  "BookRows94": {
+    "sha256": "d7957de26d7336eba2a8b2abcd7f92c479b4f81d742a59a25892470332db6ad0",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookRows94"
+  },
+  "BookPageAction": {
+    "sha256": "eb289a704f840579431327a0ab5bac84c008984a2546580aa0c57a731b6f6394",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPageAction"
+  },
+  "BookPageSolvable": {
+    "sha256": "8521959f8be3d5f7b526da762c6128542ee5820ca8a85da9c74476843270240f",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPageSolvable"
+  },
+  "BookCyclic134": {
+    "sha256": "21e67982ee0abe077e72d086f728ca3037660fbdd71fcccb4517d5d677714f65",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookCyclic134"
+  },
+  "BookRows134": {
+    "sha256": "6f4545db32ac0f71a4e47c5623fd8f72047656c3b05f66adcaf40af703137e80",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookRows134"
+  },
+  "BookPageNormal": {
+    "sha256": "fc9e71335a3f3df0c927b5e803ad02b4fc53f90483e399bae642a8e4f86c0f83",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPageNormal"
+  },
+  "BookPaleyRange": {
+    "sha256": "e3b97e50187a813d4ccfae90758fa95b61936ac943e12a4e905c964cb0669a5b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPaleyRange"
+  },
+  "BookPreserveBlue": {
+    "sha256": "12147346cd2c9591386c93d0f243d545fa867a878eb7927978cf33dcc0d54299",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPreserveBlue"
+  },
+  "BookTripleLabels": {
+    "sha256": "16d851ddae6b68fb1137c205d3125ea415dc0c279cbe8e5f0c23831807d5bb47",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTripleLabels"
+  },
+  "BookEvenBeyond": {
+    "sha256": "a17906ff4fd28efe42e1e1d6df513be3411a11e42542db9f6875b02fbc00341e",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookEvenBeyond"
+  },
+  "BookQuarticPair": {
+    "sha256": "be07e2362ff0724b5548a09533d1391d729d6eb4eb5949dd92e2579e9bdf4e6a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookQuarticPair"
+  },
+  "BookPacked306": {
+    "sha256": "05ba9175bd50b78054047a6942348baf5edc956f059abeb7c1a3a61edbf5ebcb",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPacked306"
+  },
+  "BookPageMix": {
+    "sha256": "c64a8d2c7acd85f705752dc73ec04b2218d238f5246cb6d149913cf46d09ab00",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPageMix"
+  },
+  "BookPageCentre": {
+    "sha256": "4962672a638e53bfd7817386a6425c6c96aa2535428a5949fd1b56891131d987",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPageCentre"
+  },
+  "BookPageQuasi": {
+    "sha256": "9226db7e51bacfe628ca17da44a4808e2e083f2d0cc31b18ed98560ba7d88673",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPageQuasi"
+  },
+  "BookBipRange333": {
+    "sha256": "5c19c0158129ae341870389424d12dbe2a14243c01f5db4edf9231961dd2fbc2",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipRange333"
+  },
+  "BookOdd5545": {
+    "sha256": "a5a8c35da57097f32028c36204c971c3853434ec2ed698cdd91692bca1c2113b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookOdd5545"
+  },
+  "BookBipBorder": {
+    "sha256": "54ac4fdcd2ea7c06063ac2f8763abf456909dbb6649bee4ee2154de9f71ff91c",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipBorder"
+  },
+  "BookPageSimple": {
+    "sha256": "3973e7f651a73431dfdd41fcc212c20adb4662a57401ee4fe5695da2dcfe91ce",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPageSimple"
+  },
+  "BookBipRange335": {
+    "sha256": "043093636201dc30df81bccd93c14d522ce80e5acac089514d9f3d9e18404038",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipRange335"
+  },
+  "BookBipRange377": {
+    "sha256": "70554f1fbe1c5be8c227374dd99433cbd03e98efa1510beb642ee4f93928743b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipRange377"
+  },
+  "BookIncidences": {
+    "sha256": "c626d881a375f406130ccfe45eb6ad405ab0145e229beb62f54845d5e15d14d2",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookIncidences"
+  },
+  "BookConferenceEdits": {
+    "sha256": "711d587b6278018360d2337d6dc8ed65713ff85f253f55eb3eefbcf776377df5",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookConferenceEdits"
+  },
+  "BookConferenceCosts": {
+    "sha256": "8c3debad9c57b3d47f58cfebb0e50d8878db92f796f921c2bb3558e3f6e6cb7e",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookConferenceCosts"
+  },
+  "BookBipParity": {
+    "sha256": "985a6c1104b63ebc6a44105a8d0ccd539c8b56e883eeb2dbdaa47c47e64a9b8f",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipParity"
+  },
+  "BookTrim": {
+    "sha256": "4d82260d5a225599fad470edd6b9e6510d71be76b8bcd36a499fecba798a289c",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTrim"
+  },
+  "BookCharDegree": {
+    "sha256": "9d41135e619cdc4a39cf075ab8d09b371a7ed262aa83f055c7d96d649898655e",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookCharDegree"
+  },
+  "BookTrimMore": {
+    "sha256": "54790407aaf7a075b6f2f95b83e2e5ae7f0ac6dec1556ae12dfc22e96b12ad49",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTrimMore"
+  },
+  "BookWave71": {
+    "sha256": "dd87b6639fe0593bc9441df70ef5f93782d3ab9fc61b62a7950a531c2972d98d",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWave71"
+  },
+  "BookWaveLower": {
+    "sha256": "9d296fdcd9ad118c3821bd2d0af4e12fad78e5152e4313cce2ebb4760012b390",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveLower"
+  },
+  "BookBip302Data": {
+    "sha256": "5ff7a2690fb88d9651ce99a6bec06f0e9aef32702dece52038950f0bed652163",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBip302Data"
+  },
+  "BookBip302Gram": {
+    "sha256": "2978f567350db3517f5d30013a2ee0a4302140b112d256a73213f0a958c1497b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBip302Gram"
+  },
+  "BookBip302": {
+    "sha256": "7fdb24c95ed2d139f90762a9dc4b6149dea18c3d5f2aff202215268d851a4c1d",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBip302"
+  },
+  "BookDegree": {
+    "sha256": "22819eabbaf0deec91a09f53525022a80f9f4b48ffc34bc607a3d2b738c51cc9",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookDegree"
+  },
+  "BookDistance": {
+    "sha256": "ad7111dd044bab106d339d97d3de7fbfa8d08e113043db0ad391424ab978459a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookDistance"
+  },
+  "BookWaveControl": {
+    "sha256": "37df668f04c52e30f98954f7a7fea5a6d4b401950aa2ed88a11a96699ca9f5c7",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveControl"
+  },
+  "BookWaveSplit": {
+    "sha256": "67e2f39a595033e69461f87b653b540af1ed9fc43a30fcd240b52d4c6f16450a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveSplit"
+  },
+  "BookBipQuartic": {
+    "sha256": "f4ac4dc05a4f90fe053eb0976f0851f4d30a10de37b31523a36a4b49a3b3bf0c",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipQuartic"
+  },
+  "BookBipThirteen": {
+    "sha256": "3b25d5af65850e3c7b5bcec98c4773a6491891f2e6ef0ded2320833d2defed26",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipThirteen"
+  },
+  "BookBipLabel": {
+    "sha256": "b41884bdc648e41fad4fa4acdb2588beed901e6c33c55944484b75c307757907",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipLabel"
+  },
+  "BookBip386": {
+    "sha256": "050ec7db7a27886058738d5e5b4cef9ccc2c1a0df98fd4ffb3c21fa8561686fc",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBip386"
+  },
+  "BookWaveRoots": {
+    "sha256": "9728c08c4342bd64d4639c637aebb0b6a224a115f392755889329e4f7c21a60d",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveRoots"
+  },
+  "BookWaveMoments": {
+    "sha256": "fd8d3ab598ac32f198c367b878f1cdf863880e27177af05a0097b404fcc4a476",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveMoments"
+  },
+  "BookWaveSpecial": {
+    "sha256": "4e1da8257691168d64154dca527e91ef6d41f8a33bab5573e2ad04e270e48667",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveSpecial"
+  },
+  "BookBipSeventeen": {
+    "sha256": "82473c905bc0de2bae9c2525dc41fbe38faf3fb77c6278b83c7db31376a4d652",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipSeventeen"
+  },
+  "BookWaveFibre": {
+    "sha256": "4e940b20cbb390aac57de88cb30aa9beb063d5ea8397d57dc8a1f8db4b303ec0",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveFibre"
+  },
+  "BookWaveProjection": {
+    "sha256": "41ffbb608b2e7032737d96b29955e8f01fb3c463d981963991f77789c855f36f",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveProjection"
+  },
+  "BookSymmetric652": {
+    "sha256": "1202568359cbde3aa8ebd3eb9c0b3d28c9be17d70fea5051e31cbbdc3c0d0a9e",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookSymmetric652"
+  },
+  "BookOrdinaryPairs": {
+    "sha256": "5d54cffd7f6a034172f0bcfd068a9537df324a21c440bbd430fbbdbeb74a8c3a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookOrdinaryPairs"
+  },
+  "BookWaveCases": {
+    "sha256": "144d14542cdca1b981fbae0bb9ca0ee0f033eb8ac3caaf7919b02cc5fed37f81",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveCases"
+  },
+  "BookWaveHeavy": {
+    "sha256": "f9ae921545b2d2b12dbed5b44e51d37e83f32ad21b9dca9104a2ba96dc2cfa4b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveHeavy"
+  },
+  "BookWaveCut": {
+    "sha256": "79b7b566fdab86cf0e1e2e89be03d1faad0b728988eac517cd881f07342d6138",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookWaveCut"
+  },
+  "BookTransitive284": {
+    "sha256": "38a0da0b584b0b397bd515ebd0faec9b562456988250834eea5932680f247ea7",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookTransitive284"
+  },
+  "BookBipGrid": {
+    "sha256": "e6f7b38d69187e926d6321bafe78ad0ef6076cf9e4dc8a66ae84d8aa425410b2",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBipGrid"
+  },
+  "BookBip446": {
+    "sha256": "6ff8baa3583bcddc99259be853e3720704344087af3161acede4abe56610f635",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBip446"
+  },
+  "BookBip452": {
+    "sha256": "61b116d3331414fee40bd86c80ebfbbb627587b7a56e928c566dbb3b0ce75bf1",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBip452"
+  },
+  "BookOrders": {
+    "sha256": "07169655c69dfdc4069312ac9fefb7d3880dd435cff05626908fd59966b7d3a0",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookOrders"
+  },
+  "BookBip472": {
+    "sha256": "1e46f64b5b318cdae4b88094a971a2b066e36c4deca07859506cc4cc35a12107",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBip472"
+  },
+  "BookCommon": {
+    "sha256": "37297402b4ec7dc198d05ae6942dda505a9bc743f8dee621d5dc1a70b92efc31",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookCommon"
+  },
+  "BookGapRows78": {
+    "sha256": "83437fd460cfbd95c4266536dfd5a27e7b7adf47690450a0fff0067fa981615f",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookGapRows78"
+  },
+  "BookGapGrid78": {
+    "sha256": "1292c2ce48ab2865eb65b0d15fb55d1c9b897f309a41535001be031e450d53d9",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookGapGrid78"
+  },
+  "BookOrderSeeds": {
+    "sha256": "910f3d7252a1c3f0fa495dad41434d6b350736b7386d253e7ffb15775b31933c",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookOrderSeeds"
+  },
+  "BookPacketBoard": {
+    "sha256": "7170b56e404f03f447f384eb9c4f15563d608b6a3f8f3f826f694715140e56db",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPacketBoard"
+  },
+  "BookBip490Data": {
+    "sha256": "bed34d14754fbe0c14eca1694a8472f4de4489e9fdc5c8dcaa8ceaae67876e54",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBip490Data"
+  },
+  "BookBip490": {
+    "sha256": "ba1c6c16420c1cfc688668233008badbd407113c5515cac35e775a20b9e75bdb",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBip490"
+  },
+  "BookBalanceWalk": {
+    "sha256": "6ca4b20e15471dad6fabf1fd6c8343da0302a6a3f3cf0c2d8acb1b3226e4b42f",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBalanceWalk"
+  },
+  "BookBalance": {
+    "sha256": "b56013c822029d281db673e1c6510a596ee67862eb40a425da862231d69b4f2f",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBalance"
+  },
+  "BookPaired": {
+    "sha256": "b62fe0e31b78a9d695f9f5d6aca0a9bf7ff5d0c083835bcf10238deb88418c13",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPaired"
+  },
+  "BookPairedField": {
+    "sha256": "aee810743d501ff1e22ddc88a1de71a036dc4c95c819861c0cafb62c9088787b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPairedField"
+  },
+  "BookPairedOrders": {
+    "sha256": "0542e017502c038fb366008e243060d86d71e4bb1ba89cad82e55248ec86153a",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookPairedOrders"
+  },
+  "BookOrderRange": {
+    "sha256": "89703883fad146e5f70ffeb416cb06f8f7e0d574249c9724c935d6286ebf2a25",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookOrderRange"
+  },
+  "BookBalanceTrace": {
+    "sha256": "69c742ee013e033a57367f483456e459382c396fefc5047b1d3b619cfdd093a8",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBalanceTrace"
+  },
+  "BookBalanceLimit": {
+    "sha256": "582d0f6fb1eaea3d588cc0dd40b9c5eab24e57401d7069092e2f83bc4544e070",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookBalanceLimit"
+  },
+  "BookMotion": {
+    "sha256": "18877d03aaeb8e4046d9fa3205378caaea009ed48a2109bd179accc25f2f459b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookMotion"
+  },
+  "BookMotion254": {
+    "sha256": "6152d0b0b1a5f2b14043dc7dde658f03428791fe10cf531daf09901e3ed3eaa3",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookMotion254"
+  },
+  "BookMotion284": {
+    "sha256": "2acc560531b1575ffb6f956663df0ee09a4ba4d679b8447be02e5c32116612b9",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookMotion284"
+  },
+  "BookMotionOrders": {
+    "sha256": "0a58f8fd597d52fb839138d67287dccb008b0b6e2700dcbe355ae1928eca6c9b",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookMotionOrders"
+  },
+  "BookMotionSharp": {
+    "sha256": "d0c2c652dca769fb8a1e6f0ae2a2e16652cc99a9bd586e522234cc20765d2b0e",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookMotionSharp"
+  },
+  "BookOpposite": {
+    "sha256": "7ba5b2645846ec17c1b50527332225949a666d8ace54c8674e55b806600129b0",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookOpposite"
+  },
+  "BookAdjacent64": {
+    "sha256": "705f127f91ff05eddd8b8c3a967d650a9c3a8de94b9b61cae6282cd3179d1274",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookAdjacent64"
+  },
+  "BookGap72": {
+    "sha256": "b1033f2cfccee02ddad8be692b8706c63c44c0d744b2a0ec52d7d8cf0957bac5",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "",
+    "axiom_reports": 0,
+    "replay": "replaying BookGap72"
+  },
+  "BookFurther": {
+    "sha256": "abf3d815b9249905f392b12444189837ee2a4d10f5c8aaddbc982c5eaa536828",
+    "lean": 0,
+    "leanchecker": 0,
+    "output": "BookFurther.txt",
+    "axiom_reports": 1095,
+    "replay": "replaying BookFurther"
+  }
+}

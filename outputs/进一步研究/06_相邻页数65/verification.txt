@@ -1,0 +1,53 @@
+Lean 4.36.0
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+Book65.lean   SHA-256 b28d8140f14787613fcb23bd932a49ca7ba2867ec43435842fe63b03dbb2c6d3
+lean -j1 -DwarningAsError=true -o Book65.olean Book65.lean
+Book.Contains {V : Type} (c : V → V → Bool) (t : Bool) (k : ℕ) : Prop
+Book.Forces (N a b : ℕ) : Prop
+Book.IsBookRamsey (a b N : ℕ) : Prop
+Book.Kiyasu.Pair.consecutive {G : Type} [Fintype G] [DecidableEq G] {U V : G × Book.Kiyasu.L → G × Book.Kiyasu.L → ℤ}
+  (h : Book.Kiyasu.Pair U V) {n : ℕ} (size : 2 * Fintype.card G + 1 = n) : Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.value_64_65 : Book.IsBookRamsey 64 65 259
+'Book.consecutive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Kiyasu.Ternary.Case65.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Kiyasu.Pair.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Kiyasu.Pair.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_64_65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+leanchecker -v Book65
+replaying Book65
+leanchecker exit status 0
+
+Book65Rows.lean   SHA-256 b36eed500e8452067c7427968a9df2710f4bfdd522cc443ff765ffb63fe893cb
+lean -j1 -DwarningAsError=true -o Book65Rows.olean Book65Rows.lean
+Book.Contains {V : Type} (c : V → V → Bool) (t : Bool) (k : ℕ) : Prop
+Book.Forces (N a b : ℕ) : Prop
+Book.IsBookRamsey (a b N : ℕ) : Prop
+Book.Direct.verify {N n : ℕ} (order : N + 2 = 4 * n) (w : Fin N → ℕ) (small : N < 65535)
+  (size : ∀ (i : Fin N), w i >>> (16 * N) = 0) (bin : ∀ (i j : Fin N), Book.Direct.digit (w i) ↑j ≤ 1)
+  (diag : ∀ (i : Fin N), Book.Direct.digit (w i) ↑i = 0)
+  (symm : ∀ (i j : Fin N), Book.Direct.digit (w i) ↑j = Book.Direct.digit (w j) ↑i)
+  (wt : ∀ (i : Fin N), 2 * (w i % 65535) + 2 = N)
+  (dist : ∀ (i j : Fin N), i ≠ j → N + 4 * Book.Direct.digit (w i) ↑j ≤ 2 * ((w i ^^^ w j) % 65535) + 2) :
+  Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.Direct65.exact : Book.IsBookRamsey 64 65 259
+'Book.consecutive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Direct.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Direct65.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+leanchecker -v Book65Rows
+replaying Book65Rows
+leanchecker exit status 0
+
+python -B check.py --graph-only
+Vertices 258 undirected edges 33153
+Red degrees [128] pages -> edges {62: 4128, 63: 12384}
+Blue degrees [129] pages -> edges {63: 4128, 64: 12513}
+Adjacency SHA-256 9e9fe8d0b31c656412e0d04b7a90cca1e06b522e04ad14f16cce90c67948fe73
+Vertices 1032 undirected edges 531996
+Red degrees [514, 515] pages -> edges {254: 33024, 256: 232458}
+Blue degrees [516, 517] pages -> edges {256: 33024, 258: 233490}
+Adjacency SHA-256 f6a0427f7da8a8450c1570f22b09999c40a677bd32a9788018a60fc7fc9caf3e
+6 ternary words, 7 small blocks, 258 Lean rows, adjacency text and both graph6 files agree.
+Python exit status 0

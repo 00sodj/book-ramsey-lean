@@ -1,0 +1,461 @@
+name = "BookFurther"
+version = "1.0.0"
+defaultTargets = ["BookFurther"]
+
+[[lean_lib]]
+name = "BookRamsey"
+
+[[lean_lib]]
+name = "BookTwins"
+
+[[lean_lib]]
+name = "BookRanges"
+
+[[lean_lib]]
+name = "BookTiles"
+
+[[lean_lib]]
+name = "BookOrdinary"
+
+[[lean_lib]]
+name = "BookGS"
+
+[[lean_lib]]
+name = "BookBipartite"
+
+[[lean_lib]]
+name = "BookMarked"
+
+[[lean_lib]]
+name = "BookComplementary"
+
+[[lean_lib]]
+name = "BookObstruction"
+
+[[lean_lib]]
+name = "BookMore"
+
+[[lean_lib]]
+name = "BookSaturation"
+
+[[lean_lib]]
+name = "BookAdjacent"
+
+[[lean_lib]]
+name = "BookGolay"
+
+[[lean_lib]]
+name = "BookPropagation"
+
+[[lean_lib]]
+name = "BookDoubling"
+
+[[lean_lib]]
+name = "BookSymmetry"
+
+[[lean_lib]]
+name = "BookHigher"
+
+[[lean_lib]]
+name = "BookKiyasu"
+
+[[lean_lib]]
+name = "BookFactorFive"
+
+[[lean_lib]]
+name = "BookExtendedTiles"
+
+[[lean_lib]]
+name = "BookDoubleField"
+
+[[lean_lib]]
+name = "BookNine"
+
+[[lean_lib]]
+name = "BookTenTiles"
+
+[[lean_lib]]
+name = "BookNinePlus"
+
+[[lean_lib]]
+name = "BookPrimeCycles"
+
+[[lean_lib]]
+name = "BookTransitive"
+
+[[lean_lib]]
+name = "BookRigidity"
+
+[[lean_lib]]
+name = "BookBipOdd"
+
+[[lean_lib]]
+name = "BookTileSeeds"
+
+[[lean_lib]]
+name = "BookSmallRanges"
+
+[[lean_lib]]
+name = "BookGraph405"
+
+[[lean_lib]]
+name = "BookKiyasuSquares"
+
+[[lean_lib]]
+name = "BookTernary"
+
+[[lean_lib]]
+name = "BookEightResults"
+
+[[lean_lib]]
+name = "BookAutomorphisms"
+
+[[lean_lib]]
+name = "BookOrbitBounds"
+
+[[lean_lib]]
+name = "BookPlaneSigns"
+
+[[lean_lib]]
+name = "BookPlaneOrder"
+
+[[lean_lib]]
+name = "BookTwistedLayers"
+
+[[lean_lib]]
+name = "BookCentralizer"
+
+[[lean_lib]]
+name = "BookNormal"
+
+[[lean_lib]]
+name = "BookSeven"
+
+[[lean_lib]]
+name = "BookQuartet"
+
+[[lean_lib]]
+name = "BookSplitNorm"
+
+[[lean_lib]]
+name = "BookSixth"
+
+[[lean_lib]]
+name = "BookQuadruple"
+
+[[lean_lib]]
+name = "BookPerfect"
+
+[[lean_lib]]
+name = "BookQuasi"
+
+[[lean_lib]]
+name = "BookPrimeCounting"
+
+[[lean_lib]]
+name = "BookWalsh427"
+
+[[lean_lib]]
+name = "BookShortOrbit"
+
+[[lean_lib]]
+name = "BookPeriods"
+
+[[lean_lib]]
+name = "BookVariance"
+
+[[lean_lib]]
+name = "BookOffset"
+
+[[lean_lib]]
+name = "BookTransitive261"
+
+[[lean_lib]]
+name = "BookRows58"
+
+[[lean_lib]]
+name = "BookAdjacentInterval"
+
+[[lean_lib]]
+name = "BookCorner"
+
+[[lean_lib]]
+name = "BookPolarity"
+
+[[lean_lib]]
+name = "BookBip298"
+
+[[lean_lib]]
+name = "BookPageParity"
+
+[[lean_lib]]
+name = "BookFourPrime"
+
+[[lean_lib]]
+name = "BookCutTrace"
+
+[[lean_lib]]
+name = "BookDeleted"
+
+[[lean_lib]]
+name = "BookTileDouble"
+
+[[lean_lib]]
+name = "BookDoubleKiyasu"
+
+[[lean_lib]]
+name = "BookRows78"
+
+[[lean_lib]]
+name = "BookCyclicDouble"
+
+[[lean_lib]]
+name = "BookRows94"
+
+[[lean_lib]]
+name = "BookPageAction"
+
+[[lean_lib]]
+name = "BookPageSolvable"
+
+[[lean_lib]]
+name = "BookCyclic134"
+
+[[lean_lib]]
+name = "BookRows134"
+
+[[lean_lib]]
+name = "BookPageNormal"
+
+[[lean_lib]]
+name = "BookPaleyRange"
+
+[[lean_lib]]
+name = "BookPreserveBlue"
+
+[[lean_lib]]
+name = "BookTripleLabels"
+
+[[lean_lib]]
+name = "BookEvenBeyond"
+
+[[lean_lib]]
+name = "BookQuarticPair"
+
+[[lean_lib]]
+name = "BookPacked306"
+
+[[lean_lib]]
+name = "BookPageMix"
+
+[[lean_lib]]
+name = "BookPageCentre"
+
+[[lean_lib]]
+name = "BookPageQuasi"
+
+[[lean_lib]]
+name = "BookBipRange333"
+
+[[lean_lib]]
+name = "BookOdd5545"
+
+[[lean_lib]]
+name = "BookBipBorder"
+
+[[lean_lib]]
+name = "BookPageSimple"
+
+[[lean_lib]]
+name = "BookBipRange335"
+
+[[lean_lib]]
+name = "BookBipRange377"
+
+[[lean_lib]]
+name = "BookIncidences"
+
+[[lean_lib]]
+name = "BookConferenceEdits"
+
+[[lean_lib]]
+name = "BookConferenceCosts"
+
+[[lean_lib]]
+name = "BookBipParity"
+
+[[lean_lib]]
+name = "BookTrim"
+
+[[lean_lib]]
+name = "BookCharDegree"
+
+[[lean_lib]]
+name = "BookTrimMore"
+
+[[lean_lib]]
+name = "BookWave71"
+
+[[lean_lib]]
+name = "BookWaveLower"
+
+[[lean_lib]]
+name = "BookBip302Data"
+
+[[lean_lib]]
+name = "BookBip302Gram"
+
+[[lean_lib]]
+name = "BookBip302"
+
+[[lean_lib]]
+name = "BookDegree"
+
+[[lean_lib]]
+name = "BookDistance"
+
+[[lean_lib]]
+name = "BookWaveControl"
+
+[[lean_lib]]
+name = "BookWaveSplit"
+
+[[lean_lib]]
+name = "BookBipQuartic"
+
+[[lean_lib]]
+name = "BookBipThirteen"
+
+[[lean_lib]]
+name = "BookBipLabel"
+
+[[lean_lib]]
+name = "BookBip386"
+
+[[lean_lib]]
+name = "BookWaveRoots"
+
+[[lean_lib]]
+name = "BookWaveMoments"
+
+[[lean_lib]]
+name = "BookWaveSpecial"
+
+[[lean_lib]]
+name = "BookBipSeventeen"
+
+[[lean_lib]]
+name = "BookWaveFibre"
+
+[[lean_lib]]
+name = "BookWaveProjection"
+
+[[lean_lib]]
+name = "BookSymmetric652"
+
+[[lean_lib]]
+name = "BookOrdinaryPairs"
+
+[[lean_lib]]
+name = "BookWaveCases"
+
+[[lean_lib]]
+name = "BookWaveHeavy"
+
+[[lean_lib]]
+name = "BookWaveCut"
+
+[[lean_lib]]
+name = "BookTransitive284"
+
+[[lean_lib]]
+name = "BookBipGrid"
+
+[[lean_lib]]
+name = "BookBip446"
+
+[[lean_lib]]
+name = "BookBip452"
+
+[[lean_lib]]
+name = "BookOrders"
+
+[[lean_lib]]
+name = "BookBip472"
+
+[[lean_lib]]
+name = "BookCommon"
+
+[[lean_lib]]
+name = "BookGapRows78"
+
+[[lean_lib]]
+name = "BookGapGrid78"
+
+[[lean_lib]]
+name = "BookOrderSeeds"
+
+[[lean_lib]]
+name = "BookPacketBoard"
+
+[[lean_lib]]
+name = "BookBip490Data"
+
+[[lean_lib]]
+name = "BookBip490"
+
+[[lean_lib]]
+name = "BookBalanceWalk"
+
+[[lean_lib]]
+name = "BookBalance"
+
+[[lean_lib]]
+name = "BookPaired"
+
+[[lean_lib]]
+name = "BookPairedField"
+
+[[lean_lib]]
+name = "BookPairedOrders"
+
+[[lean_lib]]
+name = "BookOrderRange"
+
+[[lean_lib]]
+name = "BookBalanceTrace"
+
+[[lean_lib]]
+name = "BookBalanceLimit"
+
+[[lean_lib]]
+name = "BookMotion"
+
+[[lean_lib]]
+name = "BookMotion254"
+
+[[lean_lib]]
+name = "BookMotion284"
+
+[[lean_lib]]
+name = "BookMotionOrders"
+
+[[lean_lib]]
+name = "BookMotionSharp"
+
+[[lean_lib]]
+name = "BookOpposite"
+
+[[lean_lib]]
+name = "BookAdjacent64"
+
+[[lean_lib]]
+name = "BookGap72"
+
+[[lean_lib]]
+name = "BookFurther"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"

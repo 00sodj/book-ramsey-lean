@@ -1,0 +1,11 @@
+Lean 4.36.0
+SHA-256  a8da19c33caf6e9deb2648ee52cb314a7e1bf5d599569d7a93695b6c05199d21  SingleBooks.lean
+
+lean -j1 -DwarningAsError=true -o SingleBooks.olean SingleBooks.lean
+Exit 0
+leanchecker -v SingleBooks
+Exit 0
+
+'KernelBooks.value_63_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KernelBooks.value_70_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SingleBooks

@@ -1,0 +1,1895 @@
+SHA-256  DC106C8C22982D6049C0F0BF0A5DBB58592632DBCC25833CF07543F851A6884D  BookRamsey.lean
+Mathlib  fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+lake env lean -j1 -DwarningAsError=true -o BookRamsey.olean BookRamsey.lean
+def Book.Contains : {V : Type} → (V → V → Bool) → Bool → ℕ → Prop :=
+fun {V} c t k => ∃ x y, x ≠ y ∧ c x y = t ∧ ∃ f, ∀ (i : Fin k), f i ≠ x ∧ f i ≠ y ∧ c x (f i) = t ∧ c y (f i) = t
+def Book.Forces : ℕ → ℕ → ℕ → Prop :=
+fun N a b =>
+  ∀ (c : Fin N → Fin N → Bool), (∀ (x y : Fin N), c x y = c y x) → Book.Contains c false a ∨ Book.Contains c true b
+def Book.IsBookRamsey : ℕ → ℕ → ℕ → Prop :=
+fun a b N => Book.Forces N a b ∧ ∀ m < N, ¬Book.Forces m a b
+def Book.KTwo.Contains : {V : Type} → (V → V → Bool) → Bool → ℕ → Prop :=
+fun {V} c t k => ∃ x y, x ≠ y ∧ ∃ f, ∀ (i : Fin k), f i ≠ x ∧ f i ≠ y ∧ c x (f i) = t ∧ c y (f i) = t
+def Book.KTwo.Forces : ℕ → ℕ → Prop :=
+fun N n =>
+  ∀ (c : Fin N → Fin N → Bool),
+    (∀ (x y : Fin N), c x y = c y x) → Book.KTwo.Contains c false n ∨ Book.KTwo.Contains c true n
+def Book.KTwo.IsRamsey : ℕ → ℕ → Prop :=
+fun n N => Book.KTwo.Forces N n ∧ ∀ m < N, ¬Book.KTwo.Forces m n
+def Book.Bip.TwoRows : {V : Type} → (V → V → Bool) → Bool → ℕ → Prop :=
+fun {V} c t n => ∃ x y, x ≠ y ∧ ∃ f, ∀ (i : Fin n), c x (f i) = t ∧ c y (f i) = t
+def Book.Bip.Contains : {V : Type} → (V → V → Bool) → Bool → ℕ → Prop :=
+fun {V} c t n => Book.Bip.TwoRows c t n ∨ Book.Bip.TwoRows (Book.Bip.tr c) t n
+def Book.Bip.Forces : ℕ → ℕ → Prop :=
+fun N n => ∀ (c : Fin N → Fin N → Bool), Book.Bip.Contains c false n ∨ Book.Bip.Contains c true n
+def Book.Bip.IsRamsey : ℕ → ℕ → Prop :=
+fun n N => Book.Bip.Forces N n ∧ ∀ m < N, ¬Book.Bip.Forces m n
+Book.consecutive_upper (n : ℕ) (hn : 1 ≤ n) : Book.Forces (4 * n - 1) (n - 1) n
+Book.Double.exact_value {G : Type} [AddCommGroup G] [Fintype G] {A B : G → ℤ} (h : Book.Double.Data A B) {n : ℕ}
+  (hn : Fintype.card G + 1 = 2 * n) : Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.W59.checked : Book.Double.Data Book.W59.A Book.W59.B
+Book.value_58_59 : Book.IsBookRamsey 58 59 235
+Book.gap_two_upper (n : ℕ) (hn : 3 ≤ n) (he : n ≠ 6) : Book.Forces (4 * n - 3) (n - 2) n
+Book.of_conference {V : Type} [Fintype V] {X : V → V → ℤ} (h : Book.Conference X) (hq : 0 < Fintype.card V) :
+  Book.IsBookRamsey (2 * Fintype.card V - 1) (2 * Fintype.card V + 1) (8 * Fintype.card V + 1)
+Book.prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  Book.IsBookRamsey (2 * p ^ e - 1) (2 * p ^ e + 1) (8 * p ^ e + 1)
+Book.powers_of_five (k : ℕ) : Book.IsBookRamsey (2 * 5 ^ (k + 1) - 1) (2 * 5 ^ (k + 1) + 1) (8 * 5 ^ (k + 1) + 1)
+Book.value_25_27 : Book.IsBookRamsey 25 27 105
+Book.value_33_35 : Book.IsBookRamsey 33 35 137
+Book.value_49_51 : Book.IsBookRamsey 49 51 201
+Book.value_57_59 : Book.IsBookRamsey 57 59 233
+Book.W103.checked : Book.Double.Data Book.W103.A Book.W103.B
+Book.value_102_103 : Book.IsBookRamsey 102 103 411
+Book.W183.checked : Book.Double.Data Book.W183.A Book.W183.B
+Book.value_182_183 : Book.IsBookRamsey 182 183 731
+Book.Quartic.even_exists_field (F : Type) [Field F] [Fintype F] (hp : Fintype.card F % 8 = 1) :
+  ∃ c, Book.Quartic.EvenChar c ∧ ∃ i, i * i = -1
+Book.Quartic.EvenChar.norm {F : Type} [Field F] [Fintype F] {c : F → Book.Quartic.U} (h : Book.Quartic.EvenChar c) :
+  Book.Quartic.jacRe c ^ 2 + Book.Quartic.jacIm c ^ 2 = ↑(Fintype.card F)
+Book.Quartic.EvenChar.real_mod {F : Type} [Field F] {c : F → Book.Quartic.U} [Fintype F] (h : Book.Quartic.EvenChar c)
+  (ht : 2 ≠ 0) (hi : ∃ i, i * i = -1) (hp : Fintype.card F % 8 = 1) : Book.Quartic.jacRe c % 4 = 3
+Book.Quartic.from_character {F : Type} [Field F] [Fintype F] {c : F → Book.Quartic.U} (h : Book.Quartic.EvenChar c)
+  (j e : Bool) (hc : Book.Quartic.combination c = Book.Quartic.eps j * (-4 - 2 * Book.Quartic.eps e)) {n : ℕ}
+  (hn : 5 * Fintype.card F + 1 = 2 * n) : Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.quartic_prime (p : ℕ) (hp : Nat.Prime p) (hp8 : p % 8 = 1) (a b : ℤ) (ha : a % 4 = 3) (hs : a ^ 2 + b ^ 2 = ↑p)
+  (hl : 2 * a + b = -6 ∨ 2 * a + b = -2 ∨ 2 * a + b = 2 ∨ 2 * a + b = 6) {n : ℕ} (hn : 5 * p + 1 = 2 * n) :
+  Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.quartic_families (k : ℤ) (p : ℕ) (hp : Nat.Prime p)
+  (hk : ↑p = 20 * k ^ 2 - 4 * k + 1 ∨ ↑p = 20 * k ^ 2 - 12 * k + 9) :
+  Book.IsBookRamsey ((5 * p - 1) / 2) ((5 * p + 1) / 2) (10 * p + 1)
+Book.arithmetic_102_103 : Book.IsBookRamsey 102 103 411
+Book.arithmetic_182_183 : Book.IsBookRamsey 182 183 731
+Book.value_222_223 : Book.IsBookRamsey 222 223 891
+Book.value_282_283 : Book.IsBookRamsey 282 283 1131
+Book.value_482_483 : Book.IsBookRamsey 482 483 1931
+Book.value_702_703 : Book.IsBookRamsey 702 703 2811
+Book.value_842_843 : Book.IsBookRamsey 842 843 3371
+Book.value_1122_1123 : Book.IsBookRamsey 1122 1123 4491
+Book.value_1422_1423 : Book.IsBookRamsey 1422 1423 5691
+Book.Double.gap_exact {G : Type} [AddCommGroup G] [Fintype G] {A B : G → ℤ} (h : Book.Double.GapData A B) {n : ℕ}
+  (hn : Fintype.card G + 2 = 2 * n) (h3 : 3 ≤ n) (he : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.EvenPair.of_index {G : Type} [AddCommGroup G] [Fintype G] (n : ℕ) (idx : G → ℕ) (a b : ℕ)
+  (h : Book.EvenPair.Check idx a b) (hm : Fintype.card G + 2 = 2 * n) (hn : 3 ≤ n) (he : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.value_30_32 : Book.IsBookRamsey 30 32 125
+Book.value_32_34 : Book.IsBookRamsey 32 34 133
+Book.value_34_36 : Book.IsBookRamsey 34 36 141
+Book.value_36_38 : Book.IsBookRamsey 36 38 149
+Book.value_38_40 : Book.IsBookRamsey 38 40 157
+Book.value_40_42 : Book.IsBookRamsey 40 42 165
+Book.value_42_44 : Book.IsBookRamsey 42 44 173
+Book.value_43_45 : Book.IsBookRamsey 43 45 177
+Book.value_44_46 : Book.IsBookRamsey 44 46 181
+Book.value_46_48 : Book.IsBookRamsey 46 48 189
+Book.value_48_50 : Book.IsBookRamsey 48 50 197
+Book.value_50_52 : Book.IsBookRamsey 50 52 205
+Book.value_52_54 : Book.IsBookRamsey 52 54 213
+Book.value_54_56 : Book.IsBookRamsey 54 56 221
+Book.value_56_58 : Book.IsBookRamsey 56 58 229
+Book.value_58_60 : Book.IsBookRamsey 58 60 237
+Book.value_60_62 : Book.IsBookRamsey 60 62 245
+Book.Barrier.necessary_congruence {I : Type} [Fintype I] {H C : I → I → ℤ} [DecidableEq I] [Nonempty I]
+  (h : Book.Barrier.Hadamard H) (hv : Book.Valid C) (hz : ∀ (i : I), C i i = 0) (ht : ↑(Fintype.card I) % 4 = 0) {k : ℤ}
+  (hk : k % 2 = 0) (he : ∀ (i j : I), i ≠ j → Book.Barrier.cross H (Book.Barrier.adjusted C k) i j = 0) :
+  (↑(Fintype.card I) + 2 * k) % 8 = 4
+Book.Barrier.even_books {I : Type} [Fintype I] {H C : I → I → ℤ} {V : Type} [Fintype V] [DecidableEq V] {P : V → V → ℤ}
+  [Nonempty I] [Nontrivial V] (h : Book.Barrier.Hadamard H) (hv : Book.Valid C) (hz : ∀ (i : I), C i i = 0)
+  (hp : Book.Conference P) {a b : ℕ} (ha : a % 2 = 0) (hb : b % 2 = 0)
+  (order : Fintype.card I * Fintype.card V = 2 * (a + b)) :
+  Book.Contains (Book.Barrier.colors H C P) false a ∨ Book.Contains (Book.Barrier.colors H C P) true b
+Book.Barrier.even_books_large {I : Type} [Fintype I] {H C : I → I → ℤ} {V : Type} [Fintype V] [DecidableEq V]
+  {P : V → V → ℤ} [Nonempty I] [Nontrivial V] (h : Book.Barrier.Signed H) (hv : Book.Valid C)
+  (hz : ∀ (i : I), C i i = 0) (hp : Book.Conference P) {a b : ℕ} (ha : a % 2 = 0) (hb : b % 2 = 0)
+  (order : Fintype.card I * Fintype.card V = 2 * (a + b))
+  (large : ↑(Fintype.card I) + 2 * |↑b - ↑a| < 2 * ↑(Fintype.card V) + 2) :
+  Book.Contains (Book.Barrier.colors H C P) false a ∨ Book.Contains (Book.Barrier.colors H C P) true b
+Book.Barrier.gap_two_layers {I : Type} [Fintype I] {H C : I → I → ℤ} {V : Type} [Fintype V] [DecidableEq V]
+  [Nontrivial V] {P : V → V → ℤ} {a b : ℕ} [Nonempty I] (h : Book.Barrier.Signed H) (hv : Book.Valid C)
+  (hz : ∀ (i : I), C i i = 0) (hp : Book.Conference P) (ha : a % 2 = 0) (hb : b % 2 = 0) (gap : ↑b - ↑a = 2)
+  (order : Fintype.card I * Fintype.card V = 2 * (a + b))
+  (avoids : ¬(Book.Contains (Book.Barrier.colors H C P) false a ∨ Book.Contains (Book.Barrier.colors H C P) true b)) :
+  4 * (↑(Fintype.card V) - 1) ≤ ↑(Fintype.card I)
+Book.Barrier.gap_two_size {I : Type} [Fintype I] {H C : I → I → ℤ} {V : Type} [Fintype V] [DecidableEq V] [Nontrivial V]
+  {P : V → V → ℤ} [Nonempty I] (h : Book.Barrier.Signed H) (hv : Book.Valid C) (hz : ∀ (i : I), C i i = 0)
+  (hp : Book.Conference P) {n : ℕ} (he : n % 2 = 0) (order : Fintype.card I * Fintype.card V = 4 * (n - 1))
+  (avoids :
+    ¬(Book.Contains (Book.Barrier.colors H C P) false (n - 2) ∨ Book.Contains (Book.Barrier.colors H C P) true n)) :
+  4 * Fintype.card V ≤ Fintype.card I ∧ Fintype.card V ^ 2 ≤ n - 1
+Book.Barrier.gap_two_small {I : Type} [Fintype I] {H C : I → I → ℤ} {V : Type} [Fintype V] [DecidableEq V]
+  [Nontrivial V] {P : V → V → ℤ} [Nonempty I] (h : Book.Barrier.Signed H) (hv : Book.Valid C)
+  (hz : ∀ (i : I), C i i = 0) (hp : Book.Conference P) {n : ℕ} (he : n % 2 = 0)
+  (order : Fintype.card I * Fintype.card V = 4 * (n - 1)) (small : n ≤ Fintype.card V ^ 2) :
+  Book.Contains (Book.Barrier.colors H C P) false (n - 2) ∨ Book.Contains (Book.Barrier.colors H C P) true n
+Book.Board.exact_value {V : Type} [Fintype V] {T : Type} [Fintype T] {H C : T → T → ℤ} {X : V → V → ℤ}
+  (hH : Book.Barrier.Hadamard H) (hC : Book.Board.Tile C) (hX : Book.Board.Border X) {n : ℕ}
+  (hn : Fintype.card T * Fintype.card V + 2 = 2 * n) (h3 : 3 ≤ n) (hne : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Board.tile_prime_power {m : ℕ} (hm : Book.Board.Available m) (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0)
+  (hq : p ^ e % 4 = 1) {n : ℕ} (hw : m * (p ^ e + 1) + 2 = 2 * n) (hl : 3 ≤ n) (hn : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Board.trivial_core {m : ℕ} (hm : Book.Board.Available m) (h2 : 2 ≤ m) (hne : m ≠ 5) :
+  Book.IsBookRamsey (m - 1) (m + 1) (4 * m + 1)
+Book.Szekeres.legendre {F : Type} [Field F] [Fintype F] [DecidableEq F] [Fintype (Book.Szekeres.G F)]
+  (hq : Fintype.card F % 4 = 3) (t : Book.Szekeres.G F) (ht : t ≠ 0) :
+  Book.Double.corr Book.Szekeres.X Book.Szekeres.Y t = -2
+Book.Szekeres.of_pair {T : Type} [AddCommGroup T] [Fintype T] {a b : T → ℤ} (ha : ∀ (x : T), Book.Sign (a x))
+  (hb : ∀ (x : T), Book.Sign (b x)) (hs : ∀ (x : T), a (-x) = a x) (sa : ∑ x, a x = -1) (sb : ∑ x, b x = 1)
+  (hc : ∀ (t : T), t ≠ 0 → Book.Double.corr a b t = -2) {n : ℕ} (hn : 2 * Fintype.card T + 1 = n) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Szekeres.of_field (F : Type) [Field F] [Fintype F] (hq : Fintype.card F % 4 = 3) :
+  Book.IsBookRamsey (Fintype.card F - 2) (Fintype.card F) (4 * Fintype.card F - 3)
+Book.szekeres (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.IsBookRamsey (p ^ e - 2) (p ^ e) (4 * p ^ e - 3)
+Book.Six.checked :
+  Book.Valid Book.Six.kneser ∧
+    (∀ (i : Fin 21), Book.Six.kneser i i = 0) ∧
+      (∀ (i : Fin 21), Book.row Book.Six.kneser i = 0) ∧
+        ∀ (i j : Fin 21), i ≠ j → Book.dot Book.Six.kneser i j = 4 * Book.Six.kneser i j - 1
+Book.Six.upper : Book.Forces 22 4 6
+Book.value_4_6 : Book.IsBookRamsey 4 6 22
+Book.gap_two_through_63 (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 63) :
+  Book.IsBookRamsey (n - 2) n (if n = 6 then 22 else 4 * n - 3)
+Book.gap_two_interval (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 63) (hne : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Anticommuting.exact_value {T V : Type} [Fintype T] [Fintype V] {H C : T → T → ℤ} {P : V → V → ℤ}
+  (h : Book.Anticommuting.Pair H C) (hp : Book.Conference P) {n : ℕ}
+  (size : Fintype.card T * Fintype.card V + 4 = 4 * n) (hn : 3 ≤ n) (he : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Sixteen.checked : Book.Anticommuting.Pair Book.Sixteen.H Book.Sixteen.C
+Book.sixteen_conference {V : Type} [Fintype V] {P : V → V → ℤ} (hp : Book.Conference P) (hq : 0 < Fintype.card V) :
+  Book.IsBookRamsey (4 * Fintype.card V - 1) (4 * Fintype.card V + 1) (16 * Fintype.card V + 1)
+Book.sixteen_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  Book.IsBookRamsey (4 * p ^ e - 1) (4 * p ^ e + 1) (16 * p ^ e + 1)
+Book.sixteen_powers_of_seventeen (k : ℕ) :
+  Book.IsBookRamsey (4 * 17 ^ (k + 1) - 1) (4 * 17 ^ (k + 1) + 1) (16 * 17 ^ (k + 1) + 1)
+Book.value_67_69 : Book.IsBookRamsey 67 69 273
+Book.ThirtyTwo.checked : Book.Anticommuting.Pair Book.ThirtyTwo.H Book.ThirtyTwo.C
+Book.thirtytwo_conference {V : Type} [Fintype V] {P : V → V → ℤ} (hp : Book.Conference P) (hq : 0 < Fintype.card V) :
+  Book.IsBookRamsey (8 * Fintype.card V - 1) (8 * Fintype.card V + 1) (32 * Fintype.card V + 1)
+Book.thirtytwo_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  Book.IsBookRamsey (8 * p ^ e - 1) (8 * p ^ e + 1) (32 * p ^ e + 1)
+Book.value_135_137 : Book.IsBookRamsey 135 137 545
+Book.value_231_233 : Book.IsBookRamsey 231 233 929
+Book.Ternary.obstruction {V : Type} [Fintype V] {A : V → V → ℤ} {d : ℤ} [DecidableEq V] (ho : Fintype.card V % 4 = 2)
+  (hs : ∀ (i j : V), A i j = A j i) (ha : ∀ (i j : V), Book.dot A i j = if i = j then d else 0)
+  (hd : d % 9 = 3 ∨ d % 9 = 6) : False
+Book.Board.Border.order {V : Type} [Fintype V] {D : V → V → ℤ} (h : Book.Board.Border D) (hp : 0 < Fintype.card V) :
+  Fintype.card V % 4 = 2
+Book.Board.Border.mod_three {V : Type} [Fintype V] {D : V → V → ℤ} (h : Book.Board.Border D) (hp : 0 < Fintype.card V) :
+  Fintype.card V % 9 ≠ 4 ∧ Fintype.card V % 9 ≠ 7
+Book.seventeen_mod (r : ℕ) : Book.seventeenIndex r % 144 = 69
+Book.seventeen_exact (r : ℕ) :
+  Book.IsBookRamsey (Book.seventeenIndex r - 2) (Book.seventeenIndex r) (4 * Book.seventeenIndex r - 3)
+Book.seventeen_not_square (r : ℕ) : ¬IsSquare (2 * Book.seventeenIndex r - 2)
+Book.seventeen_no_board (r m : ℕ) (hm : m = 2 ∨ m = 4 ∨ m = 12 ∨ 8 ∣ m) {V : Type} [Fintype V] {D : V → V → ℤ}
+  (h : Book.Board.Border D) : m * Fintype.card V + 2 ≠ 2 * Book.seventeenIndex r
+Book.of_hadamard {X : Type} [Fintype X] {H : X → X → ℤ} (h : Book.Design.Hadamard H) {u : ℕ} (hu : 0 < u)
+  (hc : Fintype.card X = 4 * u) :
+  Book.IsBookRamsey (u * (4 * u - 1) - 1) (u * (4 * u - 1) + 1) (4 * (u * (4 * u - 1)) + 1)
+Book.design_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.IsBookRamsey ((p ^ e + 1) / 4 * p ^ e - 1) ((p ^ e + 1) / 4 * p ^ e + 1) (p ^ e * (p ^ e + 1) + 1)
+Book.design_even_unbounded (B : ℕ) : ∃ n, B < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.design_odd_powers (p k : ℕ) (hp : Nat.Prime p) (h8 : p % 8 = 3) :
+  have q := p ^ (2 * k + 1);
+  have n := (q + 1) / 4 * q + 1;
+  k < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.design_32_34 : Book.IsBookRamsey 32 34 133
+Book.value_94_96 : Book.IsBookRamsey 94 96 381
+Book.value_188_190 : Book.IsBookRamsey 188 190 757
+Book.value_472_474 : Book.IsBookRamsey 472 474 1893
+Book.Skew.Pattern.exact_value {V : Type} [Fintype V] (b : Book.Skew.Pattern V) {n : ℕ} (h : n = 2 * Fintype.card V + 1)
+  (hn : 3 ≤ n) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.skew_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.IsBookRamsey (2 * p ^ e + 1) (2 * p ^ e + 3) (8 * p ^ e + 9)
+Book.value_87_89 : Book.IsBookRamsey 87 89 353
+Book.KTwo.Bounds.group_sq {V : Type} [Fintype V] [DecidableEq V] {S : V → V → ℤ} (h : Book.KTwo.Bounds S) {e : ℤ}
+  (he : Book.Sign e) : ↑(Book.KTwo.Bounds.group S e).card ^ 2 ≤ ↑(Fintype.card V)
+Book.KTwo.Bounds.conference {V : Type} [Fintype V] [DecidableEq V] {S : V → V → ℤ} (h : Book.KTwo.Bounds S) {s : ℕ}
+  (size : Fintype.card V = 4 * s + 1) (hs : 3 ≤ s) : Book.Conference S
+Book.KTwo.mod_three_upper (n : ℕ) (hn : 4 ≤ n) (hm : (4 * n - 3) % 9 = 3 ∨ (4 * n - 3) % 9 = 6) :
+  Book.KTwo.Forces (4 * n - 3) n
+Book.KTwo.hadamard_lower {X : Type} [Fintype X] {H : X → X → ℤ} (h : Book.Design.Hadamard H) (hx : 0 < Fintype.card X)
+  {n : ℕ} (he : (Fintype.card X - 1) * Fintype.card X + 4 = 4 * n) (m : ℕ) : m < 4 * n - 3 → ¬Book.KTwo.Forces m n
+Book.KTwo.prime_power_exact (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (h3 : p ^ e % 3 = 1)
+  (hl : 19 ≤ p ^ e) : Book.KTwo.IsRamsey ((p ^ e + 1) / 4 * p ^ e + 1) (p ^ e * (p ^ e + 1) + 1)
+Book.KTwo.value_96 : Book.KTwo.IsRamsey 96 381
+Book.KTwo.value_474 : Book.KTwo.IsRamsey 474 1893
+Book.joint_odd_powers (p j : ℕ) (hp : Nat.Prime p) (hr : p % 24 = 19) :
+  have q := p ^ (2 * j + 1);
+  have n := (q + 1) / 4 * q + 1;
+  j < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.joint_even_unbounded (B : ℕ) :
+  ∃ n, B < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.Compact.Frame.exact_value {V : Type} [Fintype V] (f : Book.Compact.Frame V) {n : ℕ} (h : n = Fintype.card V + 1)
+  (hn : 3 ≤ n) (he : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.compact_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.IsBookRamsey (p ^ e) (p ^ e + 2) (4 * p ^ e + 5)
+Book.odd_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.IsBookRamsey (p ^ e) (p ^ e + 2) (4 * p ^ e + 5)
+Book.compact_43_45 : Book.IsBookRamsey 43 45 177
+Book.value_139_141 : Book.IsBookRamsey 139 141 561
+Book.value_331_333 : Book.IsBookRamsey 331 333 1329
+Book.Compact.powers (k : ℕ) :
+  have n := 43 ^ (12 * k + 1) + 2;
+  k < n ∧ n % 144 = 45 ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Compact.not_square {n : ℕ} (hr : n % 16 = 13) : ¬IsSquare (2 * n - 2)
+Book.Compact.no_board {n : ℕ} (hr : n % 144 = 45 ∨ n % 144 = 141) {m : ℕ} (hm : m = 2 ∨ m = 4 ∨ m = 12 ∨ 8 ∣ m)
+  {V : Type} [Fintype V] {D : V → V → ℤ} (h : Book.Board.Border D) : m * Fintype.card V + 2 ≠ 2 * n
+Book.Compact.no_core {n : ℕ} (hr : n % 16 = 13) {V : Type} [Fintype V] {X : V → V → ℤ} (h : Book.Conference X)
+  (hv : 0 < Fintype.card V) : n ≠ 2 * Fintype.card V + 1 ∧ n ≠ 4 * Fintype.card V + 1 ∧ n ≠ 8 * Fintype.card V + 1
+Book.Compact.no_design {n : ℕ} (hr : n % 9 = 0) (u : ℕ) : n ≠ u * (4 * u - 1) + 1
+Book.Amicable.of_layers {T : Type} [Fintype T] [DecidableEq T] {U V P N : T → T → ℤ} {w : ℤ}
+  (hu : Book.Amicable.Layer U V w w) (hp : Book.Amicable.Layer P N 2 (2 * w - 2)) (hw : 2 ≤ w)
+  (rows : ∀ (i : T), Book.row P i = 1 + P i i + N i i)
+  (up : ∀ (i j : T), Book.Amicable.gram U P i j + Book.Amicable.gram P U i j = 0)
+  (vn : ∀ (i j : T), Book.Amicable.gram V N i j + Book.Amicable.gram N V i j = 0) :
+  Book.Anticommuting.Pair (Book.Amicable.combine U V) (Book.Amicable.combine P N)
+Book.Amicable.Input.double {T : Type} [Fintype T] {H C : T → T → ℤ} [DecidableEq T] (s : Book.Amicable.Input H C) :
+  Book.Amicable.Input (Book.Amicable.plain H) (Book.Amicable.twiceC C)
+Book.amicable_conference {T X : Type} [Fintype T] [Fintype X] {H C : T → T → ℤ} {Q : X → X → ℤ}
+  (s : Book.Amicable.Input H C) (ht : 0 < Fintype.card T) (hQ : Book.Conference Q) (hx : 0 < Fintype.card X) :
+  Book.IsBookRamsey (2 * Fintype.card T * Fintype.card X - 1) (2 * Fintype.card T * Fintype.card X + 1)
+    (8 * Fintype.card T * Fintype.card X + 1)
+Book.amicable_dyadic (k : ℕ) {T : Type} [Fintype T] {Q : T → T → ℤ} (hq : Book.Conference Q) (hx : 0 < Fintype.card T) :
+  Book.IsBookRamsey (2 * 2 ^ k * Fintype.card T - 1) (2 * 2 ^ k * Fintype.card T + 1) (8 * 2 ^ k * Fintype.card T + 1)
+Book.amicable_prime_powers (p e r f k : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (hr : Nat.Prime r)
+  (hf : f ≠ 0) (hs : r ^ f % 4 = 1) :
+  have h := 2 ^ k * (p ^ e + 1);
+  Book.IsBookRamsey (2 * h * r ^ f - 1) (2 * h * r ^ f + 1) (8 * h * r ^ f + 1)
+Book.amicable_skew (p e k : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  have h := 2 ^ k * (p ^ e + 1);
+  Book.IsBookRamsey (2 * h - 1) (2 * h + 1) (8 * h + 1)
+Book.Reflected.Kernel.exact_value {F I : Type} [Zero F] [Fintype F] [Fintype I] {e : ℤ} (P : Book.Reflected.Kernel F e)
+  (B : Book.Reflected.Kit I e) {n : ℕ} (h : Fintype.card F * Fintype.card I + 4 = 4 * n) (hn : 3 ≤ n) (he : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.reflected_eight_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.IsBookRamsey (2 * p ^ e - 1) (2 * p ^ e + 1) (8 * p ^ e + 1)
+Book.double_odd_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.IsBookRamsey (2 * p ^ e - 1) (2 * p ^ e + 1) (8 * p ^ e + 1)
+Book.value_93_95 : Book.IsBookRamsey 93 95 377
+Book.value_117_119 : Book.IsBookRamsey 117 119 473
+Book.value_141_143 : Book.IsBookRamsey 141 143 569
+Book.value_157_159 : Book.IsBookRamsey 157 159 633
+Book.mirror_conference {T X : Type} [Fintype T] [Fintype X] {B : T → T → ℤ} {Q : X → X → ℤ} (r : Book.Amicable.Mirror B)
+  (ht : 0 < Fintype.card T) (hQ : Book.Conference Q) (hx : 0 < Fintype.card X) :
+  Book.IsBookRamsey (2 * Fintype.card T * Fintype.card X - 1) (2 * Fintype.card T * Fintype.card X + 1)
+    (8 * Fintype.card T * Fintype.card X + 1)
+Book.mirror_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) {T : Type} [Fintype T]
+  {Q : T → T → ℤ} (hQ : Book.Conference Q) (ht : 0 < Fintype.card T) :
+  Book.IsBookRamsey (2 * (p ^ e + 1) * Fintype.card T - 1) (2 * (p ^ e + 1) * Fintype.card T + 1)
+    (8 * (p ^ e + 1) * Fintype.card T + 1)
+Book.odd_pair_conference (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) {T : Type} [Fintype T]
+  {Q : T → T → ℤ} (hQ : Book.Conference Q) (ht : 0 < Fintype.card T) :
+  Book.IsBookRamsey (2 * (p ^ e + 1) * Fintype.card T - 1) (2 * (p ^ e + 1) * Fintype.card T + 1)
+    (8 * (p ^ e + 1) * Fintype.card T + 1)
+Book.odd_pair_prime_powers (p e r f : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) (hr : Nat.Prime r)
+  (hf : f ≠ 0) (hq : r ^ f % 4 = 1) :
+  Book.IsBookRamsey (2 * (p ^ e + 1) * r ^ f - 1) (2 * (p ^ e + 1) * r ^ f + 1) (8 * (p ^ e + 1) * r ^ f + 1)
+Book.value_475_477 : Book.IsBookRamsey 475 477 1905
+Book.OddPair.sequence (k : ℕ) :
+  have n := 28 * 17 ^ (36 * k + 1) + 1;
+  k < n ∧ n % 144 = 45 ∧ n % 95 = 2 ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.OddPair.no_prime_plus_two {n : ℕ} (hr : n % 95 = 2) (p e : ℕ) (hp : Nat.Prime p) : n ≠ p ^ e + 2
+Book.OddPair.no_amicable {n : ℕ} (hr : n % 16 = 13) {I T : Type} [Fintype I] [Fintype T] {H C : I → I → ℤ}
+  {Q : T → T → ℤ} (h : Book.Amicable.Input H C) (hq : Book.Conference Q) : n ≠ 2 * Fintype.card I * Fintype.card T + 1
+Book.OddPair.no_four_tile {n : ℕ} (hr : n % 9 = 0) (u : ℕ) : n ≠ u * (16 * u - 7) + 1
+Book.Circle.descend (d t x y : ℤ) (ht : 0 < t) (hn : x ^ 2 + y ^ 2 = d * t ^ 2) : ∃ c e, c ^ 2 + e ^ 2 = d
+Book.Orthogonal.align {V : Type} [Fintype V] [DecidableEq V] {I : Type} [DecidableEq I] {A : V → V → ℤ} {d t : ℤ}
+  (h : Book.Orthogonal.Orth A (d * t ^ 2)) (ht : 0 < t) {f : I → V} (hf : Function.Injective f) {T : I → V → ℤ}
+  (hp : ∀ (i j : I), Book.Orthogonal.ip (T i) (T j) = if i = j then d else 0) (P : Finset I) :
+  ∃ u B, 0 < u ∧ Book.Orthogonal.Orth B (d * u ^ 2) ∧ ∀ i ∈ P, B (f i) = Book.Orthogonal.times u (T i)
+Book.Orthogonal.remove_four {W : Type} [Fintype W] [DecidableEq W] {D : ℕ} (hD : 0 < D) {t : ℤ} (ht : 0 < t)
+  {A : Book.Orthogonal.Four ⊕ W → Book.Orthogonal.Four ⊕ W → ℤ} (h : Book.Orthogonal.Orth A (↑D * t ^ 2)) :
+  ∃ u C, 0 < u ∧ Book.Orthogonal.Orth C (↑D * u ^ 2)
+Book.Orthogonal.two_squares {V : Type} [Fintype V] [DecidableEq V] (d : ℕ) {A : V → V → ℤ}
+  (h : Book.Orthogonal.Orth A ↑d) (hm : Fintype.card V % 4 = 2) : ∃ a b, d = a ^ 2 + b ^ 2
+Book.Board.Border.two_squares {V : Type} [Fintype V] {D : V → V → ℤ} (h : Book.Board.Border D)
+  (hp : 0 < Fintype.card V) : ∃ a b, Fintype.card V - 1 = a ^ 2 + b ^ 2
+Book.KTwo.upper (n : ℕ) (hn : 2 ≤ n) : Book.KTwo.Forces (4 * n - 2) n
+Book.KTwo.of_conference {V : Type} [Fintype V] [DecidableEq V] {S : V → V → ℤ} (h : Book.Conference S) {n : ℕ}
+  (hn : 2 ≤ n) (hc : Fintype.card V = 4 * n - 3) : Book.KTwo.IsRamsey n (4 * n - 2)
+Book.KTwo.conference_iff (n : ℕ) (hn : 4 ≤ n) : Book.KTwo.IsRamsey n (4 * n - 2) ↔ ∃ S, Book.Conference S
+Book.KTwo.upper_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) {n : ℕ} (hn : 2 ≤ n) (h : p ^ e = 4 * n - 3) :
+  Book.KTwo.IsRamsey n (4 * n - 2)
+Book.KTwo.diagonal_alternative (n : ℕ) (hn : 4 ≤ n) (h : ∀ m < 4 * n - 3, ¬Book.KTwo.Forces m n) :
+  Book.KTwo.IsRamsey n (4 * n - 3) ∨ Book.KTwo.IsRamsey n (4 * n - 2)
+Book.KTwo.value_190 : Book.KTwo.IsRamsey 190 758
+Book.KTwo.nonsquare_upper (n : ℕ) (hn : 4 ≤ n) (bad : ¬∃ a b, 4 * n - 3 = a ^ 2 + b ^ 2) :
+  Book.KTwo.Forces (4 * n - 3) n
+Book.KTwo.not_two_squares {d p : ℕ} (hp : Nat.Prime p) (hr : p % 4 = 3) (dv : p ∣ d) (nd : ¬p ^ 2 ∣ d) :
+  ¬∃ a b, d = a ^ 2 + b ^ 2
+Book.KTwo.nonsquare_exact (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) {n : ℕ} (hn : 4 ≤ n)
+  (size : p ^ e * (p ^ e + 1) + 4 = 4 * n) (bad : ¬∃ a b, 4 * n - 3 = a ^ 2 + b ^ 2) : Book.KTwo.IsRamsey n (4 * n - 3)
+Book.KTwo.value_34 : Book.KTwo.IsRamsey 34 133
+Book.KTwo.value_139 : Book.KTwo.IsRamsey 139 553
+Book.KTwo.value_1744 : Book.KTwo.IsRamsey 1744 6973
+Book.joint_powers_eleven (j : ℕ) :
+  have q := 11 ^ (42 * j + 1);
+  have n := (q + 1) / 4 * q + 1;
+  j < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.KFour.prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  ∃ T x K, Fintype.card T = 4 * p ^ e ∧ Book.KFour.Balanced K
+Book.KTwo.four_prime_power_lower (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (m : ℕ) :
+  m < 4 * p ^ e + 1 → ¬Book.KTwo.Forces m (p ^ e + 1)
+Book.KTwo.four_prime_power_exact (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3)
+  (bad : ¬∃ a b, 4 * p ^ e + 1 = a ^ 2 + b ^ 2) : Book.KTwo.IsRamsey (p ^ e + 1) (4 * p ^ e + 1)
+Book.KTwo.value_24 : Book.KTwo.IsRamsey 24 93
+Book.KTwo.value_60 : Book.KTwo.IsRamsey 60 237
+Book.KTwo.four_powers_23 (j : ℕ) :
+  have q := 23 ^ (6 * j + 1);
+  j < q + 1 ∧ Even (q + 1) ∧ Book.KTwo.IsRamsey (q + 1) (4 * q + 1)
+Book.Tile.of_hadamard {T C X : Type} [Fintype T] {r : ℕ} {W : C → T → T → ℤ} [Fintype C] [Fintype X]
+  (h : Book.Tile.Tiling r W) {H : X → X → ℤ} (g : Book.Design.Hadamard H) (hx : 2 ≤ Fintype.card X)
+  (hs : Fintype.card T = (Fintype.card X - 2) * r + 1) {n : ℕ} (hc : Fintype.card T * Fintype.card X + 4 = 4 * n) :
+  (∀ m < 4 * n - 3, ¬Book.Forces m (n - 2) n) ∧ ∀ m < 4 * n - 3, ¬Book.KTwo.Forces m n
+Book.Tile.shape_large (u : ℕ) (hu : 4 ≤ u) : Book.Tile.Shape (4 * u - 2)
+Book.tile_exact {X : Type} [Fintype X] {H : X → X → ℤ} {u : ℕ} (h : Book.Design.Hadamard H) (hu : 4 ≤ u)
+  (hc : Fintype.card X = 4 * u) :
+  have n := u * (16 * u - 7) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.tile_bipartite {X : Type} [Fintype X] {H : X → X → ℤ} {u : ℕ} (h : Book.Design.Hadamard H) (hu : 4 ≤ u)
+  (hc : Fintype.card X = 4 * u) (h3 : u % 3 = 2) :
+  have n := u * (16 * u - 7) + 1;
+  Book.KTwo.IsRamsey n (4 * n - 3)
+Book.tile_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (h4 : p ^ e % 4 = 3) (hl : 15 ≤ p ^ e) :
+  have q := p ^ e;
+  have n := (q + 1) / 4 * (4 * q - 3) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ (q % 3 = 1 → Book.KTwo.IsRamsey n (4 * n - 3))
+Book.tile_joint_odd_powers (p j : ℕ) (hp : Nat.Prime p) (hr : p % 24 = 19) :
+  have q := p ^ (2 * j + 1);
+  have n := (q + 1) / 4 * (4 * q - 3) + 1;
+  j < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.value_364_366 : Book.IsBookRamsey 364 366 1461
+Book.KTwo.value_366 : Book.KTwo.IsRamsey 366 1461
+Book.value_734_736 : Book.IsBookRamsey 734 736 2941
+Book.value_1858_1860 : Book.IsBookRamsey 1858 1860 7437
+Book.KTwo.value_1860 : Book.KTwo.IsRamsey 1860 7437
+Book.plane_pair (p e a b : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ha : Nat.Prime a) (hb : b ≠ 0) (hr : a ^ b % 4 = 1)
+  (eq : p ^ e = a ^ b + 2) :
+  have r := a ^ b;
+  have n := (p ^ e + 1) / 4 * ((r + 1) * r + 1) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧
+    ((4 * n - 3) % 9 = 3 ∨ (4 * n - 3) % 9 = 6 → Book.KTwo.IsRamsey n (4 * n - 3))
+Book.value_272_274 : Book.IsBookRamsey 272 274 1093
+Book.plane_prime_power (r p e : ℕ) (hr : r = 5 ∨ r = 9 ∨ r = 13) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3)
+  (ha : p ^ e % (r + 1) = 1) :
+  have q := p ^ e;
+  have n := (q + 1) / 4 * ((q - 1) * r + 1) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧
+    ((4 * n - 3) % 9 = 3 ∨ (4 * n - 3) % 9 = 6 → Book.KTwo.IsRamsey n (4 * n - 3))
+Book.plane_joint_odd_powers (r p j : ℕ) (hr : r = 5 ∨ r = 9 ∨ r = 13) (hp : Nat.Prime p) (h8 : p % 8 = 3)
+  (h9 : p % 9 = 1) (ha : p % (r + 1) = 1) :
+  have q := p ^ (2 * j + 1);
+  have n := (q + 1) / 4 * ((q - 1) * r + 1) + 1;
+  j < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.plane_unbounded (r : ℕ) (hr : r = 5 ∨ r = 9 ∨ r = 13) (j : ℕ) :
+  ∃ n,
+    j < n ∧
+      Even n ∧
+        Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧
+          Book.KTwo.IsRamsey n (4 * n - 3) ∧
+            ∃ p, Nat.Prime p ∧ n = (p ^ (2 * j + 1) + 1) / 4 * ((p ^ (2 * j + 1) - 1) * r + 1) + 1
+Book.value_454_456 : Book.IsBookRamsey 454 456 1821
+Book.KTwo.value_456 : Book.KTwo.IsRamsey 456 1821
+Book.value_6016_6018 : Book.IsBookRamsey 6016 6018 24069
+Book.KTwo.value_6018 : Book.KTwo.IsRamsey 6018 24069
+Book.Bip.upper (n : ℕ) (hn : 2 ≤ n) : Book.Bip.Forces (4 * n - 3) n
+Book.Bip.exact_of_good {V : Type} [Fintype V] {n : ℕ} {A : V → V → ℤ} (h : Book.Bip.Full A) (a : Book.Bip.Good A)
+  (b : Book.Bip.Good (Book.Bip.tr A)) (hn : 2 ≤ n) (size : Fintype.card V + 4 = 4 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.exact_of_symmetric {V : Type} [Fintype V] {n : ℕ} {A : V → V → ℤ} (h : Book.Bip.Full A)
+  (hs : ∀ (i j : V), A i j = A j i) (hr : ∀ (i : V), Book.row A i = 0) (hc : ∀ (i j : V), i ≠ j → Book.dot A i j ≤ 0)
+  (hn : 2 ≤ n) (size : Fintype.card V + 4 = 4 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.regular {V : Type} [Fintype V] {n : ℕ} {A : V → V → ℤ} (h : Book.Valid A) (hd : ∀ (i : V), A i i = -1)
+  (hr : ∀ (i : V), Book.row A i = 0) (hc : ∀ (i j : V), i ≠ j → Book.dot A i j ≤ 0) (hn : 2 ≤ n)
+  (size : Fintype.card V + 4 = 4 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.hadamard {n : ℕ} {X : Type} [Fintype X] {H : X → X → ℤ} (h : Book.Design.Hadamard H) (hx : 0 < Fintype.card X)
+  (hn : 2 ≤ n) (he : (Fintype.card X - 1) * Fintype.card X + 4 = 4 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.prime_power {n : ℕ} (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (hn : 2 ≤ n)
+  (size : p ^ e * (p ^ e + 1) + 4 = 4 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_34 : Book.Bip.IsRamsey 34 133
+Book.Bip.value_96 : Book.Bip.IsRamsey 96 381
+Book.Bip.value_190 : Book.Bip.IsRamsey 190 757
+Book.Bip.Limited.mass_small {V : Type} [Fintype V] {A : V → V → ℤ} (h : Book.Bip.Limited A) (hn : 8 ≤ Fintype.card V) :
+  Book.Bip.mass A < 2 * ↑(Fintype.card V)
+Book.Bip.Limited.quadratic {V : Type} [Fintype V] {A : V → V → ℤ} (h : Book.Bip.Limited A)
+  (ht : Book.Bip.Limited (Book.Bip.tr A)) :
+  4 * (↑(Fintype.card V) - 1) * Book.Bip.mass A - Book.Bip.mass A ^ 2 + 4 * Book.Bip.mass (Book.Bip.tr A) ≤
+    2 * ↑(Fintype.card V) ^ 2
+Book.Bip.rigidity {V : Type} [Fintype V] {A : V → V → ℤ} {n : ℕ} (hn : 3 ≤ n) (size : Fintype.card V + 4 = 4 * n)
+  (h : Book.Bip.Full A) (p : Book.Bip.AvoidRows A n) (q : Book.Bip.AvoidRows (Book.Bip.tr A) n) :
+  Book.Bip.Good A ∧ Book.Bip.Good (Book.Bip.tr A)
+Book.Bip.characterization (n : ℕ) (hn : 3 ≤ n) :
+  Book.Bip.IsRamsey n (4 * n - 3) ↔ ∃ A, Book.Bip.Full A ∧ Book.Bip.Good A ∧ Book.Bip.Good (Book.Bip.tr A)
+Book.Bip.unbalanced_at_two :
+  ∃ A, Book.Bip.Full A ∧ Book.Bip.AvoidRows A 2 ∧ Book.Bip.AvoidRows (Book.Bip.tr A) 2 ∧ Book.row A 3 ≠ 0
+Book.Bip.four_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.Bip.IsRamsey (p ^ e + 1) (4 * p ^ e + 1)
+Book.Bip.value_60 : Book.Bip.IsRamsey 60 237
+Book.triple_odd_powers (p j : ℕ) (hp : Nat.Prime p) (hr : p % 24 = 19) :
+  have q := p ^ (2 * j + 1);
+  have n := (q + 1) / 4 * q + 1;
+  j < n ∧
+    Even n ∧
+      Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.triple_unbounded (B : ℕ) :
+  ∃ n,
+    B < n ∧
+      Even n ∧
+        Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.triple_96 : Book.IsBookRamsey 94 96 381 ∧ Book.KTwo.IsRamsey 96 381 ∧ Book.Bip.IsRamsey 96 381
+Book.triple_34 : Book.IsBookRamsey 32 34 133 ∧ Book.KTwo.IsRamsey 34 133 ∧ Book.Bip.IsRamsey 34 133
+Book.Wide.verify {N : ℕ} (w : Fin N → ℕ) (small : N < 255) (size : ∀ (i : Fin N), w i >>> (8 * N) = 0)
+  (bin : ∀ (i j : Fin N), Book.Wide.digit (w i) ↑j ≤ 1) (diag : ∀ (i : Fin N), Book.Wide.digit (w i) ↑i = 0)
+  (symm : ∀ (i j : Fin N), Book.Wide.digit (w i) ↑j = Book.Wide.digit (w j) ↑i)
+  (wt : ∀ (i : Fin N), 2 * (w i % 255) + 1 = N)
+  (dist : ∀ (i j : Fin N), i ≠ j → 2 * ((w i ^^^ w j) % 255) + 1 = N + 4 * Book.Wide.digit (w i) ↑j) :
+  Book.Conference (Book.Wide.entry w)
+Book.Mathon.checked : Book.Conference (Book.Wide.entry Book.Mathon.rows)
+Book.value_91_93 : Book.IsBookRamsey 91 93 369
+Book.KTwo.value_12 : Book.KTwo.IsRamsey 12 46
+Book.Ridge153.conference : Book.Conference (Book.Wide.entry Book.Ridge153.word)
+Book.value_153_155 : Book.IsBookRamsey 153 155 617
+Book.value_305_307 : Book.IsBookRamsey 305 307 1225
+Book.Verma85.checked : Book.Conference (Book.Wide.entry Book.Verma85.rows)
+Book.value_171_173 : Book.IsBookRamsey 171 173 689
+Book.value_183_185 : Book.IsBookRamsey 183 185 737
+Book.KTwo.value_22 : Book.KTwo.IsRamsey 22 86
+Book.Ridge185.conference : Book.Conference (Book.Wide.entry Book.Ridge185.word)
+Book.value_185_187 : Book.IsBookRamsey 185 187 745
+Book.value_369_371 : Book.IsBookRamsey 369 371 1481
+Book.five_exact {X : Type} [Fintype X] {H : X → X → ℤ} {u : ℕ} (h : Book.Design.Hadamard H) (hu : 2 ≤ u)
+  (hc : Fintype.card X = 4 * u) :
+  have n := u * (20 * u - 9) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧
+    ((4 * n - 3) % 9 = 3 ∨ (4 * n - 3) % 9 = 6 → Book.KTwo.IsRamsey n (4 * n - 3))
+Book.five_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (hl : 7 ≤ p ^ e) :
+  have q := p ^ e;
+  have n := (q + 1) / 4 * (5 * q - 4) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧
+    ((4 * n - 3) % 9 = 3 ∨ (4 * n - 3) % 9 = 6 → Book.KTwo.IsRamsey n (4 * n - 3))
+Book.five_joint_odd_powers (j : ℕ) :
+  have q := 3 ^ (2 * j + 3);
+  have n := (q + 1) / 4 * (5 * q - 4) + 1;
+  j < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.value_152_154 : Book.IsBookRamsey 152 154 613
+Book.value_916_918 : Book.IsBookRamsey 916 918 3669
+Book.KTwo.value_918 : Book.KTwo.IsRamsey 918 3669
+Book.Walsh.Kit.exact_value {G I X : Type} [AddCommGroup G] [Fintype I] [Fintype X] {A : I → I → ℤ} {f : I → G}
+  {v : I → X → ℤ} (h : Book.Walsh.Kit A f v) [Fintype G] {n : ℕ} (card : Fintype.card G * Fintype.card X + 4 = 4 * n)
+  (hn : 3 ≤ n) (he : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Walsh.Case189.checked : Book.Walsh.Kit Book.Walsh.Case189.pattern Book.Walsh.Case189.label Book.Walsh.vectors16
+Book.value_187_189 : Book.IsBookRamsey 187 189 753
+Book.KTwo.lower_189 (m : ℕ) : m < 753 → ¬Book.KTwo.Forces m 189
+Book.WalshShift.Kit.exact_value {G I X : Type} [AddCommGroup G] [Fintype G] [Fintype X] {i : G → I} {s : G → ℤ}
+  {m : G → G → G} {v : I → X → ℤ} (h : Book.WalshShift.Kit i s m v) {n : ℕ}
+  (card : Fintype.card G * Fintype.card X + 4 = 4 * n) (hn : 3 ≤ n) (he : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.WalshShift.Case269.checked :
+  Book.WalshShift.Kit Book.WalshShift.Case269.idx Book.WalshShift.Case269.phase Book.WalshShift.Case269.mate
+    Book.Walsh.vectors16
+Book.value_267_269 : Book.IsBookRamsey 267 269 1073
+Book.KTwo.lower_269 (m : ℕ) : m < 1073 → ¬Book.KTwo.Forces m 269
+Book.Ridge117.conference : Book.Conference (Book.Wide.entry Book.Ridge117.word)
+Book.value_235_237 : Book.IsBookRamsey 235 237 945
+Book.value_233_235 : Book.IsBookRamsey 233 235 937
+Book.BipSix.checked : Book.KFour.Balanced Book.BipSix.entry
+Book.Bip.value_6 : Book.Bip.IsRamsey 6 21
+Book.KTwo.value_6 : Book.KTwo.IsRamsey 6 21
+Book.six_comparison : Book.IsBookRamsey 4 6 22 ∧ Book.KTwo.IsRamsey 6 21 ∧ Book.Bip.IsRamsey 6 21
+Book.Transfer.ordinary_iff {V : Type} [Fintype V] {A : V → V → ℤ} {n : ℕ} [DecidableEq V] (h : Book.Barrier.Signed A)
+  (size : Fintype.card V + 4 = 4 * n) (r : ∀ (i : V), Book.row A i = 0) :
+  Book.Transfer.Ordinary A n ↔ Book.KFour.Balanced A
+Book.Transfer.symmetric_iff {V : Type} [Fintype V] {A : V → V → ℤ} {n : ℕ} [DecidableEq V] (h : Book.Barrier.Signed A)
+  (hn : 3 ≤ n) (size : Fintype.card V + 4 = 4 * n) :
+  Book.Bip.AvoidRows A n ↔ (∀ (i : V), Book.row A i = 0) ∧ Book.Transfer.Ordinary A n
+Book.Transfer.books_iff {V : Type} [Fintype V] {A : V → V → ℤ} {n : ℕ} [DecidableEq V] (h : Book.Barrier.Signed A)
+  (hn : 3 ≤ n) (size : Fintype.card V + 4 = 4 * n) (diag : ∀ (i : V), A i i = -1) (r : ∀ (i : V), Book.row A i = 0) :
+  Book.Transfer.Books A n ↔ Book.KFour.Balanced A
+Book.Transfer.three_iff {V : Type} [Fintype V] {A : V → V → ℤ} {n : ℕ} [DecidableEq V] (h : Book.Barrier.Signed A)
+  (hn : 3 ≤ n) (size : Fintype.card V + 4 = 4 * n) (diag : ∀ (i : V), A i i = -1) (r : ∀ (i : V), Book.row A i = 0) :
+  (Book.Transfer.Books A n ↔ Book.Transfer.Ordinary A n) ∧ (Book.Transfer.Ordinary A n ↔ Book.Bip.AvoidRows A n)
+Book.Bip.cut_balanced {V : Type} [Fintype V] [DecidableEq V] {P : V → V → ℤ} (h : Book.Conference P) (p : V) :
+  Book.KFour.Balanced (Book.Bip.cut P p)
+Book.Bip.of_conference {V : Type} [Fintype V] [DecidableEq V] {P : V → V → ℤ} (h : Book.Conference P) {n : ℕ}
+  (hn : 2 ≤ n) (size : Fintype.card V = 4 * n - 3) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.of_prime_order (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) {n : ℕ} (hn : 2 ≤ n) (hc : p ^ e = 4 * n - 3) :
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.of_upper_endpoint {n : ℕ} (hn : 2 ≤ n) (h : Book.KTwo.IsRamsey n (4 * n - 2)) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_12 : Book.Bip.IsRamsey 12 45
+Book.Bip.value_22 : Book.Bip.IsRamsey 22 85
+Book.BipEight.prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  ∃ T x K, Fintype.card T = 4 * p ^ e ∧ Book.Bip.Full K ∧ Book.Bip.Good K ∧ Book.Bip.Good (Book.Bip.tr K)
+Book.Bip.eight_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  Book.Bip.IsRamsey (p ^ e + 1) (4 * p ^ e + 1)
+Book.Bip.odd_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.Bip.IsRamsey (p ^ e + 1) (4 * p ^ e + 1)
+Book.Bip.value_18 : Book.Bip.IsRamsey 18 69
+Book.Bip.value_42 : Book.Bip.IsRamsey 42 165
+Book.Bip.value_54 : Book.Bip.IsRamsey 54 213
+Book.KLift.Witness.lower {q : ℕ} (a : Book.KLift.Witness q) (j : ℕ) : j < 4 * q + 1 → ¬Book.KTwo.Forces j (q + 1)
+Book.KLift.Witness.nonsquare {q : ℕ} (a : Book.KLift.Witness q) (h : 3 ≤ q) (bad : ¬∃ x y, 4 * q + 1 = x ^ 2 + y ^ 2) :
+  Book.KTwo.IsRamsey (q + 1) (4 * q + 1)
+Book.KLift.Witness.bip {q : ℕ} (a : Book.KLift.Witness q) (h : 0 < q) : Book.Bip.IsRamsey (q + 1) (4 * q + 1)
+Book.KLift.Witness.multiply {X : Type} [Fintype X] {H : X → X → ℤ} {q m : ℕ} (a : Book.KLift.Witness q)
+  (h : Book.Barrier.Hadamard H) (c : Fintype.card X = m) : Book.KLift.Witness (m * q)
+Book.KLift.Witness.amicable {q m : ℕ} (a : Book.KLift.Witness q) (h : Book.Amicable.Available m) :
+  Book.KLift.Witness (m * q)
+Book.KLift.Witness.pow_two_mul {q : ℕ} (a : Book.KLift.Witness q) (k : ℕ) : Book.KLift.Witness (2 ^ k * q)
+Book.KLift.dyadic (k : ℕ) : Book.KLift.Witness (2 ^ k)
+Book.KLift.skew_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) : Book.KLift.Witness (p ^ e)
+Book.Bip.tensor_hadamard {q m : ℕ} (a : Book.Bip.IsRamsey (q + 1) (4 * q + 1)) (hq : 0 < q) {X : Type} [Fintype X]
+  {H : X → X → ℤ} (h : Book.Design.Hadamard H) (c : Fintype.card X = m) (hm : 0 < m) :
+  Book.Bip.IsRamsey (m * q + 1) (4 * (m * q) + 1)
+Book.Bip.pow_two_mul {q : ℕ} (a : Book.Bip.IsRamsey (q + 1) (4 * q + 1)) (hq : 0 < q) (k : ℕ) :
+  Book.Bip.IsRamsey (2 ^ k * q + 1) (4 * (2 ^ k * q) + 1)
+Book.KLift.twice_conference {V : Type} [Fintype V] {P : V → V → ℤ} (hp : Book.Conference P) :
+  Book.KLift.Witness (2 * Fintype.card V)
+Book.KLift.twice_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.KLift.Witness (2 * p ^ e)
+Book.KLift.dyadic_prime_power (p e k : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.KLift.Witness (2 ^ (k + 1) * p ^ e)
+Book.Bip.dyadic_prime_power (p e k : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.Bip.IsRamsey (2 ^ k * p ^ e + 1) (4 * (2 ^ k * p ^ e) + 1)
+Book.Bip.all_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) : Book.Bip.IsRamsey (p ^ e + 1) (4 * p ^ e + 1)
+Book.KLift.skew_next (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) : Book.KLift.Witness (2 * p ^ e + 1)
+Book.Bip.of_skew {X : Type} [Fintype X] {S : X → X → ℤ} (h : Book.BipSkew.Conference S) {n : ℕ} (hn : 2 ≤ n)
+  (card : Fintype.card X = n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.of_amicable {n : ℕ} (a : Book.Amicable.Available n) (hn : 2 ≤ n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.twice_skew_prime_power (p e k : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.Bip.IsRamsey (2 ^ k * (p ^ e + 1)) (4 * (2 ^ k * (p ^ e + 1)) - 3)
+Book.Bip.dyadic_order (k : ℕ) (hk : k ≠ 0) : Book.Bip.IsRamsey (2 ^ k) (4 * 2 ^ k - 3)
+Book.Wide.verify_skew {N : ℕ} (w : Fin N → ℕ) (small : N < 255) (size : ∀ (i : Fin N), w i >>> (8 * N) = 0)
+  (bin : ∀ (i j : Fin N), Book.Wide.digit (w i) ↑j ≤ 1) (diag : ∀ (i : Fin N), Book.Wide.digit (w i) ↑i = 0)
+  (skew : ∀ (i j : Fin N), i ≠ j → Book.Wide.digit (w i) ↑j + Book.Wide.digit (w j) ↑i = 1)
+  (dist : ∀ (i j : Fin N), i ≠ j → 2 * ((w i ^^^ w j) % 255) = N) : Book.BipSkew.Conference (Book.Wide.entry w)
+Book.GoodBlocks.checked36 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words36)
+Book.GoodBlocks.checked52 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words52)
+Book.GoodBlocks.checked76 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words76)
+Book.Bip.value_36 : Book.Bip.IsRamsey 36 141
+Book.Bip.value_52 : Book.Bip.IsRamsey 52 205
+Book.Bip.value_76 : Book.Bip.IsRamsey 76 301
+Book.BipEight.Sides.exact_value {R : Type} [Fintype R] [DecidableEq R] (p : Book.BipEight.Sides R) {n : ℕ} (hn : 2 ≤ n)
+  (card : 2 * Fintype.card R + 2 = n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.from_conference_order {V : Type} [Fintype V] {P : V → V → ℤ} (h : Book.Conference P)
+  (hp : 0 < Fintype.card V) : Book.Bip.IsRamsey (Fintype.card V + 1) (4 * Fintype.card V + 1)
+Book.Gritsenko.checked : Book.Conference (Book.Wide.entry Book.Gritsenko.rows)
+Book.KTwo.value_17 : Book.KTwo.IsRamsey 17 66
+Book.Bip.value_17 : Book.Bip.IsRamsey 17 65
+Book.Bip.value_66 : Book.Bip.IsRamsey 66 261
+Book.Bip.value_86 : Book.Bip.IsRamsey 86 341
+Book.gap_two_odd_through_265 (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 265) (ho : Odd n) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Walsh.Kit.bipartite {G I X : Type} [AddCommGroup G] [Fintype G] [Fintype I] [Fintype X] {A : I → I → ℤ} {f : I → G}
+  {v : I → X → ℤ} (h : Book.Walsh.Kit A f v) {n : ℕ} (card : Fintype.card G * Fintype.card X + 4 = 4 * n) (hn : 2 ≤ n) :
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.KTwo.value_189 : Book.KTwo.IsRamsey 189 753
+Book.Bip.value_189 : Book.Bip.IsRamsey 189 753
+Book.triple_189 : Book.IsBookRamsey 187 189 753 ∧ Book.KTwo.IsRamsey 189 753 ∧ Book.Bip.IsRamsey 189 753
+Book.triple_60 : Book.IsBookRamsey 58 60 237 ∧ Book.KTwo.IsRamsey 60 237 ∧ Book.Bip.IsRamsey 60 237
+Book.Tile.bipartite {T C X : Type} [Fintype T] [Fintype C] [Fintype X] {r : ℕ} {W : C → T → T → ℤ}
+  (h : Book.Tile.Tiling r W) {H : X → X → ℤ} (g : Book.Design.Hadamard H) (hx : 2 ≤ Fintype.card X)
+  (hs : Fintype.card T = (Fintype.card X - 2) * r + 1) {n : ℕ} (hc : Fintype.card T * Fintype.card X + 4 = 4 * n)
+  (hn : 2 ≤ n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.tile_bipartite_host {X : Type} [Fintype X] {H : X → X → ℤ} {u : ℕ} (h : Book.Design.Hadamard H) (hu : 4 ≤ u)
+  (hc : Fintype.card X = 4 * u) :
+  have n := u * (16 * u - 7) + 1;
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.tile_bipartite_pp (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (hl : 15 ≤ p ^ e) :
+  have u := (p ^ e + 1) / 4;
+  have n := u * (16 * u - 7) + 1;
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_366 : Book.Bip.IsRamsey 366 1461
+Book.triple_366 : Book.IsBookRamsey 364 366 1461 ∧ Book.KTwo.IsRamsey 366 1461 ∧ Book.Bip.IsRamsey 366 1461
+Book.Bip.through_77 (n : ℕ) (lo : 2 ≤ n) (hi : n ≤ 77) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.TwentyFour.checked : Book.Anticommuting.Pair Book.TwentyFour.H Book.TwentyFour.C
+Book.twentyfour_conference {V : Type} [Fintype V] {P : V → V → ℤ} (hp : Book.Conference P) (hq : 0 < Fintype.card V) :
+  Book.IsBookRamsey (6 * Fintype.card V - 1) (6 * Fintype.card V + 1) (24 * Fintype.card V + 1)
+Book.twentyfour_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  Book.IsBookRamsey (6 * p ^ e - 1) (6 * p ^ e + 1) (24 * p ^ e + 1)
+Book.value_245_247 : Book.IsBookRamsey 245 247 985
+Book.Bip.Pair.exact_value {G : Type} [Fintype G] [AddCommGroup G] {A B : G → ℤ} (sa : ∀ (x : G), Book.Sign (A x))
+  (sb : ∀ (x : G), Book.Sign (B x)) (ha : ∑ z, A z = 0) (hb : ∑ z, B z = 0)
+  (bound : ∀ (d : G), d ≠ 0 → Book.Double.corr A B d ≤ 0) {n : ℕ} (hn : 2 ≤ n) (size : Fintype.card G + 2 = 2 * n) :
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.Pair.of_words (n m : ℕ) [NeZero m] (a b : ℕ) (h : Book.Bip.Pair.Check Fin.val a b) (hm : m + 2 = 2 * n)
+  (hn : 2 ≤ n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_78 : Book.Bip.IsRamsey 78 309
+Book.Bip.value_134 : Book.Bip.IsRamsey 134 533
+Book.Bip.value_146 : Book.Bip.IsRamsey 146 581
+Book.GoodBlocks.checked92 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words92)
+Book.GoodBlocks.checked124 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words124)
+Book.Bip.value_92 : Book.Bip.IsRamsey 92 365
+Book.Bip.value_124 : Book.Bip.IsRamsey 124 493
+Book.Bip.through_129 (n : ℕ) (lo : 2 ≤ n) (hi : n ≤ 129) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.KOrbit.balanced {I G : Type} [Fintype I] [Fintype G] [AddCommGroup G] (a : I → I → G → ℤ)
+  (full : ∀ (i j : I) (t : G), Book.Sign (a i j t)) (symm : ∀ (i j : I) (t : G), a i j t = a j i (-t))
+  (rows : ∀ (i : I), ∑ k, ∑ t, a i k t = 0)
+  (prod : ∀ (i j : I) (d : G), i ≠ j ∨ d ≠ 0 → ∑ k, ∑ t, a i k t * a j k (t + d) ≤ 0) :
+  Book.KFour.Balanced (Book.KOrbit.matrix a)
+Book.KLift.seventeen : Book.KLift.Witness 17
+Book.KTwo.value_18 : Book.KTwo.IsRamsey 18 69
+Book.KCross.balanced {V : Type} [Fintype V] {D X : V → V → ℤ} [DecidableEq V] (d : Book.BipSkew.Core D)
+  (h : Book.KCross.Companion X) : Book.KFour.Balanced (Book.KCross.array D X)
+Book.KLift.of_skew_symmetric {I J : Type} [Fintype I] [Fintype J] {S : I → I → ℤ} {H : J → J → ℤ}
+  (s : Book.BipSkew.Conference S) (h : Book.Barrier.Hadamard H) {q : ℕ} (si : Fintype.card I = q + 1)
+  (sj : Fintype.card J = q + 1) : Book.KLift.Witness q
+Book.KLift.of_amicable {q : ℕ} (a : Book.Amicable.Available (q + 1)) : Book.KLift.Witness q
+Book.KLift.skew_and_conference {I J : Type} [Fintype I] [Fintype J] {S : I → I → ℤ} {A : J → J → ℤ}
+  (s : Book.BipSkew.Conference S) (a : Book.Conference A) {q : ℕ} (si : Fintype.card I = q + 1)
+  (sj : 2 * (Fintype.card J + 1) = q + 1) (hj : 0 < Fintype.card J) : Book.KLift.Witness q
+Book.KLift.skew_and_paley {I : Type} [Fintype I] {S : I → I → ℤ} (s : Book.BipSkew.Conference S) (p e : ℕ)
+  (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) (si : Fintype.card I = 2 * (p ^ e + 1)) :
+  Book.KLift.Witness (2 * p ^ e + 1)
+Book.KLift.thirtyfive : Book.KLift.Witness 35
+Book.KLift.fiftyone : Book.KLift.Witness 51
+Book.KLift.seventyfive : Book.KLift.Witness 75
+Book.KTwo.value_36 : Book.KTwo.IsRamsey 36 141
+Book.KTwo.lower_52 (m : ℕ) : m < 205 → ¬Book.KTwo.Forces m 52
+Book.KTwo.value_76 : Book.KTwo.IsRamsey 76 301
+Book.KPropus.checked92 : Book.Barrier.Hadamard (Book.KPropus.mat Book.KPropus.words92)
+Book.KPropus.checked124 : Book.Barrier.Hadamard (Book.KPropus.mat Book.KPropus.words124)
+Book.KLift.ninetyone : Book.KLift.Witness 91
+Book.KLift.oneTwentyThree : Book.KLift.Witness 123
+Book.KTwo.lower_92 (m : ℕ) : m < 365 → ¬Book.KTwo.Forces m 92
+Book.KTwo.lower_124 (m : ℕ) : m < 493 → ¬Book.KTwo.Forces m 124
+Book.WalshShift.Balanced.multiply {a b : ℕ} (A : Book.WalshShift.Balanced a) (B : Book.WalshShift.Balanced b) :
+  Book.WalshShift.Balanced (a * b * 2)
+Book.WalshShift.Balanced.binary (k : ℕ) : Book.WalshShift.Balanced (2 ^ k)
+Book.WalshShift.triangle {a b c : ℕ} (A : Book.WalshShift.Balanced a) (B : Book.WalshShift.Balanced b)
+  (C : Book.WalshShift.Balanced c) (ha : a < b + c) (hb : b < a + c) (hc : c < a + b) :
+  have n := 13 + 16 * (a + b + c);
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ (∀ m < 4 * n - 3, ¬Book.KTwo.Forces m n) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.binary_paths (u v : ℕ) (hu : u ≤ v) :
+  have n := 13 + 16 * 2 ^ u + 32 * 2 ^ v;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ (∀ m < 4 * n - 3, ¬Book.KTwo.Forces m n) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.binary_paths_joint (k : ℕ) :
+  have n := 77 + 256 * 64 ^ k;
+  k < n ∧
+    n % 144 = 45 ∧
+      Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.WalshShift.Balanced.five : Book.WalshShift.Balanced 5
+Book.WalshShift.Balanced.thirteen : Book.WalshShift.Balanced 13
+Book.WalshShift.Balanced.extend {a b : ℕ} (A : Book.WalshShift.Balanced a) (B : Book.WalshShift.Balanced b) (k : ℕ) :
+  Book.WalshShift.Balanced (a * (2 * b) ^ k)
+Book.WalshShift.Balanced.golay (u v w : ℕ) : Book.WalshShift.Balanced (2 ^ u * 10 ^ v * 26 ^ w)
+Book.WalshShift.Kit.bipartite {G I X : Type} [AddCommGroup G] [Fintype G] [Fintype X] {i : G → I} {s : G → ℤ}
+  {m : G → G → G} {v : I → X → ℤ} (h : Book.WalshShift.Kit i s m v) {n : ℕ}
+  (card : Fintype.card G * Fintype.card X + 4 = 4 * n) (hn : 2 ≤ n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_269 : Book.Bip.IsRamsey 269 1073
+Book.triple_333 : Book.IsBookRamsey 331 333 1329 ∧ Book.KTwo.IsRamsey 333 1329 ∧ Book.Bip.IsRamsey 333 1329
+Book.triple_parity (B r : ℕ) (hr : r < 2) :
+  ∃ n,
+    B < n ∧
+      n % 2 = r ∧
+        Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.KLift.of_conference_mate {I J : Type} [Fintype I] [Fintype J] {D : I → I → ℤ} {X : J → J → ℤ}
+  (s : Book.Conference D) (h : Book.KPolarity.Mate X) {q : ℕ} (si : Fintype.card I = q) (sj : Fintype.card J = q) :
+  Book.KLift.Witness q
+Book.KLift.paley_mate {J : Type} [Fintype J] {X : J → J → ℤ} (h : Book.KPolarity.Mate X) (p e : ℕ) (hp : Nat.Prime p)
+  (he : e ≠ 0) (hq : p ^ e % 4 = 1) (sj : Fintype.card J = p ^ e) : Book.KLift.Witness (p ^ e)
+Book.KLift.fortyone : Book.KLift.Witness 41
+Book.KTwo.value_42 : Book.KTwo.IsRamsey 42 165
+Book.KReflect.of_words (q : ℕ) [NeZero (2 * q)] (s : Fin (2 * q)) (a b : ℕ) (h : Book.KReflect.Check Fin.val s a b) :
+  Book.KLift.Witness q
+Book.KLift.seventyseven : Book.KLift.Witness 77
+Book.KTwo.value_78 : Book.KTwo.IsRamsey 78 309
+Book.KLift.fiftythree : Book.KLift.Witness 53
+Book.KTwo.value_54 : Book.KTwo.IsRamsey 54 213
+Book.KTwist.balanced {G : Type} [AddCommGroup G] [Fintype G] {A B : G → ℤ} (t : Book.KTwist.Involution G)
+  (sa : ∀ (x : G), Book.Sign (A x)) (sb : ∀ (x : G), Book.Sign (B x)) (ra : ∀ (x : G), A (-t.r x) = A x)
+  (rb : ∀ (x : G), B (t.r x) = B x) (ha : ∑ x, A x = 0) (hb : ∑ x, B x = 0)
+  (bound : ∀ (d : G), d ≠ 0 → Book.Double.corr A B d ≤ 0) : Book.KFour.Balanced (Book.KTwist.mat t A B)
+Book.KTwist.gap_exact {G : Type} [AddCommGroup G] [Fintype G] {A B : G → ℤ} (t : Book.KTwist.Involution G)
+  (sa : ∀ (x : G), Book.Sign (A x)) (sb : ∀ (x : G), Book.Sign (B x)) (ra : ∀ (x : G), A (-t.r x) = A x)
+  (rb : ∀ (x : G), B (t.r x) = B x) (ha : ∑ x, A x = 2) (hb : ∑ x, B x = 2) (hd : ∀ (x : G), A (t.r x - x) = 1)
+  (bound : ∀ (d : G), d ≠ 0 → Book.Double.corr A B d ≤ 0) {n : ℕ} (hn : Fintype.card G + 2 = 2 * n) (h3 : 3 ≤ n)
+  (he : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.KTwist.of_product (q p r : ℕ) [NeZero p] [NeZero r] (a b : ℕ)
+  (h : Book.KTwist.Check Book.KTwist.reflect Book.EvenPair.index3 a b 0) (size : p * r = q) : Book.KLift.Witness q
+Book.KTwist.gap_product (n p r : ℕ) [NeZero p] [NeZero r] (a b : ℕ)
+  (h : Book.KTwist.Check Book.KTwist.reflect Book.EvenPair.index3 a b 2)
+  (diag : ∀ (x : Fin p × Fin r × Fin 2), Book.EvenPair.word a (Book.EvenPair.index3 (Book.KTwist.reflect.r x - x)) = 1)
+  (size : p * r + 1 = n) (h3 : 3 ≤ n) (he : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.value_64_66 : Book.IsBookRamsey 64 66 261
+Book.KLift.sixtyfive : Book.KLift.Witness 65
+Book.KTwo.lower_66 (m : ℕ) : m < 261 → ¬Book.KTwo.Forces m 66
+Book.Szekeres.skew_data (F : Type) [Field F] [Fintype F] [DecidableEq F] [Fintype (Book.Szekeres.G F)]
+  (hq : Fintype.card F % 4 = 3) :
+  2 * Fintype.card (Book.Szekeres.G F) + 1 = Fintype.card F ∧
+    (∀ (x : Book.Szekeres.G F), Book.Sign (Book.Szekeres.X x)) ∧
+      (∀ (x : Book.Szekeres.G F), Book.Sign (Book.Szekeres.Y x)) ∧
+        ∑ x, Book.Szekeres.X x = -1 ∧
+          ∑ x, Book.Szekeres.Y x = 1 ∧
+            (∀ (x : Book.Szekeres.G F), 0 ≤ Book.Szekeres.Y x + Book.Szekeres.Y (-x)) ∧
+              ∀ (t : Book.Szekeres.G F), t ≠ 0 → Book.Double.corr Book.Szekeres.X Book.Szekeres.Y t = -2
+Book.Bip.Interleave.normalized {G : Type} [Fintype G] [AddCommGroup G] [DecidableEq G] {U V : G → ℤ}
+  (s : ∀ (z : G), Book.Sign (U z)) (t : ∀ (z : G), Book.Sign (V z)) (su : ∑ z, U z = 1) (sv : ∑ z, V z = 1)
+  (e : U 0 = 1) (odd : ∀ (d : G), 0 ≤ V d + V (-d)) (lags : ∀ (d : G), d ≠ 0 → Book.Double.corr U V d = -2) {n : ℕ}
+  (size : Fintype.card G + 1 = n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.Interleave.from_pair {G : Type} [Fintype G] [AddCommGroup G] {X Y : G → ℤ} (s : ∀ (z : G), Book.Sign (X z))
+  (t : ∀ (z : G), Book.Sign (Y z)) (sx : ∑ z, X z = -1) (sy : ∑ z, Y z = 1) (odd : ∀ (d : G), 0 ≤ Y d + Y (-d))
+  (lags : ∀ (d : G), d ≠ 0 → Book.Double.corr X Y d = -2) {n : ℕ} (size : Fintype.card G + 1 = n) :
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.half_field (F : Type) [Field F] [Fintype F] (hq : Fintype.card F % 4 = 3) {n : ℕ}
+  (hs : Fintype.card F + 1 = 2 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.half_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) {n : ℕ}
+  (hs : p ^ e + 1 = 2 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_142 : Book.Bip.IsRamsey 142 565
+Book.Bip.value_130 : Book.Bip.IsRamsey 130 517
+Book.GoodBlocks.checked148 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words148)
+Book.Bip.value_148 : Book.Bip.IsRamsey 148 589
+Book.Bip.through_161 (n : ℕ) (lo : 2 ≤ n) (hi : n ≤ 161) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Propus.Twin.exact_value {V : Type} [Fintype V] [DecidableEq V] {W : V × Bool → V × Bool → ℤ} {w : ℤ}
+  (f : Book.Propus.Twin W w) (hw : 2 ≤ w) {n : ℕ} (size : Fintype.card V + 1 = n) (hn : 3 ≤ n) (he : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Propus.Triple.orth {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {a c d : G → ℤ}
+  (h : Book.Propus.Triple a c d) (u v : (Bool × G) × Bool) :
+  Book.Amicable.gram (Book.Propus.weigh a c d) (Book.Propus.weigh a c d) u v =
+    if u = v then 4 * ↑(Fintype.card G) - 2 else 0
+Book.Propus.Triple.exact_value {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {a c d : G → ℤ}
+  (h : Book.Propus.Triple a c d) (hp : 0 < Fintype.card G) :
+  Book.IsBookRamsey (2 * Fintype.card G - 1) (2 * Fintype.card G + 1) (8 * Fintype.card G + 1)
+Book.Propus.Case267.checked : Book.Propus.Triple Book.Propus.Case267.a Book.Propus.Case267.c Book.Propus.Case267.d
+Book.value_265_267 : Book.IsBookRamsey 265 267 1065
+Book.gap_two_odd_through_267 (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 267) (ho : Odd n) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+'Book.consecutive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Double.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.W59.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_58_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.gap_two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.of_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.powers_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_25_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_33_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_49_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_57_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.W103.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_102_103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.W183.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_182_183' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Quartic.even_exists_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Quartic.EvenChar.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Quartic.EvenChar.real_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Quartic.from_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.quartic_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.quartic_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.arithmetic_102_103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.arithmetic_182_183' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_222_223' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_282_283' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_482_483' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_702_703' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_842_843' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_1122_1123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_1422_1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Double.gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.EvenPair.of_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_30_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_32_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_34_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_36_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_38_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_40_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_42_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_43_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_44_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_46_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_48_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_50_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_52_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_54_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_56_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_58_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_60_62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.necessary_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.even_books' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.even_books_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.gap_two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.gap_two_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.gap_two_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.tile_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.trivial_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Szekeres.legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Szekeres.of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Szekeres.of_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.szekeres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Six.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Six.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.gap_two_through_63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.gap_two_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Anticommuting.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Sixteen.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.sixteen_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.sixteen_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.sixteen_powers_of_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_67_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.ThirtyTwo.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.thirtytwo_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.thirtytwo_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_135_137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_231_233' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Ternary.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.Border.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.Border.mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.seventeen_mod' depends on axioms: [propext, Quot.sound]
+'Book.seventeen_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.seventeen_not_square' depends on axioms: [propext, Quot.sound]
+'Book.seventeen_no_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.of_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.design_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.design_even_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.design_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.design_32_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_94_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_188_190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_472_474' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Skew.Pattern.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.skew_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_87_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.Bounds.group_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.Bounds.conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.mod_three_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.hadamard_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.prime_power_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_474' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.joint_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.joint_even_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Compact.Frame.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.compact_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.odd_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.compact_43_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_139_141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_331_333' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Compact.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Compact.not_square' depends on axioms: [propext, Quot.sound]
+'Book.Compact.no_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Compact.no_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Compact.no_design' depends on axioms: [propext, Quot.sound]
+'Book.Amicable.of_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Amicable.Input.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.amicable_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.amicable_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.amicable_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.amicable_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Reflected.Kernel.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.reflected_eight_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.double_odd_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_93_95' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_117_119' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_141_143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_157_159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.mirror_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.mirror_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.odd_pair_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.odd_pair_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_475_477' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.OddPair.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.OddPair.no_prime_plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.OddPair.no_amicable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.OddPair.no_four_tile' depends on axioms: [propext, Quot.sound]
+'Book.Circle.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Orthogonal.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Orthogonal.remove_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Orthogonal.two_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.Border.two_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.of_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.conference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.upper_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.diagonal_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.nonsquare_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.not_two_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.nonsquare_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_139' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_1744' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.joint_powers_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KFour.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.four_prime_power_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.four_prime_power_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.four_powers_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Tile.of_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Tile.shape_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_joint_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_364_366' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_366' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_734_736' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_1858_1860' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_1860' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.plane_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_272_274' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.plane_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.plane_joint_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.plane_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_454_456' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_456' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_6016_6018' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_6018' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.exact_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.exact_of_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Limited.mass_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Limited.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.unbalanced_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.four_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Wide.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Mathon.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_91_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Ridge153.conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_153_155' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_305_307' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Verma85.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_171_173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_183_185' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Ridge185.conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_185_187' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_369_371' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.five_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.five_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.five_joint_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_152_154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_916_918' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_918' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Walsh.Kit.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Walsh.Case189.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_187_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Kit.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Case269.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_267_269' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_269' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Ridge117.conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_235_237' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_233_235' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.BipSix.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.six_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Transfer.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Transfer.symmetric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Transfer.books_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Transfer.three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.cut_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.of_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.of_prime_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.of_upper_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.BipEight.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.eight_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.odd_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.amicable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.pow_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.skew_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.tensor_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.pow_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.twice_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.twice_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.dyadic_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.dyadic_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.all_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.skew_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.of_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.of_amicable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.twice_skew_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.dyadic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Wide.verify_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.BipEight.Sides.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.from_conference_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Gritsenko.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.gap_two_odd_through_265' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Walsh.Kit.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Tile.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_bipartite_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_bipartite_pp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_366' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_366' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.through_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.TwentyFour.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.twentyfour_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.twentyfour_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_245_247' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Pair.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Pair.of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.through_129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KOrbit.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KCross.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.of_skew_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.of_amicable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.skew_and_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.skew_and_paley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.thirtyfive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.fiftyone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.seventyfive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KPropus.checked92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KPropus.checked124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.ninetyone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.oneTwentyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.binary_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.binary_paths_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.golay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Kit.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_269' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_333' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.of_conference_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.paley_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.fortyone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KReflect.of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.seventyseven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.fiftythree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwist.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwist.gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwist.of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwist.gap_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_64_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.sixtyfive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Szekeres.skew_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Interleave.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Interleave.from_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.half_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.half_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_130' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.through_161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Propus.Twin.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Propus.Triple.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Propus.Triple.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Propus.Case267.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_265_267' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.gap_two_odd_through_267' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+python check_graphs.py
+R(B30, B32) >= 125
+  red :  3751 edges, max 29 < 30, pages -> edges {27: 124, 28: 651, 29: 2976}
+  blue:  3875 edges, max 31 < 32, pages -> edges {29: 124, 30: 651, 31: 3100}
+  Verified all 7626 unordered pairs.
+R(B32, B34) >= 133
+  red :  4257 edges, max 31 < 32, pages -> edges {28: 66, 29: 132, 30: 561, 31: 3498}
+  blue:  4389 edges, max 33 < 34, pages -> edges {30: 66, 31: 132, 32: 561, 33: 3630}
+  Verified all 8646 unordered pairs.
+R(B34, B36) >= 141
+  red :  4795 edges, max 33 < 34, pages -> edges {30: 105, 31: 70, 32: 700, 33: 3920}
+  blue:  4935 edges, max 35 < 36, pages -> edges {32: 105, 33: 70, 34: 700, 35: 4060}
+  Verified all 9730 unordered pairs.
+R(B36, B38) >= 149
+  red :  5365 edges, max 35 < 36, pages -> edges {32: 111, 33: 222, 34: 518, 35: 4514}
+  blue:  5513 edges, max 37 < 38, pages -> edges {34: 111, 35: 222, 36: 518, 37: 4662}
+  Verified all 10878 unordered pairs.
+R(B38, B40) >= 157
+  red :  5967 edges, max 37 < 38, pages -> edges {35: 390, 36: 663, 37: 4914}
+  blue:  6123 edges, max 39 < 40, pages -> edges {37: 390, 38: 663, 39: 5070}
+  Verified all 12090 unordered pairs.
+R(B40, B42) >= 165
+  red :  6601 edges, max 39 < 40, pages -> edges {36: 82, 37: 82, 38: 1189, 39: 5248}
+  blue:  6765 edges, max 41 < 42, pages -> edges {38: 82, 39: 82, 40: 1189, 41: 5412}
+  Verified all 13366 unordered pairs.
+R(B42, B44) >= 173
+  red :  7267 edges, max 41 < 42, pages -> edges {30: 43, 39: 258, 40: 774, 41: 6192}
+  blue:  7439 edges, max 43 < 44, pages -> edges {32: 43, 41: 258, 42: 774, 43: 6364}
+  Verified all 14706 unordered pairs.
+R(B43, B45) >= 177
+  red :  7612 edges, max 42 < 43, pages -> edges {40: 220, 41: 1408, 42: 5984}
+  blue:  7788 edges, max 44 < 45, pages -> edges {42: 220, 43: 1408, 44: 6160}
+  Verified all 15400 unordered pairs.
+R(B44, B46) >= 181
+  red :  7965 edges, max 43 < 44, pages -> edges {39: 90, 41: 270, 42: 1035, 43: 6570}
+  blue:  8145 edges, max 45 < 46, pages -> edges {41: 90, 43: 270, 44: 1035, 45: 6750}
+  Verified all 16110 unordered pairs.
+R(B46, B48) >= 189
+  red :  8695 edges, max 45 < 46, pages -> edges {42: 188, 43: 376, 44: 799, 45: 7332}
+  blue:  8883 edges, max 47 < 48, pages -> edges {44: 188, 45: 376, 46: 799, 47: 7520}
+  Verified all 17578 unordered pairs.
+R(B48, B50) >= 197
+  red :  9457 edges, max 47 < 48, pages -> edges {42: 49, 45: 294, 46: 1470, 47: 7644}
+  blue:  9653 edges, max 49 < 50, pages -> edges {44: 49, 47: 294, 48: 1470, 49: 7840}
+  Verified all 19110 unordered pairs.
+R(B50, B52) >= 205
+  red : 10251 edges, max 49 < 50, pages -> edges {45: 204, 46: 102, 47: 102, 48: 1173, 49: 8670}
+  blue: 10455 edges, max 51 < 52, pages -> edges {47: 204, 48: 102, 49: 102, 50: 1173, 51: 8874}
+  Verified all 20706 unordered pairs.
+R(B52, B54) >= 213
+  red : 11077 edges, max 51 < 52, pages -> edges {48: 53, 49: 848, 50: 848, 51: 9328}
+  blue: 11289 edges, max 53 < 54, pages -> edges {50: 53, 51: 848, 52: 848, 53: 9540}
+  Verified all 22366 unordered pairs.
+R(B54, B56) >= 221
+  red : 11935 edges, max 53 < 54, pages -> edges {50: 110, 51: 440, 52: 1705, 53: 9680}
+  blue: 12155 edges, max 55 < 56, pages -> edges {52: 110, 53: 440, 54: 1705, 55: 9900}
+  Verified all 24090 unordered pairs.
+R(B56, B58) >= 229
+  red : 12825 edges, max 55 < 56, pages -> edges {51: 114, 52: 114, 53: 456, 54: 1425, 55: 10716}
+  blue: 13053 edges, max 57 < 58, pages -> edges {53: 114, 54: 114, 55: 456, 56: 1425, 57: 10944}
+  Verified all 25878 unordered pairs.
+R(B58, B60) >= 237
+  red : 13747 edges, max 57 < 58, pages -> edges {54: 236, 55: 472, 56: 1711, 57: 11328}
+  blue: 13983 edges, max 59 < 60, pages -> edges {56: 236, 57: 472, 58: 1711, 59: 11564}
+  Verified all 27730 unordered pairs.
+R(B60, B62) >= 245
+  red : 14701 edges, max 59 < 60, pages -> edges {50: 61, 58: 3050, 59: 11590}
+  blue: 14945 edges, max 61 < 62, pages -> edges {52: 61, 60: 3050, 61: 11834}
+  Verified all 29646 unordered pairs.
+Gap-two word certificates: 17 graphs, 295656 unordered pairs.
+R(B1, B3) >= 9
+  red :    10 edges, max 0 < 1, pages -> edges {0: 10}
+  blue:    18 edges, max 2 < 3, pages -> edges {2: 18}
+  Verified all 28 unordered pairs.
+R(B2, B4) >= 13
+  red :    27 edges, max 1 < 2, pages -> edges {0: 3, 1: 24}
+  blue:    39 edges, max 3 < 4, pages -> edges {2: 3, 3: 36}
+  Verified all 66 unordered pairs.
+R(B3, B5) >= 17
+  red :    48 edges, max 2 < 3, pages -> edges {2: 48}
+  blue:    72 edges, max 4 < 5, pages -> edges {4: 72}
+  Verified all 120 unordered pairs.
+R(B4, B6) >= 22
+  red :   105 edges, max 3 < 4, pages -> edges {3: 105}
+  blue:   105 edges, max 5 < 6, pages -> edges {5: 105}
+  Verified all 210 unordered pairs.
+R(B5, B7) >= 25
+  red :   126 edges, max 4 < 5, pages -> edges {2: 12, 4: 114}
+  blue:   150 edges, max 6 < 7, pages -> edges {4: 12, 6: 138}
+  Verified all 276 unordered pairs.
+R(B6, B8) >= 29
+  red :   175 edges, max 5 < 6, pages -> edges {4: 35, 5: 140}
+  blue:   203 edges, max 7 < 8, pages -> edges {6: 35, 7: 168}
+  Verified all 378 unordered pairs.
+R(B7, B9) >= 33
+  red :   240 edges, max 6 < 7, pages -> edges {6: 240}
+  blue:   256 edges, max 8 < 9, pages -> edges {4: 32, 8: 224}
+  Verified all 496 unordered pairs.
+R(B8, B10) >= 37
+  red :   297 edges, max 7 < 8, pages -> edges {6: 63, 7: 234}
+  blue:   333 edges, max 9 < 10, pages -> edges {8: 63, 9: 270}
+  Verified all 630 unordered pairs.
+R(B9, B11) >= 41
+  red :   370 edges, max 8 < 9, pages -> edges {6: 40, 8: 330}
+  blue:   410 edges, max 10 < 11, pages -> edges {8: 40, 10: 370}
+  Verified all 780 unordered pairs.
+R(B10, B12) >= 45
+  red :   451 edges, max 9 < 10, pages -> edges {7: 22, 8: 55, 9: 374}
+  blue:   495 edges, max 11 < 12, pages -> edges {9: 22, 10: 55, 11: 418}
+  Verified all 946 unordered pairs.
+R(B11, B13) >= 49
+  red :   552 edges, max 10 < 11, pages -> edges {8: 48, 10: 504}
+  blue:   576 edges, max 12 < 13, pages -> edges {10: 96, 12: 480}
+  Verified all 1128 unordered pairs.
+R(B12, B14) >= 53
+  red :   637 edges, max 11 < 12, pages -> edges {8: 13, 10: 104, 11: 520}
+  blue:   689 edges, max 13 < 14, pages -> edges {10: 13, 12: 104, 13: 572}
+  Verified all 1326 unordered pairs.
+R(B13, B15) >= 57
+  red :   756 edges, max 12 < 13, pages -> edges {0: 28, 12: 728}
+  blue:   784 edges, max 14 < 15, pages -> edges {13: 56, 14: 728}
+  Verified all 1540 unordered pairs.
+R(B14, B16) >= 61
+  red :   855 edges, max 13 < 14, pages -> edges {11: 60, 12: 75, 13: 720}
+  blue:   915 edges, max 15 < 16, pages -> edges {13: 60, 14: 75, 15: 780}
+  Verified all 1770 unordered pairs.
+R(B15, B17) >= 65
+  red :   992 edges, max 14 < 15, pages -> edges {10: 64, 14: 928}
+  blue:  1024 edges, max 16 < 17, pages -> edges {12: 64, 16: 960}
+  Verified all 2016 unordered pairs.
+R(B16, B18) >= 69
+  red :  1105 edges, max 15 < 16, pages -> edges {13: 34, 14: 187, 15: 884}
+  blue:  1173 edges, max 17 < 18, pages -> edges {15: 34, 16: 187, 17: 952}
+  Verified all 2278 unordered pairs.
+R(B17, B19) >= 73
+  red :  1242 edges, max 16 < 17, pages -> edges {14: 144, 16: 1098}
+  blue:  1314 edges, max 18 < 19, pages -> edges {16: 144, 18: 1170}
+  Verified all 2556 unordered pairs.
+R(B18, B20) >= 77
+  red :  1387 edges, max 17 < 18, pages -> edges {15: 76, 16: 171, 17: 1140}
+  blue:  1463 edges, max 19 < 20, pages -> edges {17: 76, 18: 171, 19: 1216}
+  Verified all 2850 unordered pairs.
+R(B19, B21) >= 81
+  red :  1520 edges, max 18 < 19, pages -> edges {18: 1520}
+  blue:  1640 edges, max 20 < 21, pages -> edges {4: 40, 20: 1600}
+  Verified all 3160 unordered pairs.
+R(B20, B22) >= 85
+  red :  1701 edges, max 19 < 20, pages -> edges {17: 126, 18: 147, 19: 1428}
+  blue:  1785 edges, max 21 < 22, pages -> edges {19: 126, 20: 147, 21: 1512}
+  Verified all 3486 unordered pairs.
+R(B21, B23) >= 89
+  red :  1870 edges, max 20 < 21, pages -> edges {18: 220, 20: 1650}
+  blue:  1958 edges, max 22 < 23, pages -> edges {20: 220, 22: 1738}
+  Verified all 3828 unordered pairs.
+R(B22, B24) >= 93
+  red :  2047 edges, max 21 < 22, pages -> edges {19: 92, 20: 299, 21: 1656}
+  blue:  2139 edges, max 23 < 24, pages -> edges {21: 92, 22: 299, 23: 1748}
+  Verified all 4186 unordered pairs.
+R(B23, B25) >= 97
+  red :  2256 edges, max 22 < 23, pages -> edges {6: 48, 22: 2208}
+  blue:  2304 edges, max 24 < 25, pages -> edges {20: 96, 24: 2208}
+  Verified all 4560 unordered pairs.
+R(B24, B26) >= 101
+  red :  2425 edges, max 23 < 24, pages -> edges {21: 150, 22: 275, 23: 2000}
+  blue:  2525 edges, max 25 < 26, pages -> edges {23: 150, 24: 275, 25: 2100}
+  Verified all 4950 unordered pairs.
+R(B25, B27) >= 105
+  red :  2626 edges, max 24 < 25, pages -> edges {22: 312, 24: 2314}
+  blue:  2730 edges, max 26 < 27, pages -> edges {24: 312, 26: 2418}
+  Verified all 5356 unordered pairs.
+R(B26, B28) >= 109
+  red :  2835 edges, max 25 < 26, pages -> edges {23: 162, 24: 351, 25: 2322}
+  blue:  2943 edges, max 27 < 28, pages -> edges {25: 162, 26: 351, 27: 2430}
+  Verified all 5778 unordered pairs.
+R(B27, B29) >= 113
+  red :  3024 edges, max 26 < 27, pages -> edges {26: 3024}
+  blue:  3192 edges, max 28 < 29, pages -> edges {4: 56, 28: 3136}
+  Verified all 6216 unordered pairs.
+R(B28, B30) >= 117
+  red :  3277 edges, max 27 < 28, pages -> edges {24: 87, 25: 116, 26: 290, 27: 2784}
+  blue:  3393 edges, max 29 < 30, pages -> edges {26: 87, 27: 116, 28: 290, 29: 2900}
+  Verified all 6670 unordered pairs.
+R(B29, B31) >= 121
+  red :  3510 edges, max 28 < 29, pages -> edges {26: 420, 28: 3090}
+  blue:  3630 edges, max 30 < 31, pages -> edges {28: 420, 30: 3210}
+  Verified all 7140 unordered pairs.
+R(B31, B33) >= 129
+  red :  4000 edges, max 30 < 31, pages -> edges {27: 64, 28: 192, 29: 384, 30: 3360}
+  blue:  4128 edges, max 32 < 33, pages -> edges {29: 64, 30: 192, 31: 384, 32: 3488}
+  Verified all 8128 unordered pairs.
+R(B33, B35) >= 137
+  red :  4522 edges, max 32 < 33, pages -> edges {30: 544, 32: 3978}
+  blue:  4658 edges, max 34 < 35, pages -> edges {32: 544, 34: 4114}
+  Verified all 9180 unordered pairs.
+R(B35, B37) >= 145
+  red :  5040 edges, max 34 < 35, pages -> edges {34: 5040}
+  blue:  5256 edges, max 36 < 37, pages -> edges {4: 72, 36: 5184}
+  Verified all 10296 unordered pairs.
+R(B37, B39) >= 153
+  red :  5700 edges, max 36 < 37, pages -> edges {0: 76, 36: 5624}
+  blue:  5776 edges, max 38 < 39, pages -> edges {37: 152, 38: 5624}
+  Verified all 11476 unordered pairs.
+R(B39, B41) >= 161
+  red :  6320 edges, max 38 < 39, pages -> edges {6: 80, 38: 6240}
+  blue:  6400 edges, max 40 < 41, pages -> edges {36: 160, 40: 6240}
+  Verified all 12720 unordered pairs.
+R(B41, B43) >= 169
+  red :  6930 edges, max 40 < 41, pages -> edges {38: 840, 40: 6090}
+  blue:  7098 edges, max 42 < 43, pages -> edges {40: 840, 42: 6258}
+  Verified all 14028 unordered pairs.
+R(B45, B47) >= 185
+  red :  8326 edges, max 44 < 45, pages -> edges {42: 1012, 44: 7314}
+  blue:  8510 edges, max 46 < 47, pages -> edges {44: 1012, 46: 7498}
+  Verified all 16836 unordered pairs.
+R(B47, B49) >= 193
+  red :  9120 edges, max 46 < 47, pages -> edges {14: 96, 42: 192, 46: 8832}
+  blue:  9216 edges, max 48 < 49, pages -> edges {44: 192, 48: 9024}
+  Verified all 18336 unordered pairs.
+R(B49, B51) >= 201
+  red :  9850 edges, max 48 < 49, pages -> edges {46: 1200, 48: 8650}
+  blue: 10050 edges, max 50 < 51, pages -> edges {48: 1200, 50: 8850}
+  Verified all 19900 unordered pairs.
+R(B51, B53) >= 209
+  red : 10608 edges, max 50 < 51, pages -> edges {50: 10608}
+  blue: 10920 edges, max 52 < 53, pages -> edges {4: 104, 52: 10816}
+  Verified all 21528 unordered pairs.
+R(B53, B55) >= 217
+  red : 11556 edges, max 52 < 53, pages -> edges {0: 108, 52: 11448}
+  blue: 11664 edges, max 54 < 55, pages -> edges {53: 216, 54: 11448}
+  Verified all 23220 unordered pairs.
+R(B55, B57) >= 225
+  red : 12432 edges, max 54 < 55, pages -> edges {6: 112, 54: 12320}
+  blue: 12544 edges, max 56 < 57, pages -> edges {52: 224, 56: 12320}
+  Verified all 24976 unordered pairs.
+R(B57, B59) >= 233
+  red : 13282 edges, max 56 < 57, pages -> edges {54: 1624, 56: 11658}
+  blue: 13514 edges, max 58 < 59, pages -> edges {56: 1624, 58: 11890}
+  Verified all 26796 unordered pairs.
+R(B59, B61) >= 241
+  red : 14160 edges, max 58 < 59, pages -> edges {58: 14160}
+  blue: 14520 edges, max 60 < 61, pages -> edges {4: 120, 60: 14400}
+  Verified all 28680 unordered pairs.
+R(B61, B63) >= 249
+  red : 15252 edges, max 60 < 61, pages -> edges {0: 124, 60: 15128}
+  blue: 15376 edges, max 62 < 63, pages -> edges {61: 248, 62: 15128}
+  Verified all 30628 unordered pairs.
+Gap-two interval: 3..63, 61 graphs, 647108 unordered pairs.
+b(K(2,6), K(2,6)) >= 21, symmetric cyclic array verified.
+  K(2,78), left  pair, red  max 77 < 78
+  K(2,78), left  pair, blue max 77 < 78
+  K(2,78), right pair, red  max 77 < 78
+  K(2,78), right pair, blue max 77 < 78
+  b(K(2,78),K(2,78)) >= 309
+  K(2,146), left  pair, red  max 145 < 146
+  K(2,146), left  pair, blue max 145 < 146
+  K(2,146), right pair, red  max 145 < 146
+  K(2,146), right pair, blue max 145 < 146
+  b(K(2,146),K(2,146)) >= 581
+  K(2,134), left  pair, red  max 133 < 134
+  K(2,134), left  pair, blue max 133 < 134
+  K(2,134), right pair, red  max 133 < 134
+  K(2,134), right pair, blue max 133 < 134
+  b(K(2,134),K(2,134)) >= 533
+  K(2,130), left  pair, red  max 129 < 130
+  K(2,130), left  pair, blue max 129 < 130
+  K(2,130), right pair, red  max 129 < 130
+  K(2,130), right pair, blue max 129 < 130
+  b(K(2,130),K(2,130)) >= 517
+R(B64, B66) >= 261
+  red : 16705 edges, max 63 < 64, pages -> edges {57: 130, 60: 715, 62: 1170, 63: 14690}
+  blue: 16965 edges, max 65 < 66, pages -> edges {59: 130, 62: 715, 64: 1170, 65: 14950}
+  Verified all 33670 unordered pairs.
+  K(2,66) in complete host, red max 65 < 66
+  K(2,66) in complete host, blue max 65 < 66
+  R(K(2,66),K(2,66)) >= 261
+  K(2,54) in complete host, red max 53 < 54
+  K(2,54) in complete host, blue max 53 < 54
+  R(K(2,54),K(2,54)) >= 213
+  K(2,78) in complete host, red max 77 < 78
+  K(2,78) in complete host, blue max 77 < 78
+  R(K(2,78),K(2,78)) >= 309
+R(B63, B65) >= 257
+  red : 16192 edges, max 62 < 63, pages -> edges {0: 64, 62: 16128}
+  blue: 16448 edges, max 64 < 65, pages -> edges {2: 64, 64: 16384}
+  Verified all 32640 unordered pairs.
+R(B65, B67) >= 265
+  red : 17226 edges, max 64 < 65, pages -> edges {62: 2112, 64: 15114}
+  blue: 17490 edges, max 66 < 67, pages -> edges {64: 2112, 66: 15378}
+  Verified all 34716 unordered pairs.
+R(B67, B69) >= 273
+  red : 18292 edges, max 66 < 67, pages -> edges {62: 1088, 64: 68, 66: 17136}
+  blue: 18564 edges, max 68 < 69, pages -> edges {64: 1088, 66: 68, 68: 17408}
+  Verified all 36856 unordered pairs.
+R(B69, B71) >= 281
+  red : 19390 edges, max 68 < 69, pages -> edges {66: 2380, 68: 17010}
+  blue: 19670 edges, max 70 < 71, pages -> edges {68: 2380, 70: 17290}
+  Verified all 39060 unordered pairs.
+R(B71, B73) >= 289
+  red : 20520 edges, max 70 < 71, pages -> edges {0: 72, 70: 20448}
+  blue: 20808 edges, max 72 < 73, pages -> edges {2: 72, 72: 20736}
+  Verified all 41328 unordered pairs.
+R(B73, B75) >= 297
+  red : 21682 edges, max 72 < 73, pages -> edges {0: 74, 72: 21608}
+  blue: 21978 edges, max 74 < 75, pages -> edges {2: 74, 74: 21904}
+  Verified all 43660 unordered pairs.
+R(B75, B77) >= 305
+  red : 22800 edges, max 74 < 75, pages -> edges {74: 22800}
+  blue: 23256 edges, max 76 < 77, pages -> edges {4: 152, 76: 23104}
+  Verified all 46056 unordered pairs.
+R(B77, B79) >= 313
+  red : 24102 edges, max 76 < 77, pages -> edges {74: 2964, 76: 21138}
+  blue: 24414 edges, max 78 < 79, pages -> edges {76: 2964, 78: 21450}
+  Verified all 48516 unordered pairs.
+R(B79, B81) >= 321
+  red : 25360 edges, max 78 < 79, pages -> edges {0: 80, 78: 25280}
+  blue: 25680 edges, max 80 < 81, pages -> edges {2: 80, 80: 25600}
+  Verified all 51040 unordered pairs.
+R(B81, B83) >= 329
+  red : 26650 edges, max 80 < 81, pages -> edges {78: 3280, 80: 23370}
+  blue: 26978 edges, max 82 < 83, pages -> edges {80: 3280, 82: 23698}
+  Verified all 53628 unordered pairs.
+R(B83, B85) >= 337
+  red : 27972 edges, max 82 < 83, pages -> edges {0: 84, 82: 27888}
+  blue: 28308 edges, max 84 < 85, pages -> edges {2: 84, 84: 28224}
+  Verified all 56280 unordered pairs.
+R(B85, B87) >= 345
+  red : 29326 edges, max 84 < 85, pages -> edges {82: 3612, 84: 25714}
+  blue: 29670 edges, max 86 < 87, pages -> edges {84: 3612, 86: 26058}
+  Verified all 58996 unordered pairs.
+R(B87, B89) >= 353
+  red : 30712 edges, max 86 < 87, pages -> edges {0: 88, 86: 30624}
+  blue: 31064 edges, max 88 < 89, pages -> edges {2: 88, 88: 30976}
+  Verified all 61776 unordered pairs.
+R(B89, B91) >= 361
+  red : 32130 edges, max 88 < 89, pages -> edges {0: 90, 88: 32040}
+  blue: 32490 edges, max 90 < 91, pages -> edges {2: 90, 90: 32400}
+  Verified all 64620 unordered pairs.
+R(B91, B93) >= 369
+  red : 33488 edges, max 90 < 91, pages -> edges {90: 33488}
+  blue: 34040 edges, max 92 < 93, pages -> edges {4: 184, 92: 33856}
+  Verified all 67528 unordered pairs.
+R(B93, B95) >= 377
+  red : 35064 edges, max 92 < 93, pages -> edges {90: 4416, 92: 30648}
+  blue: 35436 edges, max 94 < 95, pages -> edges {92: 4236, 94: 31200}
+  Verified all 70500 unordered pairs.
+R(B95, B97) >= 385
+  red : 36576 edges, max 94 < 95, pages -> edges {0: 96, 94: 36480}
+  blue: 36960 edges, max 96 < 97, pages -> edges {2: 96, 96: 36864}
+  Verified all 73536 unordered pairs.
+R(B97, B99) >= 393
+  red : 38122 edges, max 96 < 97, pages -> edges {0: 98, 96: 38024}
+  blue: 38514 edges, max 98 < 99, pages -> edges {2: 98, 98: 38416}
+  Verified all 76636 unordered pairs.
+R(B99, B101) >= 401
+  red : 39600 edges, max 98 < 99, pages -> edges {98: 39600}
+  blue: 40200 edges, max 100 < 101, pages -> edges {4: 200, 100: 40000}
+  Verified all 79800 unordered pairs.
+R(B101, B103) >= 409
+  red : 41310 edges, max 100 < 101, pages -> edges {98: 5100, 100: 36210}
+  blue: 41718 edges, max 102 < 103, pages -> edges {100: 5100, 102: 36618}
+  Verified all 83028 unordered pairs.
+R(B103, B105) >= 417
+  red : 42952 edges, max 102 < 103, pages -> edges {0: 104, 102: 42848}
+  blue: 43368 edges, max 104 < 105, pages -> edges {2: 104, 104: 43264}
+  Verified all 86320 unordered pairs.
+R(B105, B107) >= 425
+  red : 44626 edges, max 104 < 105, pages -> edges {102: 5512, 104: 39114}
+  blue: 45050 edges, max 106 < 107, pages -> edges {104: 5512, 106: 39538}
+  Verified all 89676 unordered pairs.
+R(B107, B109) >= 433
+  red : 46332 edges, max 106 < 107, pages -> edges {0: 108, 106: 46224}
+  blue: 46764 edges, max 108 < 109, pages -> edges {2: 108, 108: 46656}
+  Verified all 93096 unordered pairs.
+R(B109, B111) >= 441
+  red : 48070 edges, max 108 < 109, pages -> edges {0: 110, 108: 47960}
+  blue: 48510 edges, max 110 < 111, pages -> edges {2: 110, 110: 48400}
+  Verified all 96580 unordered pairs.
+R(B111, B113) >= 449
+  red : 49952 edges, max 110 < 111, pages -> edges {14: 224, 106: 448, 110: 49280}
+  blue: 50176 edges, max 112 < 113, pages -> edges {108: 448, 112: 49728}
+  Verified all 100128 unordered pairs.
+R(B113, B115) >= 457
+  red : 51642 edges, max 112 < 113, pages -> edges {0: 114, 112: 51528}
+  blue: 52098 edges, max 114 < 115, pages -> edges {2: 114, 114: 51984}
+  Verified all 103740 unordered pairs.
+R(B115, B117) >= 465
+  red : 53476 edges, max 114 < 115, pages -> edges {110: 3248, 112: 116, 114: 50112}
+  blue: 53940 edges, max 116 < 117, pages -> edges {112: 3248, 114: 116, 116: 50576}
+  Verified all 107416 unordered pairs.
+R(B117, B119) >= 473
+  red : 55342 edges, max 116 < 117, pages -> edges {114: 6844, 116: 48498}
+  blue: 55814 edges, max 118 < 119, pages -> edges {116: 6844, 118: 48970}
+  Verified all 111156 unordered pairs.
+R(B119, B121) >= 481
+  red : 57240 edges, max 118 < 119, pages -> edges {0: 120, 118: 57120}
+  blue: 57720 edges, max 120 < 121, pages -> edges {2: 120, 120: 57600}
+  Verified all 114960 unordered pairs.
+R(B121, B123) >= 489
+  red : 59170 edges, max 120 < 121, pages -> edges {0: 122, 120: 59048}
+  blue: 59658 edges, max 122 < 123, pages -> edges {2: 122, 122: 59536}
+  Verified all 118828 unordered pairs.
+R(B123, B125) >= 497
+  red : 61008 edges, max 122 < 123, pages -> edges {122: 61008}
+  blue: 61752 edges, max 124 < 125, pages -> edges {4: 248, 124: 61504}
+  Verified all 122760 unordered pairs.
+R(B125, B127) >= 505
+  red : 63126 edges, max 124 < 125, pages -> edges {122: 7812, 124: 55314}
+  blue: 63630 edges, max 126 < 127, pages -> edges {124: 7812, 126: 55818}
+  Verified all 126756 unordered pairs.
+R(B127, B129) >= 513
+  red : 65152 edges, max 126 < 127, pages -> edges {0: 128, 126: 65024}
+  blue: 65664 edges, max 128 < 129, pages -> edges {2: 128, 128: 65536}
+  Verified all 130816 unordered pairs.
+R(B129, B131) >= 521
+  red : 67210 edges, max 128 < 129, pages -> edges {126: 8320, 128: 58890}
+  blue: 67730 edges, max 130 < 131, pages -> edges {128: 8320, 130: 59410}
+  Verified all 134940 unordered pairs.
+R(B131, B133) >= 529
+  red : 69300 edges, max 130 < 131, pages -> edges {0: 132, 130: 69168}
+  blue: 69828 edges, max 132 < 133, pages -> edges {2: 132, 132: 69696}
+  Verified all 139128 unordered pairs.
+R(B133, B135) >= 537
+  red : 71422 edges, max 132 < 133, pages -> edges {130: 8844, 132: 62578}
+  blue: 71958 edges, max 134 < 135, pages -> edges {132: 8844, 134: 63114}
+  Verified all 143380 unordered pairs.
+R(B135, B137) >= 545
+  red : 73576 edges, max 134 < 135, pages -> edges {0: 136, 134: 73440}
+  blue: 74120 edges, max 136 < 137, pages -> edges {2: 136, 136: 73984}
+  Verified all 147696 unordered pairs.
+R(B137, B139) >= 553
+  red : 75762 edges, max 136 < 137, pages -> edges {134: 9384, 136: 66378}
+  blue: 76314 edges, max 138 < 139, pages -> edges {136: 9384, 138: 66930}
+  Verified all 152076 unordered pairs.
+R(B139, B141) >= 561
+  red : 77980 edges, max 138 < 139, pages -> edges {0: 140, 138: 77840}
+  blue: 78540 edges, max 140 < 141, pages -> edges {2: 140, 140: 78400}
+  Verified all 156520 unordered pairs.
+R(B141, B143) >= 569
+  red : 80232 edges, max 140 < 141, pages -> edges {138: 10080, 140: 70152}
+  blue: 80796 edges, max 142 < 143, pages -> edges {140: 9804, 142: 70992}
+  Verified all 161028 unordered pairs.
+R(B143, B145) >= 577
+  red : 82512 edges, max 142 < 143, pages -> edges {0: 144, 142: 82368}
+  blue: 83088 edges, max 144 < 145, pages -> edges {2: 144, 144: 82944}
+  Verified all 165600 unordered pairs.
+R(B145, B147) >= 585
+  red : 84826 edges, max 144 < 145, pages -> edges {142: 10512, 144: 74314}
+  blue: 85410 edges, max 146 < 147, pages -> edges {144: 10512, 146: 74898}
+  Verified all 170236 unordered pairs.
+R(B147, B149) >= 593
+  red : 87024 edges, max 146 < 147, pages -> edges {146: 87024}
+  blue: 87912 edges, max 148 < 149, pages -> edges {4: 296, 148: 87616}
+  Verified all 174936 unordered pairs.
+R(B149, B151) >= 601
+  red : 89550 edges, max 148 < 149, pages -> edges {146: 11100, 148: 78450}
+  blue: 90150 edges, max 150 < 151, pages -> edges {148: 11100, 150: 79050}
+  Verified all 179700 unordered pairs.
+R(B151, B153) >= 609
+  red : 91960 edges, max 150 < 151, pages -> edges {0: 152, 150: 91808}
+  blue: 92568 edges, max 152 < 153, pages -> edges {2: 152, 152: 92416}
+  Verified all 184528 unordered pairs.
+R(B153, B155) >= 617
+  red : 94402 edges, max 152 < 153, pages -> edges {0: 154, 152: 94248}
+  blue: 95018 edges, max 154 < 155, pages -> edges {2: 154, 154: 94864}
+  Verified all 189420 unordered pairs.
+R(B155, B157) >= 625
+  red : 97032 edges, max 154 < 155, pages -> edges {10: 312, 152: 624, 154: 96096}
+  blue: 97344 edges, max 156 < 157, pages -> edges {154: 1248, 156: 96096}
+  Verified all 194376 unordered pairs.
+R(B157, B159) >= 633
+  red : 99382 edges, max 156 < 157, pages -> edges {0: 158, 156: 99224}
+  blue: 100014 edges, max 158 < 159, pages -> edges {2: 158, 158: 99856}
+  Verified all 199396 unordered pairs.
+R(B159, B161) >= 641
+  red : 101920 edges, max 158 < 159, pages -> edges {0: 160, 158: 101760}
+  blue: 102560 edges, max 160 < 161, pages -> edges {2: 160, 160: 102400}
+  Verified all 204480 unordered pairs.
+R(B161, B163) >= 649
+  red : 104490 edges, max 160 < 161, pages -> edges {158: 12960, 160: 91530}
+  blue: 105138 edges, max 162 < 163, pages -> edges {160: 12960, 162: 92178}
+  Verified all 209628 unordered pairs.
+R(B163, B165) >= 657
+  red : 107092 edges, max 162 < 163, pages -> edges {0: 164, 162: 106928}
+  blue: 107748 edges, max 164 < 165, pages -> edges {2: 164, 164: 107584}
+  Verified all 214840 unordered pairs.
+R(B165, B167) >= 665
+  red : 109726 edges, max 164 < 165, pages -> edges {162: 13612, 164: 96114}
+  blue: 110390 edges, max 166 < 167, pages -> edges {164: 13612, 166: 96778}
+  Verified all 220116 unordered pairs.
+R(B167, B169) >= 673
+  red : 112392 edges, max 166 < 167, pages -> edges {0: 168, 166: 112224}
+  blue: 113064 edges, max 168 < 169, pages -> edges {2: 168, 168: 112896}
+  Verified all 225456 unordered pairs.
+R(B169, B171) >= 681
+  red : 115090 edges, max 168 < 169, pages -> edges {0: 170, 168: 114920}
+  blue: 115770 edges, max 170 < 171, pages -> edges {2: 170, 170: 115600}
+  Verified all 230860 unordered pairs.
+R(B171, B173) >= 689
+  red : 117648 edges, max 170 < 171, pages -> edges {170: 117648}
+  blue: 118680 edges, max 172 < 173, pages -> edges {4: 344, 172: 118336}
+  Verified all 236328 unordered pairs.
+R(B173, B175) >= 697
+  red : 120582 edges, max 172 < 173, pages -> edges {0: 174, 172: 120408}
+  blue: 121278 edges, max 174 < 175, pages -> edges {2: 174, 174: 121104}
+  Verified all 241860 unordered pairs.
+R(B175, B177) >= 705
+  red : 123376 edges, max 174 < 175, pages -> edges {0: 176, 174: 123200}
+  blue: 124080 edges, max 176 < 177, pages -> edges {2: 176, 176: 123904}
+  Verified all 247456 unordered pairs.
+R(B177, B179) >= 713
+  red : 126202 edges, max 176 < 177, pages -> edges {174: 15664, 176: 110538}
+  blue: 126914 edges, max 178 < 179, pages -> edges {176: 15664, 178: 111250}
+  Verified all 253116 unordered pairs.
+R(B179, B181) >= 721
+  red : 129060 edges, max 178 < 179, pages -> edges {0: 180, 178: 128880}
+  blue: 129780 edges, max 180 < 181, pages -> edges {2: 180, 180: 129600}
+  Verified all 258840 unordered pairs.
+R(B181, B183) >= 729
+  red : 131950 edges, max 180 < 181, pages -> edges {0: 182, 180: 131768}
+  blue: 132678 edges, max 182 < 183, pages -> edges {2: 182, 182: 132496}
+  Verified all 264628 unordered pairs.
+R(B183, B185) >= 737
+  red : 135056 edges, max 182 < 183, pages -> edges {6: 368, 182: 134688}
+  blue: 135424 edges, max 184 < 185, pages -> edges {180: 736, 184: 134688}
+  Verified all 270480 unordered pairs.
+R(B185, B187) >= 745
+  red : 137826 edges, max 184 < 185, pages -> edges {0: 186, 184: 137640}
+  blue: 138570 edges, max 186 < 187, pages -> edges {2: 186, 186: 138384}
+  Verified all 276396 unordered pairs.
+R(B187, B189) >= 753
+  red : 141000 edges, max 186 < 187, pages -> edges {54: 376, 182: 2256, 186: 138368}
+  red : max common neighbours over ALL pairs 188 < 189
+  red : bipartite array max 188 < 189
+  blue: 141376 edges, max 188 < 189, pages -> edges {184: 3008, 188: 138368}
+  blue: max common neighbours over ALL pairs 188 < 189
+  blue: bipartite array max 188 < 189
+  Verified all 282376 unordered pairs.
+R and b for K(2,189) >= 753
+R(B189, B191) >= 761
+  red : 143830 edges, max 188 < 189, pages -> edges {186: 17860, 188: 125970}
+  blue: 144590 edges, max 190 < 191, pages -> edges {188: 17860, 190: 126730}
+  Verified all 288420 unordered pairs.
+R(B191, B193) >= 769
+  red : 146880 edges, max 190 < 191, pages -> edges {0: 192, 190: 146688}
+  blue: 147648 edges, max 192 < 193, pages -> edges {2: 192, 192: 147456}
+  Verified all 294528 unordered pairs.
+R(B193, B195) >= 777
+  red : 149962 edges, max 192 < 193, pages -> edges {0: 194, 192: 149768}
+  blue: 150738 edges, max 194 < 195, pages -> edges {2: 194, 194: 150544}
+  Verified all 300700 unordered pairs.
+R(B195, B197) >= 785
+  red : 152880 edges, max 194 < 195, pages -> edges {194: 152880}
+  blue: 154056 edges, max 196 < 197, pages -> edges {4: 392, 196: 153664}
+  Verified all 306936 unordered pairs.
+R(B197, B199) >= 793
+  red : 156222 edges, max 196 < 197, pages -> edges {194: 19404, 196: 136818}
+  blue: 157014 edges, max 198 < 199, pages -> edges {196: 19404, 198: 137610}
+  Verified all 313236 unordered pairs.
+R(B199, B201) >= 801
+  red : 159400 edges, max 198 < 199, pages -> edges {0: 200, 198: 159200}
+  blue: 160200 edges, max 200 < 201, pages -> edges {2: 200, 200: 160000}
+  Verified all 319600 unordered pairs.
+R(B201, B203) >= 809
+  red : 162610 edges, max 200 < 201, pages -> edges {198: 20200, 200: 142410}
+  blue: 163418 edges, max 202 < 203, pages -> edges {200: 20200, 202: 143218}
+  Verified all 326028 unordered pairs.
+R(B203, B205) >= 817
+  red : 165648 edges, max 202 < 203, pages -> edges {202: 165648}
+  blue: 166872 edges, max 204 < 205, pages -> edges {4: 408, 204: 166464}
+  Verified all 332520 unordered pairs.
+R(B205, B207) >= 825
+  red : 169128 edges, max 204 < 205, pages -> edges {202: 21216, 204: 147912}
+  blue: 169948 edges, max 206 < 207, pages -> edges {204: 20812, 206: 149136}
+  Verified all 339076 unordered pairs.
+R(B207, B209) >= 833
+  red : 172432 edges, max 206 < 207, pages -> edges {0: 208, 206: 172224}
+  blue: 173264 edges, max 208 < 209, pages -> edges {2: 208, 208: 173056}
+  Verified all 345696 unordered pairs.
+R(B209, B211) >= 841
+  red : 175770 edges, max 208 < 209, pages -> edges {206: 21840, 208: 153930}
+  blue: 176610 edges, max 210 < 211, pages -> edges {208: 21840, 210: 154770}
+  Verified all 352380 unordered pairs.
+R(B211, B213) >= 849
+  red : 179140 edges, max 210 < 211, pages -> edges {0: 212, 210: 178928}
+  blue: 179988 edges, max 212 < 213, pages -> edges {2: 212, 212: 179776}
+  Verified all 359128 unordered pairs.
+R(B213, B215) >= 857
+  red : 182542 edges, max 212 < 213, pages -> edges {210: 22684, 212: 159858}
+  blue: 183398 edges, max 214 < 215, pages -> edges {212: 22684, 214: 160714}
+  Verified all 365940 unordered pairs.
+R(B215, B217) >= 865
+  red : 185976 edges, max 214 < 215, pages -> edges {0: 216, 214: 185760}
+  blue: 186840 edges, max 216 < 217, pages -> edges {2: 216, 216: 186624}
+  Verified all 372816 unordered pairs.
+R(B217, B219) >= 873
+  red : 189442 edges, max 216 < 217, pages -> edges {214: 23544, 216: 165898}
+  blue: 190314 edges, max 218 < 219, pages -> edges {216: 23544, 218: 166770}
+  Verified all 379756 unordered pairs.
+R(B219, B221) >= 881
+  red : 192720 edges, max 218 < 219, pages -> edges {218: 192720}
+  blue: 194040 edges, max 220 < 221, pages -> edges {4: 440, 220: 193600}
+  Verified all 386760 unordered pairs.
+R(B221, B223) >= 889
+  red : 196470 edges, max 220 < 221, pages -> edges {218: 24420, 220: 172050}
+  blue: 197358 edges, max 222 < 223, pages -> edges {220: 24420, 222: 172938}
+  Verified all 393828 unordered pairs.
+R(B223, B225) >= 897
+  red : 200032 edges, max 222 < 223, pages -> edges {0: 224, 222: 199808}
+  blue: 200928 edges, max 224 < 225, pages -> edges {2: 224, 224: 200704}
+  Verified all 400960 unordered pairs.
+R(B225, B227) >= 905
+  red : 203626 edges, max 224 < 225, pages -> edges {222: 25312, 224: 178314}
+  blue: 204530 edges, max 226 < 227, pages -> edges {224: 25312, 226: 179218}
+  Verified all 408156 unordered pairs.
+R(B227, B229) >= 913
+  red : 207252 edges, max 226 < 227, pages -> edges {0: 228, 226: 207024}
+  blue: 208164 edges, max 228 < 229, pages -> edges {2: 228, 228: 207936}
+  Verified all 415416 unordered pairs.
+R(B229, B231) >= 921
+  red : 210910 edges, max 228 < 229, pages -> edges {0: 230, 228: 210680}
+  blue: 211830 edges, max 230 < 231, pages -> edges {2: 230, 230: 211600}
+  Verified all 422740 unordered pairs.
+R(B231, B233) >= 929
+  red : 214600 edges, max 230 < 231, pages -> edges {222: 6496, 224: 232, 230: 207872}
+  blue: 215528 edges, max 232 < 233, pages -> edges {224: 6496, 226: 232, 232: 208800}
+  Verified all 430128 unordered pairs.
+R(B233, B235) >= 937
+  red : 218322 edges, max 232 < 233, pages -> edges {0: 234, 232: 218088}
+  blue: 219258 edges, max 234 < 235, pages -> edges {2: 234, 234: 219024}
+  Verified all 437580 unordered pairs.
+R(B235, B237) >= 945
+  red : 221840 edges, max 234 < 235, pages -> edges {234: 221840}
+  blue: 223256 edges, max 236 < 237, pages -> edges {4: 472, 236: 222784}
+  Verified all 445096 unordered pairs.
+R(B237, B239) >= 953
+  red : 225862 edges, max 236 < 237, pages -> edges {234: 28084, 236: 197778}
+  blue: 226814 edges, max 238 < 239, pages -> edges {236: 28084, 238: 198730}
+  Verified all 452676 unordered pairs.
+R(B239, B241) >= 961
+  red : 229680 edges, max 238 < 239, pages -> edges {0: 240, 238: 229440}
+  blue: 230640 edges, max 240 < 241, pages -> edges {2: 240, 240: 230400}
+  Verified all 460320 unordered pairs.
+R(B241, B243) >= 969
+  red : 233530 edges, max 240 < 241, pages -> edges {238: 29040, 240: 204490}
+  blue: 234498 edges, max 242 < 243, pages -> edges {240: 29040, 242: 205458}
+  Verified all 468028 unordered pairs.
+R(B243, B245) >= 977
+  red : 237412 edges, max 242 < 243, pages -> edges {0: 244, 242: 237168}
+  blue: 238388 edges, max 244 < 245, pages -> edges {2: 244, 244: 238144}
+  Verified all 475800 unordered pairs.
+R(B245, B247) >= 985
+  red : 241326 edges, max 244 < 245, pages -> edges {238: 9840, 242: 246, 243: 492, 244: 230748}
+  blue: 242310 edges, max 246 < 247, pages -> edges {240: 9840, 244: 246, 245: 492, 246: 231732}
+  Verified all 483636 unordered pairs.
+R(B247, B249) >= 993
+  red : 245520 edges, max 246 < 247, pages -> edges {238: 7440, 246: 238080}
+  blue: 246016 edges, max 248 < 249, pages -> edges {240: 7936, 248: 238080}
+  Verified all 491536 unordered pairs.
+R(B249, B251) >= 1001
+  red : 249250 edges, max 248 < 249, pages -> edges {246: 31000, 248: 218250}
+  blue: 250250 edges, max 250 < 251, pages -> edges {248: 31000, 250: 219250}
+  Verified all 499500 unordered pairs.
+R(B251, B253) >= 1009
+  red : 253260 edges, max 250 < 251, pages -> edges {0: 252, 250: 253008}
+  blue: 254268 edges, max 252 < 253, pages -> edges {2: 252, 252: 254016}
+  Verified all 507528 unordered pairs.
+R(B253, B255) >= 1017
+  red : 257304 edges, max 252 < 253, pages -> edges {250: 32256, 252: 225048}
+  blue: 258316 edges, max 254 < 255, pages -> edges {252: 31756, 254: 226560}
+  Verified all 515620 unordered pairs.
+R(B255, B257) >= 1025
+  red : 261376 edges, max 254 < 255, pages -> edges {0: 256, 254: 261120}
+  blue: 262400 edges, max 256 < 257, pages -> edges {2: 256, 256: 262144}
+  Verified all 523776 unordered pairs.
+R(B257, B259) >= 1033
+  red : 265482 edges, max 256 < 257, pages -> edges {0: 258, 256: 265224}
+  blue: 266514 edges, max 258 < 259, pages -> edges {2: 258, 258: 266256}
+  Verified all 531996 unordered pairs.
+R(B259, B261) >= 1041
+  red : 269620 edges, max 258 < 259, pages -> edges {254: 16640, 256: 260, 258: 252720}
+  blue: 270660 edges, max 260 < 261, pages -> edges {256: 16640, 258: 260, 260: 253760}
+  Verified all 540280 unordered pairs.
+R(B261, B263) >= 1049
+  red : 273790 edges, max 260 < 261, pages -> edges {258: 34060, 260: 239730}
+  blue: 274838 edges, max 262 < 263, pages -> edges {260: 34060, 262: 240778}
+  Verified all 548628 unordered pairs.
+R(B263, B265) >= 1057
+  red : 277992 edges, max 262 < 263, pages -> edges {0: 264, 262: 277728}
+  blue: 279048 edges, max 264 < 265, pages -> edges {2: 264, 264: 278784}
+  Verified all 557040 unordered pairs.
+R(B265, B267) >= 1065
+  red : 282226 edges, max 264 < 265, pages -> edges {0: 266, 264: 281960}
+  blue: 283290 edges, max 266 < 267, pages -> edges {2: 266, 266: 283024}
+  Verified all 565516 unordered pairs.
+Additional odd parameters: 65..267, 102 graphs, 25011556 pairs.
+R(B102, B103) >= 411
+  red : 41820 edges, max 101 < 102, pages -> edges {98: 2050, 99: 2050, 100: 205, 101: 37515}
+  blue: 42025 edges, max 102 < 103, pages -> edges {99: 2050, 100: 2050, 101: 205, 102: 37720}
+  Verified all 83845 unordered pairs.
+R(B182, B183) >= 731
+  red : 132860 edges, max 181 < 182, pages -> edges {178: 6570, 179: 6570, 180: 365, 181: 119355}
+  blue: 133225 edges, max 182 < 183, pages -> edges {179: 6570, 180: 6570, 181: 365, 182: 119720}
+  Verified all 266085 unordered pairs.
+R(B58, B59) >= 235
+  red : 13572 edges, max 57 < 58, pages -> edges {53: 234, 56: 2457, 57: 10881}
+  blue: 13689 edges, max 58 < 59, pages -> edges {54: 234, 57: 2457, 58: 10998}
+  Verified all 27261 unordered pairs.
+Testing paired matrices, the skew construction, and Hadamard designs.
+R(B67, B69) >= 273
+  red : 18292 edges, max 66 < 67, pages -> edges {62: 1088, 64: 68, 66: 17136}
+  blue: 18564 edges, max 68 < 69, pages -> edges {64: 1088, 66: 68, 68: 17408}
+  Verified all 36856 unordered pairs.
+R(B135, B137) >= 545
+  red : 73576 edges, max 134 < 135, pages -> edges {126: 2176, 128: 136, 134: 71264}
+  blue: 74120 edges, max 136 < 137, pages -> edges {128: 2176, 130: 136, 136: 71808}
+  Verified all 147696 unordered pairs.
+R(B231, B233) >= 929
+  red : 214600 edges, max 230 < 231, pages -> edges {222: 6496, 224: 232, 230: 207872}
+  blue: 215528 edges, max 232 < 233, pages -> edges {224: 6496, 226: 232, 232: 208800}
+  Verified all 430128 unordered pairs.
+R(B364, B366) >= 1461
+  red : 532170 edges, max 363 < 364, pages -> edges {328: 6570, 363: 525600}
+  red : max common neighbours over ALL pairs 365 < 366
+  red : bipartite array max 365 < 366
+  blue: 532900 edges, max 365 < 366, pages -> edges {360: 7300, 365: 525600}
+  blue: max common neighbours over ALL pairs 365 < 366
+  blue: bipartite array max 365 < 366
+  Verified all 1065070 unordered pairs.
+R and b for K(2,366) >= 1461
+R(B32, B34) >= 133
+  red :  4290 edges, max 31 < 32, pages -> edges {28: 330, 31: 3960}
+  red : max common neighbours over ALL pairs 33 < 34
+  red : bipartite array max 33 < 34
+  blue:  4356 edges, max 33 < 34, pages -> edges {30: 396, 33: 3960}
+  blue: max common neighbours over ALL pairs 33 < 34
+  blue: bipartite array max 33 < 34
+  Verified all 8646 unordered pairs.
+R and b for K(2,34) >= 133
+R(B94, B96) >= 381
+  red : 35910 edges, max 93 < 94, pages -> edges {88: 1710, 93: 34200}
+  red : max common neighbours over ALL pairs 95 < 96
+  red : bipartite array max 95 < 96
+  blue: 36100 edges, max 95 < 96, pages -> edges {90: 1900, 95: 34200}
+  blue: max common neighbours over ALL pairs 95 < 96
+  blue: bipartite array max 95 < 96
+  Verified all 72010 unordered pairs.
+R and b for K(2,96) >= 381
+R(B472, B474) >= 1893
+  red : 893970 edges, max 471 < 472, pages -> edges {460: 19866, 471: 874104}
+  red : max common neighbours over ALL pairs 473 < 474
+  red : bipartite array max 473 < 474
+  blue: 894916 edges, max 473 < 474, pages -> edges {462: 20812, 473: 874104}
+  blue: max common neighbours over ALL pairs 473 < 474
+  blue: bipartite array max 473 < 474
+  Verified all 1788886 unordered pairs.
+R and b for K(2,474) >= 1893
+All checks passed. The upper bounds are proved in Lean.
+Python exit status 0
+lake env leanchecker -v BookRamsey (with project directory on LEAN_PATH)
+replaying BookRamsey
+leanchecker exit status 0

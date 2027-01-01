@@ -1,0 +1,46 @@
+R(B_77, B_78) = 311   lower witness from k = 39
+Vertices 310 undirected edges 47895
+Red degrees [154] pages -> edges {75: 5852, 76: 18018}
+Blue degrees [155] pages -> edges {76: 6083, 77: 17942}
+Adjacency SHA-256 9f45980df27496671b393fe534b42b0e969450cc1e034973095d492edd258978
+R(B_93, B_94) = 375   lower witness from k = 47
+Vertices 374 undirected edges 69751
+Red degrees [186] pages -> edges {91: 8556, 92: 26226}
+Blue degrees [187] pages -> edges {92: 8835, 93: 26134}
+Adjacency SHA-256 6150e081d4913af96f24e82b855cd94fefb781f96352de0684001126174fbe4b
+R(B_129, B_130) = 519   lower witness from k = 65
+Vertices 518 undirected edges 133903
+Red degrees [258] pages -> edges {127: 16512, 128: 50310}
+Blue degrees [259] pages -> edges {128: 16899, 129: 50182}
+Adjacency SHA-256 0a499b82c80d82d7df70ee9aaf7fa2b5069693658f4b3aa7c4f7e1bab8973412
+R(B_133, B_134) = 535   lower witness from k = 67
+Vertices 534 undirected edges 142311
+Red degrees [266] pages -> edges {131: 17556, 132: 53466}
+Blue degrees [267] pages -> edges {132: 17955, 133: 53334}
+Adjacency SHA-256 30bb42b76f43e5904172f0f3424879e13ac161031d8a0a1d11c9fdda941e394b
+R(B_145, B_146) = 583   lower witness from k = 73
+Vertices 582 undirected edges 169071
+Red degrees [290] pages -> edges {143: 20880, 144: 63510}
+Blue degrees [291] pages -> edges {144: 21315, 145: 63366}
+Adjacency SHA-256 facc3bea4381ad82fb3ade684fa2b696da0181f31ef1cb9d0f81104073f323f2
+R(B_161, B_162) = 647   lower witness from k = 81
+Vertices 646 undirected edges 208335
+Red degrees [322] pages -> edges {159: 25760, 160: 78246}
+Blue degrees [323] pages -> edges {160: 26243, 161: 78086}
+Adjacency SHA-256 b952b079dd87684f7bce69eb3e83dcc62771cad02b4acd69293fc72d87e25719
+R(B_177, B_178) = 711   lower witness from k = 89
+Vertices 710 undirected edges 251695
+Red degrees [354] pages -> edges {175: 31152, 176: 94518}
+Blue degrees [355] pages -> edges {176: 31683, 177: 94342}
+Adjacency SHA-256 b3d6e6ebe5798e428d515d023590d351cc6c12467b8132631649da7d74a83494
+R(B_301, B_302) = 1207   lower witness from k = 151
+Vertices 1206 undirected edges 726615
+Red degrees [602] pages -> edges {299: 90300, 300: 272706}
+Blue degrees [603] pages -> edges {300: 91203, 301: 272406}
+Adjacency SHA-256 4f786ad21666da13cbd1cd674873e05834fb4985c3f2a0edd04e90cda1a1e1b0
+R(B_325, B_326) = 1303   lower witness from k = 163
+Vertices 1302 undirected edges 846951
+Red degrees [650] pages -> edges {323: 105300, 324: 317850}
+Blue degrees [651] pages -> edges {324: 106275, 325: 317526}
+Adjacency SHA-256 c9528be6c6771dc0915b96d31bbafe13c59a6996572efec1fdf5197af99f35b1
+All selected edge counts and exported files agree.

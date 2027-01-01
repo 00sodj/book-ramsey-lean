@@ -1,0 +1,8 @@
+# Preserve the exact signed-off bytes that the SHA-256 manifests cover.
+outputs/** -text
+*.zip binary
+*.pdf binary
+*.g6 -diff
+README.md text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

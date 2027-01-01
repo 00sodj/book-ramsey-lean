@@ -1,0 +1,37 @@
+# Private working material and local tools
+/work/
+/.tidy/
+.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Lean / Lake output. Keep the pinned lake-manifest.json.
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ilean.*
+*.trace
+*.ir
+my-logs/
+
+# Native and temporary build files
+*.o
+*.obj
+*.exe
+*.dll
+*.lib
+*.pdb
+*.cubin
+*.tmp
+*.log
+*.err
+zigcache/
+ziglocal/

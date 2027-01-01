@@ -1,0 +1,57 @@
+Lean 4.36.0
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+
+Book81.lean   SHA-256 f29b989f807fefbd732582e51b9e91792a8e928daab89144fdb63b42fb1b6db0
+lean -j1 -DwarningAsError=true -o Book81.olean Book81.lean
+Book.Contains {V : Type} (c : V → V → Bool) (t : Bool) (k : ℕ) : Prop
+Book.Forces (N a b : ℕ) : Prop
+Book.IsBookRamsey (a b N : ℕ) : Prop
+Book.MarkedHadamard.solve {T : Type} [Fintype T] {H : Book.MarkedHadamard.Index T → Book.MarkedHadamard.Index T → ℤ}
+  (h : Book.MarkedHadamard.Marked H) {n : ℕ} (size : Fintype.card T + 2 = 4 * n) :
+  Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.MarkedHadamard.Case323.checked :
+  Book.MarkedHadamard.FullPropus Book.MarkedHadamard.Case323.a Book.MarkedHadamard.Case323.c
+    Book.MarkedHadamard.Case323.d
+Book.MarkedHadamard.FullPropus.consecutive {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {a c d : G → ℤ}
+  (h : Book.MarkedHadamard.FullPropus a c d) {n : ℕ} (size : Fintype.card G = n) :
+  Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.value_80_81 : Book.IsBookRamsey 80 81 323
+'Book.consecutive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.MarkedHadamard.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.MarkedHadamard.Case323.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.MarkedHadamard.FullPropus.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_80_81' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+leanchecker -v Book81
+replaying Book81
+leanchecker exit status 0
+
+Book81Rows.lean   SHA-256 5673da334cb4d85fba3e7e120c4b89e3c08cbd657ac34a57030bbfd4c6836f11
+lean -j1 -DwarningAsError=true -o Book81Rows.olean Book81Rows.lean
+Book.Contains {V : Type} (c : V → V → Bool) (t : Bool) (k : ℕ) : Prop
+Book.Forces (N a b : ℕ) : Prop
+Book.IsBookRamsey (a b N : ℕ) : Prop
+Book.Direct.verify {N n : ℕ} (order : N + 2 = 4 * n) (w : Fin N → ℕ) (small : N < 65535)
+  (size : ∀ (i : Fin N), w i >>> (16 * N) = 0) (bin : ∀ (i j : Fin N), Book.Direct.digit (w i) ↑j ≤ 1)
+  (diag : ∀ (i : Fin N), Book.Direct.digit (w i) ↑i = 0)
+  (symm : ∀ (i j : Fin N), Book.Direct.digit (w i) ↑j = Book.Direct.digit (w j) ↑i)
+  (wt : ∀ (i : Fin N), 2 * (w i % 65535) + 2 = N)
+  (dist : ∀ (i j : Fin N), i ≠ j → N + 4 * Book.Direct.digit (w i) ↑j ≤ 2 * ((w i ^^^ w j) % 65535) + 2) :
+  Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.Direct81.exact : Book.IsBookRamsey 80 81 323
+'Book.consecutive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Direct.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Direct81.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+leanchecker -v Book81Rows
+replaying Book81Rows
+leanchecker exit status 0
+
+python -B check.py --graph-only
+Checked 51681 unordered pairs.
+Red   degree 160, pages -> edges {78: 6440, 79: 19320}
+Blue  degree 161, pages -> edges {79: 6440, 80: 19481}
+The 322-vertex colouring avoids red B_80 and blue B_81.
+All three words, 322 Lean rows, adjacency text and graph6 agree.
+Adjacency SHA-256 8639d5a2a8898b86ae8a788fb97c392255353cdad84df855513def32a85a3c00
+Python exit status 0

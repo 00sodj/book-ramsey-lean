@@ -1,0 +1,1129 @@
+def Book.Contains : {V : Type} → (V → V → Bool) → Bool → ℕ → Prop :=
+fun {V} c t k => ∃ x y, x ≠ y ∧ c x y = t ∧ ∃ f, ∀ (i : Fin k), f i ≠ x ∧ f i ≠ y ∧ c x (f i) = t ∧ c y (f i) = t
+def Book.Forces : ℕ → ℕ → ℕ → Prop :=
+fun N a b =>
+  ∀ (c : Fin N → Fin N → Bool), (∀ (x y : Fin N), c x y = c y x) → Book.Contains c false a ∨ Book.Contains c true b
+def Book.IsBookRamsey : ℕ → ℕ → ℕ → Prop :=
+fun a b N => Book.Forces N a b ∧ ∀ m < N, ¬Book.Forces m a b
+def Book.KTwo.Contains : {V : Type} → (V → V → Bool) → Bool → ℕ → Prop :=
+fun {V} c t k => ∃ x y, x ≠ y ∧ ∃ f, ∀ (i : Fin k), f i ≠ x ∧ f i ≠ y ∧ c x (f i) = t ∧ c y (f i) = t
+def Book.KTwo.Forces : ℕ → ℕ → Prop :=
+fun N n =>
+  ∀ (c : Fin N → Fin N → Bool),
+    (∀ (x y : Fin N), c x y = c y x) → Book.KTwo.Contains c false n ∨ Book.KTwo.Contains c true n
+def Book.KTwo.IsRamsey : ℕ → ℕ → Prop :=
+fun n N => Book.KTwo.Forces N n ∧ ∀ m < N, ¬Book.KTwo.Forces m n
+def Book.Bip.TwoRows : {V : Type} → (V → V → Bool) → Bool → ℕ → Prop :=
+fun {V} c t n => ∃ x y, x ≠ y ∧ ∃ f, ∀ (i : Fin n), c x (f i) = t ∧ c y (f i) = t
+def Book.Bip.Contains : {V : Type} → (V → V → Bool) → Bool → ℕ → Prop :=
+fun {V} c t n => Book.Bip.TwoRows c t n ∨ Book.Bip.TwoRows (Book.Bip.tr c) t n
+def Book.Bip.Forces : ℕ → ℕ → Prop :=
+fun N n => ∀ (c : Fin N → Fin N → Bool), Book.Bip.Contains c false n ∨ Book.Bip.Contains c true n
+def Book.Bip.IsRamsey : ℕ → ℕ → Prop :=
+fun n N => Book.Bip.Forces N n ∧ ∀ m < N, ¬Book.Bip.Forces m n
+Book.consecutive_upper (n : ℕ) (hn : 1 ≤ n) : Book.Forces (4 * n - 1) (n - 1) n
+Book.Double.exact_value {G : Type} [AddCommGroup G] [Fintype G] {A B : G → ℤ} (h : Book.Double.Data A B) {n : ℕ}
+  (hn : Fintype.card G + 1 = 2 * n) : Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.W59.checked : Book.Double.Data Book.W59.A Book.W59.B
+Book.value_58_59 : Book.IsBookRamsey 58 59 235
+Book.gap_two_upper (n : ℕ) (hn : 3 ≤ n) (he : n ≠ 6) : Book.Forces (4 * n - 3) (n - 2) n
+Book.of_conference {V : Type} [Fintype V] {X : V → V → ℤ} (h : Book.Conference X) (hq : 0 < Fintype.card V) :
+  Book.IsBookRamsey (2 * Fintype.card V - 1) (2 * Fintype.card V + 1) (8 * Fintype.card V + 1)
+Book.prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  Book.IsBookRamsey (2 * p ^ e - 1) (2 * p ^ e + 1) (8 * p ^ e + 1)
+Book.powers_of_five (k : ℕ) : Book.IsBookRamsey (2 * 5 ^ (k + 1) - 1) (2 * 5 ^ (k + 1) + 1) (8 * 5 ^ (k + 1) + 1)
+Book.value_25_27 : Book.IsBookRamsey 25 27 105
+Book.value_33_35 : Book.IsBookRamsey 33 35 137
+Book.value_49_51 : Book.IsBookRamsey 49 51 201
+Book.value_57_59 : Book.IsBookRamsey 57 59 233
+Book.W103.checked : Book.Double.Data Book.W103.A Book.W103.B
+Book.value_102_103 : Book.IsBookRamsey 102 103 411
+Book.W183.checked : Book.Double.Data Book.W183.A Book.W183.B
+Book.value_182_183 : Book.IsBookRamsey 182 183 731
+Book.Quartic.even_exists_field (F : Type) [Field F] [Fintype F] (hp : Fintype.card F % 8 = 1) :
+  ∃ c, Book.Quartic.EvenChar c ∧ ∃ i, i * i = -1
+Book.Quartic.EvenChar.norm {F : Type} [Field F] [Fintype F] {c : F → Book.Quartic.U} (h : Book.Quartic.EvenChar c) :
+  Book.Quartic.jacRe c ^ 2 + Book.Quartic.jacIm c ^ 2 = ↑(Fintype.card F)
+Book.Quartic.EvenChar.real_mod {F : Type} [Field F] {c : F → Book.Quartic.U} [Fintype F] (h : Book.Quartic.EvenChar c)
+  (ht : 2 ≠ 0) (hi : ∃ i, i * i = -1) (hp : Fintype.card F % 8 = 1) : Book.Quartic.jacRe c % 4 = 3
+Book.Quartic.from_character {F : Type} [Field F] [Fintype F] {c : F → Book.Quartic.U} (h : Book.Quartic.EvenChar c)
+  (j e : Bool) (hc : Book.Quartic.combination c = Book.Quartic.eps j * (-4 - 2 * Book.Quartic.eps e)) {n : ℕ}
+  (hn : 5 * Fintype.card F + 1 = 2 * n) : Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.quartic_prime (p : ℕ) (hp : Nat.Prime p) (hp8 : p % 8 = 1) (a b : ℤ) (ha : a % 4 = 3) (hs : a ^ 2 + b ^ 2 = ↑p)
+  (hl : 2 * a + b = -6 ∨ 2 * a + b = -2 ∨ 2 * a + b = 2 ∨ 2 * a + b = 6) {n : ℕ} (hn : 5 * p + 1 = 2 * n) :
+  Book.IsBookRamsey (n - 1) n (4 * n - 1)
+Book.quartic_families (k : ℤ) (p : ℕ) (hp : Nat.Prime p)
+  (hk : ↑p = 20 * k ^ 2 - 4 * k + 1 ∨ ↑p = 20 * k ^ 2 - 12 * k + 9) :
+  Book.IsBookRamsey ((5 * p - 1) / 2) ((5 * p + 1) / 2) (10 * p + 1)
+Book.arithmetic_102_103 : Book.IsBookRamsey 102 103 411
+Book.arithmetic_182_183 : Book.IsBookRamsey 182 183 731
+Book.value_222_223 : Book.IsBookRamsey 222 223 891
+Book.value_282_283 : Book.IsBookRamsey 282 283 1131
+Book.value_482_483 : Book.IsBookRamsey 482 483 1931
+Book.value_702_703 : Book.IsBookRamsey 702 703 2811
+Book.value_842_843 : Book.IsBookRamsey 842 843 3371
+Book.value_1122_1123 : Book.IsBookRamsey 1122 1123 4491
+Book.value_1422_1423 : Book.IsBookRamsey 1422 1423 5691
+Book.Double.gap_exact {G : Type} [AddCommGroup G] [Fintype G] {A B : G → ℤ} (h : Book.Double.GapData A B) {n : ℕ}
+  (hn : Fintype.card G + 2 = 2 * n) (h3 : 3 ≤ n) (he : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.EvenPair.of_index {G : Type} [AddCommGroup G] [Fintype G] (n : ℕ) (idx : G → ℕ) (a b : ℕ)
+  (h : Book.EvenPair.Check idx a b) (hm : Fintype.card G + 2 = 2 * n) (hn : 3 ≤ n) (he : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.value_30_32 : Book.IsBookRamsey 30 32 125
+Book.value_32_34 : Book.IsBookRamsey 32 34 133
+Book.value_34_36 : Book.IsBookRamsey 34 36 141
+Book.value_36_38 : Book.IsBookRamsey 36 38 149
+Book.value_38_40 : Book.IsBookRamsey 38 40 157
+Book.value_40_42 : Book.IsBookRamsey 40 42 165
+Book.value_42_44 : Book.IsBookRamsey 42 44 173
+Book.value_43_45 : Book.IsBookRamsey 43 45 177
+Book.value_44_46 : Book.IsBookRamsey 44 46 181
+Book.value_46_48 : Book.IsBookRamsey 46 48 189
+Book.value_48_50 : Book.IsBookRamsey 48 50 197
+Book.value_50_52 : Book.IsBookRamsey 50 52 205
+Book.value_52_54 : Book.IsBookRamsey 52 54 213
+Book.value_54_56 : Book.IsBookRamsey 54 56 221
+Book.value_56_58 : Book.IsBookRamsey 56 58 229
+Book.value_58_60 : Book.IsBookRamsey 58 60 237
+Book.value_60_62 : Book.IsBookRamsey 60 62 245
+Book.Barrier.necessary_congruence {I : Type} [Fintype I] {H C : I → I → ℤ} [DecidableEq I] [Nonempty I]
+  (h : Book.Barrier.Hadamard H) (hv : Book.Valid C) (hz : ∀ (i : I), C i i = 0) (ht : ↑(Fintype.card I) % 4 = 0) {k : ℤ}
+  (hk : k % 2 = 0) (he : ∀ (i j : I), i ≠ j → Book.Barrier.cross H (Book.Barrier.adjusted C k) i j = 0) :
+  (↑(Fintype.card I) + 2 * k) % 8 = 4
+Book.Barrier.even_books {I : Type} [Fintype I] {H C : I → I → ℤ} {V : Type} [Fintype V] [DecidableEq V] {P : V → V → ℤ}
+  [Nonempty I] [Nontrivial V] (h : Book.Barrier.Hadamard H) (hv : Book.Valid C) (hz : ∀ (i : I), C i i = 0)
+  (hp : Book.Conference P) {a b : ℕ} (ha : a % 2 = 0) (hb : b % 2 = 0)
+  (order : Fintype.card I * Fintype.card V = 2 * (a + b)) :
+  Book.Contains (Book.Barrier.colors H C P) false a ∨ Book.Contains (Book.Barrier.colors H C P) true b
+Book.Barrier.even_books_large {I : Type} [Fintype I] {H C : I → I → ℤ} {V : Type} [Fintype V] [DecidableEq V]
+  {P : V → V → ℤ} [Nonempty I] [Nontrivial V] (h : Book.Barrier.Signed H) (hv : Book.Valid C)
+  (hz : ∀ (i : I), C i i = 0) (hp : Book.Conference P) {a b : ℕ} (ha : a % 2 = 0) (hb : b % 2 = 0)
+  (order : Fintype.card I * Fintype.card V = 2 * (a + b))
+  (large : ↑(Fintype.card I) + 2 * |↑b - ↑a| < 2 * ↑(Fintype.card V) + 2) :
+  Book.Contains (Book.Barrier.colors H C P) false a ∨ Book.Contains (Book.Barrier.colors H C P) true b
+Book.Barrier.gap_two_layers {I : Type} [Fintype I] {H C : I → I → ℤ} {V : Type} [Fintype V] [DecidableEq V]
+  [Nontrivial V] {P : V → V → ℤ} {a b : ℕ} [Nonempty I] (h : Book.Barrier.Signed H) (hv : Book.Valid C)
+  (hz : ∀ (i : I), C i i = 0) (hp : Book.Conference P) (ha : a % 2 = 0) (hb : b % 2 = 0) (gap : ↑b - ↑a = 2)
+  (order : Fintype.card I * Fintype.card V = 2 * (a + b))
+  (avoids : ¬(Book.Contains (Book.Barrier.colors H C P) false a ∨ Book.Contains (Book.Barrier.colors H C P) true b)) :
+  4 * (↑(Fintype.card V) - 1) ≤ ↑(Fintype.card I)
+Book.Barrier.gap_two_size {I : Type} [Fintype I] {H C : I → I → ℤ} {V : Type} [Fintype V] [DecidableEq V] [Nontrivial V]
+  {P : V → V → ℤ} [Nonempty I] (h : Book.Barrier.Signed H) (hv : Book.Valid C) (hz : ∀ (i : I), C i i = 0)
+  (hp : Book.Conference P) {n : ℕ} (he : n % 2 = 0) (order : Fintype.card I * Fintype.card V = 4 * (n - 1))
+  (avoids :
+    ¬(Book.Contains (Book.Barrier.colors H C P) false (n - 2) ∨ Book.Contains (Book.Barrier.colors H C P) true n)) :
+  4 * Fintype.card V ≤ Fintype.card I ∧ Fintype.card V ^ 2 ≤ n - 1
+Book.Barrier.gap_two_small {I : Type} [Fintype I] {H C : I → I → ℤ} {V : Type} [Fintype V] [DecidableEq V]
+  [Nontrivial V] {P : V → V → ℤ} [Nonempty I] (h : Book.Barrier.Signed H) (hv : Book.Valid C)
+  (hz : ∀ (i : I), C i i = 0) (hp : Book.Conference P) {n : ℕ} (he : n % 2 = 0)
+  (order : Fintype.card I * Fintype.card V = 4 * (n - 1)) (small : n ≤ Fintype.card V ^ 2) :
+  Book.Contains (Book.Barrier.colors H C P) false (n - 2) ∨ Book.Contains (Book.Barrier.colors H C P) true n
+Book.Board.exact_value {V : Type} [Fintype V] {T : Type} [Fintype T] {H C : T → T → ℤ} {X : V → V → ℤ}
+  (hH : Book.Barrier.Hadamard H) (hC : Book.Board.Tile C) (hX : Book.Board.Border X) {n : ℕ}
+  (hn : Fintype.card T * Fintype.card V + 2 = 2 * n) (h3 : 3 ≤ n) (hne : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Board.tile_prime_power {m : ℕ} (hm : Book.Board.Available m) (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0)
+  (hq : p ^ e % 4 = 1) {n : ℕ} (hw : m * (p ^ e + 1) + 2 = 2 * n) (hl : 3 ≤ n) (hn : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Board.trivial_core {m : ℕ} (hm : Book.Board.Available m) (h2 : 2 ≤ m) (hne : m ≠ 5) :
+  Book.IsBookRamsey (m - 1) (m + 1) (4 * m + 1)
+Book.Szekeres.legendre {F : Type} [Field F] [Fintype F] [DecidableEq F] [Fintype (Book.Szekeres.G F)]
+  (hq : Fintype.card F % 4 = 3) (t : Book.Szekeres.G F) (ht : t ≠ 0) :
+  Book.Double.corr Book.Szekeres.X Book.Szekeres.Y t = -2
+Book.Szekeres.of_pair {T : Type} [AddCommGroup T] [Fintype T] {a b : T → ℤ} (ha : ∀ (x : T), Book.Sign (a x))
+  (hb : ∀ (x : T), Book.Sign (b x)) (hs : ∀ (x : T), a (-x) = a x) (sa : ∑ x, a x = -1) (sb : ∑ x, b x = 1)
+  (hc : ∀ (t : T), t ≠ 0 → Book.Double.corr a b t = -2) {n : ℕ} (hn : 2 * Fintype.card T + 1 = n) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Szekeres.of_field (F : Type) [Field F] [Fintype F] (hq : Fintype.card F % 4 = 3) :
+  Book.IsBookRamsey (Fintype.card F - 2) (Fintype.card F) (4 * Fintype.card F - 3)
+Book.szekeres (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.IsBookRamsey (p ^ e - 2) (p ^ e) (4 * p ^ e - 3)
+Book.Six.checked :
+  Book.Valid Book.Six.kneser ∧
+    (∀ (i : Fin 21), Book.Six.kneser i i = 0) ∧
+      (∀ (i : Fin 21), Book.row Book.Six.kneser i = 0) ∧
+        ∀ (i j : Fin 21), i ≠ j → Book.dot Book.Six.kneser i j = 4 * Book.Six.kneser i j - 1
+Book.Six.upper : Book.Forces 22 4 6
+Book.value_4_6 : Book.IsBookRamsey 4 6 22
+Book.gap_two_through_63 (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 63) :
+  Book.IsBookRamsey (n - 2) n (if n = 6 then 22 else 4 * n - 3)
+Book.gap_two_interval (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 63) (hne : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Anticommuting.exact_value {T V : Type} [Fintype T] [Fintype V] {H C : T → T → ℤ} {P : V → V → ℤ}
+  (h : Book.Anticommuting.Pair H C) (hp : Book.Conference P) {n : ℕ}
+  (size : Fintype.card T * Fintype.card V + 4 = 4 * n) (hn : 3 ≤ n) (he : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Sixteen.checked : Book.Anticommuting.Pair Book.Sixteen.H Book.Sixteen.C
+Book.sixteen_conference {V : Type} [Fintype V] {P : V → V → ℤ} (hp : Book.Conference P) (hq : 0 < Fintype.card V) :
+  Book.IsBookRamsey (4 * Fintype.card V - 1) (4 * Fintype.card V + 1) (16 * Fintype.card V + 1)
+Book.sixteen_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  Book.IsBookRamsey (4 * p ^ e - 1) (4 * p ^ e + 1) (16 * p ^ e + 1)
+Book.sixteen_powers_of_seventeen (k : ℕ) :
+  Book.IsBookRamsey (4 * 17 ^ (k + 1) - 1) (4 * 17 ^ (k + 1) + 1) (16 * 17 ^ (k + 1) + 1)
+Book.value_67_69 : Book.IsBookRamsey 67 69 273
+Book.ThirtyTwo.checked : Book.Anticommuting.Pair Book.ThirtyTwo.H Book.ThirtyTwo.C
+Book.thirtytwo_conference {V : Type} [Fintype V] {P : V → V → ℤ} (hp : Book.Conference P) (hq : 0 < Fintype.card V) :
+  Book.IsBookRamsey (8 * Fintype.card V - 1) (8 * Fintype.card V + 1) (32 * Fintype.card V + 1)
+Book.thirtytwo_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  Book.IsBookRamsey (8 * p ^ e - 1) (8 * p ^ e + 1) (32 * p ^ e + 1)
+Book.value_135_137 : Book.IsBookRamsey 135 137 545
+Book.value_231_233 : Book.IsBookRamsey 231 233 929
+Book.Ternary.obstruction {V : Type} [Fintype V] {A : V → V → ℤ} {d : ℤ} [DecidableEq V] (ho : Fintype.card V % 4 = 2)
+  (hs : ∀ (i j : V), A i j = A j i) (ha : ∀ (i j : V), Book.dot A i j = if i = j then d else 0)
+  (hd : d % 9 = 3 ∨ d % 9 = 6) : False
+Book.Board.Border.order {V : Type} [Fintype V] {D : V → V → ℤ} (h : Book.Board.Border D) (hp : 0 < Fintype.card V) :
+  Fintype.card V % 4 = 2
+Book.Board.Border.mod_three {V : Type} [Fintype V] {D : V → V → ℤ} (h : Book.Board.Border D) (hp : 0 < Fintype.card V) :
+  Fintype.card V % 9 ≠ 4 ∧ Fintype.card V % 9 ≠ 7
+Book.seventeen_mod (r : ℕ) : Book.seventeenIndex r % 144 = 69
+Book.seventeen_exact (r : ℕ) :
+  Book.IsBookRamsey (Book.seventeenIndex r - 2) (Book.seventeenIndex r) (4 * Book.seventeenIndex r - 3)
+Book.seventeen_not_square (r : ℕ) : ¬IsSquare (2 * Book.seventeenIndex r - 2)
+Book.seventeen_no_board (r m : ℕ) (hm : m = 2 ∨ m = 4 ∨ m = 12 ∨ 8 ∣ m) {V : Type} [Fintype V] {D : V → V → ℤ}
+  (h : Book.Board.Border D) : m * Fintype.card V + 2 ≠ 2 * Book.seventeenIndex r
+Book.of_hadamard {X : Type} [Fintype X] {H : X → X → ℤ} (h : Book.Design.Hadamard H) {u : ℕ} (hu : 0 < u)
+  (hc : Fintype.card X = 4 * u) :
+  Book.IsBookRamsey (u * (4 * u - 1) - 1) (u * (4 * u - 1) + 1) (4 * (u * (4 * u - 1)) + 1)
+Book.design_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.IsBookRamsey ((p ^ e + 1) / 4 * p ^ e - 1) ((p ^ e + 1) / 4 * p ^ e + 1) (p ^ e * (p ^ e + 1) + 1)
+Book.design_even_unbounded (B : ℕ) : ∃ n, B < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.design_odd_powers (p k : ℕ) (hp : Nat.Prime p) (h8 : p % 8 = 3) :
+  have q := p ^ (2 * k + 1);
+  have n := (q + 1) / 4 * q + 1;
+  k < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.design_32_34 : Book.IsBookRamsey 32 34 133
+Book.value_94_96 : Book.IsBookRamsey 94 96 381
+Book.value_188_190 : Book.IsBookRamsey 188 190 757
+Book.value_472_474 : Book.IsBookRamsey 472 474 1893
+Book.Skew.Pattern.exact_value {V : Type} [Fintype V] (b : Book.Skew.Pattern V) {n : ℕ} (h : n = 2 * Fintype.card V + 1)
+  (hn : 3 ≤ n) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.skew_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.IsBookRamsey (2 * p ^ e + 1) (2 * p ^ e + 3) (8 * p ^ e + 9)
+Book.value_87_89 : Book.IsBookRamsey 87 89 353
+Book.KTwo.Bounds.group_sq {V : Type} [Fintype V] [DecidableEq V] {S : V → V → ℤ} (h : Book.KTwo.Bounds S) {e : ℤ}
+  (he : Book.Sign e) : ↑(Book.KTwo.Bounds.group S e).card ^ 2 ≤ ↑(Fintype.card V)
+Book.KTwo.Bounds.conference {V : Type} [Fintype V] [DecidableEq V] {S : V → V → ℤ} (h : Book.KTwo.Bounds S) {s : ℕ}
+  (size : Fintype.card V = 4 * s + 1) (hs : 3 ≤ s) : Book.Conference S
+Book.KTwo.mod_three_upper (n : ℕ) (hn : 4 ≤ n) (hm : (4 * n - 3) % 9 = 3 ∨ (4 * n - 3) % 9 = 6) :
+  Book.KTwo.Forces (4 * n - 3) n
+Book.KTwo.hadamard_lower {X : Type} [Fintype X] {H : X → X → ℤ} (h : Book.Design.Hadamard H) (hx : 0 < Fintype.card X)
+  {n : ℕ} (he : (Fintype.card X - 1) * Fintype.card X + 4 = 4 * n) (m : ℕ) : m < 4 * n - 3 → ¬Book.KTwo.Forces m n
+Book.KTwo.prime_power_exact (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (h3 : p ^ e % 3 = 1)
+  (hl : 19 ≤ p ^ e) : Book.KTwo.IsRamsey ((p ^ e + 1) / 4 * p ^ e + 1) (p ^ e * (p ^ e + 1) + 1)
+Book.KTwo.value_96 : Book.KTwo.IsRamsey 96 381
+Book.KTwo.value_474 : Book.KTwo.IsRamsey 474 1893
+Book.joint_odd_powers (p j : ℕ) (hp : Nat.Prime p) (hr : p % 24 = 19) :
+  have q := p ^ (2 * j + 1);
+  have n := (q + 1) / 4 * q + 1;
+  j < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.joint_even_unbounded (B : ℕ) :
+  ∃ n, B < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.Compact.Frame.exact_value {V : Type} [Fintype V] (f : Book.Compact.Frame V) {n : ℕ} (h : n = Fintype.card V + 1)
+  (hn : 3 ≤ n) (he : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.compact_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.IsBookRamsey (p ^ e) (p ^ e + 2) (4 * p ^ e + 5)
+Book.odd_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.IsBookRamsey (p ^ e) (p ^ e + 2) (4 * p ^ e + 5)
+Book.compact_43_45 : Book.IsBookRamsey 43 45 177
+Book.value_139_141 : Book.IsBookRamsey 139 141 561
+Book.value_331_333 : Book.IsBookRamsey 331 333 1329
+Book.Compact.powers (k : ℕ) :
+  have n := 43 ^ (12 * k + 1) + 2;
+  k < n ∧ n % 144 = 45 ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Compact.not_square {n : ℕ} (hr : n % 16 = 13) : ¬IsSquare (2 * n - 2)
+Book.Compact.no_board {n : ℕ} (hr : n % 144 = 45 ∨ n % 144 = 141) {m : ℕ} (hm : m = 2 ∨ m = 4 ∨ m = 12 ∨ 8 ∣ m)
+  {V : Type} [Fintype V] {D : V → V → ℤ} (h : Book.Board.Border D) : m * Fintype.card V + 2 ≠ 2 * n
+Book.Compact.no_core {n : ℕ} (hr : n % 16 = 13) {V : Type} [Fintype V] {X : V → V → ℤ} (h : Book.Conference X)
+  (hv : 0 < Fintype.card V) : n ≠ 2 * Fintype.card V + 1 ∧ n ≠ 4 * Fintype.card V + 1 ∧ n ≠ 8 * Fintype.card V + 1
+Book.Compact.no_design {n : ℕ} (hr : n % 9 = 0) (u : ℕ) : n ≠ u * (4 * u - 1) + 1
+Book.Amicable.of_layers {T : Type} [Fintype T] [DecidableEq T] {U V P N : T → T → ℤ} {w : ℤ}
+  (hu : Book.Amicable.Layer U V w w) (hp : Book.Amicable.Layer P N 2 (2 * w - 2)) (hw : 2 ≤ w)
+  (rows : ∀ (i : T), Book.row P i = 1 + P i i + N i i)
+  (up : ∀ (i j : T), Book.Amicable.gram U P i j + Book.Amicable.gram P U i j = 0)
+  (vn : ∀ (i j : T), Book.Amicable.gram V N i j + Book.Amicable.gram N V i j = 0) :
+  Book.Anticommuting.Pair (Book.Amicable.combine U V) (Book.Amicable.combine P N)
+Book.Amicable.Input.double {T : Type} [Fintype T] {H C : T → T → ℤ} [DecidableEq T] (s : Book.Amicable.Input H C) :
+  Book.Amicable.Input (Book.Amicable.plain H) (Book.Amicable.twiceC C)
+Book.amicable_conference {T X : Type} [Fintype T] [Fintype X] {H C : T → T → ℤ} {Q : X → X → ℤ}
+  (s : Book.Amicable.Input H C) (ht : 0 < Fintype.card T) (hQ : Book.Conference Q) (hx : 0 < Fintype.card X) :
+  Book.IsBookRamsey (2 * Fintype.card T * Fintype.card X - 1) (2 * Fintype.card T * Fintype.card X + 1)
+    (8 * Fintype.card T * Fintype.card X + 1)
+Book.amicable_dyadic (k : ℕ) {T : Type} [Fintype T] {Q : T → T → ℤ} (hq : Book.Conference Q) (hx : 0 < Fintype.card T) :
+  Book.IsBookRamsey (2 * 2 ^ k * Fintype.card T - 1) (2 * 2 ^ k * Fintype.card T + 1) (8 * 2 ^ k * Fintype.card T + 1)
+Book.amicable_prime_powers (p e r f k : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (hr : Nat.Prime r)
+  (hf : f ≠ 0) (hs : r ^ f % 4 = 1) :
+  have h := 2 ^ k * (p ^ e + 1);
+  Book.IsBookRamsey (2 * h * r ^ f - 1) (2 * h * r ^ f + 1) (8 * h * r ^ f + 1)
+Book.amicable_skew (p e k : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  have h := 2 ^ k * (p ^ e + 1);
+  Book.IsBookRamsey (2 * h - 1) (2 * h + 1) (8 * h + 1)
+Book.Reflected.Kernel.exact_value {F I : Type} [Zero F] [Fintype F] [Fintype I] {e : ℤ} (P : Book.Reflected.Kernel F e)
+  (B : Book.Reflected.Kit I e) {n : ℕ} (h : Fintype.card F * Fintype.card I + 4 = 4 * n) (hn : 3 ≤ n) (he : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.reflected_eight_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.IsBookRamsey (2 * p ^ e - 1) (2 * p ^ e + 1) (8 * p ^ e + 1)
+Book.double_odd_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.IsBookRamsey (2 * p ^ e - 1) (2 * p ^ e + 1) (8 * p ^ e + 1)
+Book.value_93_95 : Book.IsBookRamsey 93 95 377
+Book.value_117_119 : Book.IsBookRamsey 117 119 473
+Book.value_141_143 : Book.IsBookRamsey 141 143 569
+Book.value_157_159 : Book.IsBookRamsey 157 159 633
+Book.mirror_conference {T X : Type} [Fintype T] [Fintype X] {B : T → T → ℤ} {Q : X → X → ℤ} (r : Book.Amicable.Mirror B)
+  (ht : 0 < Fintype.card T) (hQ : Book.Conference Q) (hx : 0 < Fintype.card X) :
+  Book.IsBookRamsey (2 * Fintype.card T * Fintype.card X - 1) (2 * Fintype.card T * Fintype.card X + 1)
+    (8 * Fintype.card T * Fintype.card X + 1)
+Book.mirror_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) {T : Type} [Fintype T]
+  {Q : T → T → ℤ} (hQ : Book.Conference Q) (ht : 0 < Fintype.card T) :
+  Book.IsBookRamsey (2 * (p ^ e + 1) * Fintype.card T - 1) (2 * (p ^ e + 1) * Fintype.card T + 1)
+    (8 * (p ^ e + 1) * Fintype.card T + 1)
+Book.odd_pair_conference (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) {T : Type} [Fintype T]
+  {Q : T → T → ℤ} (hQ : Book.Conference Q) (ht : 0 < Fintype.card T) :
+  Book.IsBookRamsey (2 * (p ^ e + 1) * Fintype.card T - 1) (2 * (p ^ e + 1) * Fintype.card T + 1)
+    (8 * (p ^ e + 1) * Fintype.card T + 1)
+Book.odd_pair_prime_powers (p e r f : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) (hr : Nat.Prime r)
+  (hf : f ≠ 0) (hq : r ^ f % 4 = 1) :
+  Book.IsBookRamsey (2 * (p ^ e + 1) * r ^ f - 1) (2 * (p ^ e + 1) * r ^ f + 1) (8 * (p ^ e + 1) * r ^ f + 1)
+Book.value_475_477 : Book.IsBookRamsey 475 477 1905
+Book.OddPair.sequence (k : ℕ) :
+  have n := 28 * 17 ^ (36 * k + 1) + 1;
+  k < n ∧ n % 144 = 45 ∧ n % 95 = 2 ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.OddPair.no_prime_plus_two {n : ℕ} (hr : n % 95 = 2) (p e : ℕ) (hp : Nat.Prime p) : n ≠ p ^ e + 2
+Book.OddPair.no_amicable {n : ℕ} (hr : n % 16 = 13) {I T : Type} [Fintype I] [Fintype T] {H C : I → I → ℤ}
+  {Q : T → T → ℤ} (h : Book.Amicable.Input H C) (hq : Book.Conference Q) : n ≠ 2 * Fintype.card I * Fintype.card T + 1
+Book.OddPair.no_four_tile {n : ℕ} (hr : n % 9 = 0) (u : ℕ) : n ≠ u * (16 * u - 7) + 1
+Book.Circle.descend (d t x y : ℤ) (ht : 0 < t) (hn : x ^ 2 + y ^ 2 = d * t ^ 2) : ∃ c e, c ^ 2 + e ^ 2 = d
+Book.Orthogonal.align {V : Type} [Fintype V] [DecidableEq V] {I : Type} [DecidableEq I] {A : V → V → ℤ} {d t : ℤ}
+  (h : Book.Orthogonal.Orth A (d * t ^ 2)) (ht : 0 < t) {f : I → V} (hf : Function.Injective f) {T : I → V → ℤ}
+  (hp : ∀ (i j : I), Book.Orthogonal.ip (T i) (T j) = if i = j then d else 0) (P : Finset I) :
+  ∃ u B, 0 < u ∧ Book.Orthogonal.Orth B (d * u ^ 2) ∧ ∀ i ∈ P, B (f i) = Book.Orthogonal.times u (T i)
+Book.Orthogonal.remove_four {W : Type} [Fintype W] [DecidableEq W] {D : ℕ} (hD : 0 < D) {t : ℤ} (ht : 0 < t)
+  {A : Book.Orthogonal.Four ⊕ W → Book.Orthogonal.Four ⊕ W → ℤ} (h : Book.Orthogonal.Orth A (↑D * t ^ 2)) :
+  ∃ u C, 0 < u ∧ Book.Orthogonal.Orth C (↑D * u ^ 2)
+Book.Orthogonal.two_squares {V : Type} [Fintype V] [DecidableEq V] (d : ℕ) {A : V → V → ℤ}
+  (h : Book.Orthogonal.Orth A ↑d) (hm : Fintype.card V % 4 = 2) : ∃ a b, d = a ^ 2 + b ^ 2
+Book.Board.Border.two_squares {V : Type} [Fintype V] {D : V → V → ℤ} (h : Book.Board.Border D)
+  (hp : 0 < Fintype.card V) : ∃ a b, Fintype.card V - 1 = a ^ 2 + b ^ 2
+Book.KTwo.upper (n : ℕ) (hn : 2 ≤ n) : Book.KTwo.Forces (4 * n - 2) n
+Book.KTwo.of_conference {V : Type} [Fintype V] [DecidableEq V] {S : V → V → ℤ} (h : Book.Conference S) {n : ℕ}
+  (hn : 2 ≤ n) (hc : Fintype.card V = 4 * n - 3) : Book.KTwo.IsRamsey n (4 * n - 2)
+Book.KTwo.conference_iff (n : ℕ) (hn : 4 ≤ n) : Book.KTwo.IsRamsey n (4 * n - 2) ↔ ∃ S, Book.Conference S
+Book.KTwo.upper_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) {n : ℕ} (hn : 2 ≤ n) (h : p ^ e = 4 * n - 3) :
+  Book.KTwo.IsRamsey n (4 * n - 2)
+Book.KTwo.diagonal_alternative (n : ℕ) (hn : 4 ≤ n) (h : ∀ m < 4 * n - 3, ¬Book.KTwo.Forces m n) :
+  Book.KTwo.IsRamsey n (4 * n - 3) ∨ Book.KTwo.IsRamsey n (4 * n - 2)
+Book.KTwo.value_190 : Book.KTwo.IsRamsey 190 758
+Book.KTwo.nonsquare_upper (n : ℕ) (hn : 4 ≤ n) (bad : ¬∃ a b, 4 * n - 3 = a ^ 2 + b ^ 2) :
+  Book.KTwo.Forces (4 * n - 3) n
+Book.KTwo.not_two_squares {d p : ℕ} (hp : Nat.Prime p) (hr : p % 4 = 3) (dv : p ∣ d) (nd : ¬p ^ 2 ∣ d) :
+  ¬∃ a b, d = a ^ 2 + b ^ 2
+Book.KTwo.nonsquare_exact (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) {n : ℕ} (hn : 4 ≤ n)
+  (size : p ^ e * (p ^ e + 1) + 4 = 4 * n) (bad : ¬∃ a b, 4 * n - 3 = a ^ 2 + b ^ 2) : Book.KTwo.IsRamsey n (4 * n - 3)
+Book.KTwo.value_34 : Book.KTwo.IsRamsey 34 133
+Book.KTwo.value_139 : Book.KTwo.IsRamsey 139 553
+Book.KTwo.value_1744 : Book.KTwo.IsRamsey 1744 6973
+Book.joint_powers_eleven (j : ℕ) :
+  have q := 11 ^ (42 * j + 1);
+  have n := (q + 1) / 4 * q + 1;
+  j < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.KFour.prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  ∃ T x K, Fintype.card T = 4 * p ^ e ∧ Book.KFour.Balanced K
+Book.KTwo.four_prime_power_lower (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (m : ℕ) :
+  m < 4 * p ^ e + 1 → ¬Book.KTwo.Forces m (p ^ e + 1)
+Book.KTwo.four_prime_power_exact (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3)
+  (bad : ¬∃ a b, 4 * p ^ e + 1 = a ^ 2 + b ^ 2) : Book.KTwo.IsRamsey (p ^ e + 1) (4 * p ^ e + 1)
+Book.KTwo.value_24 : Book.KTwo.IsRamsey 24 93
+Book.KTwo.value_60 : Book.KTwo.IsRamsey 60 237
+Book.KTwo.four_powers_23 (j : ℕ) :
+  have q := 23 ^ (6 * j + 1);
+  j < q + 1 ∧ Even (q + 1) ∧ Book.KTwo.IsRamsey (q + 1) (4 * q + 1)
+Book.Tile.of_hadamard {T C X : Type} [Fintype T] {r : ℕ} {W : C → T → T → ℤ} [Fintype C] [Fintype X]
+  (h : Book.Tile.Tiling r W) {H : X → X → ℤ} (g : Book.Design.Hadamard H) (hx : 2 ≤ Fintype.card X)
+  (hs : Fintype.card T = (Fintype.card X - 2) * r + 1) {n : ℕ} (hc : Fintype.card T * Fintype.card X + 4 = 4 * n) :
+  (∀ m < 4 * n - 3, ¬Book.Forces m (n - 2) n) ∧ ∀ m < 4 * n - 3, ¬Book.KTwo.Forces m n
+Book.Tile.shape_large (u : ℕ) (hu : 4 ≤ u) : Book.Tile.Shape (4 * u - 2)
+Book.tile_exact {X : Type} [Fintype X] {H : X → X → ℤ} {u : ℕ} (h : Book.Design.Hadamard H) (hu : 4 ≤ u)
+  (hc : Fintype.card X = 4 * u) :
+  have n := u * (16 * u - 7) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.tile_bipartite {X : Type} [Fintype X] {H : X → X → ℤ} {u : ℕ} (h : Book.Design.Hadamard H) (hu : 4 ≤ u)
+  (hc : Fintype.card X = 4 * u) (h3 : u % 3 = 2) :
+  have n := u * (16 * u - 7) + 1;
+  Book.KTwo.IsRamsey n (4 * n - 3)
+Book.tile_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (h4 : p ^ e % 4 = 3) (hl : 15 ≤ p ^ e) :
+  have q := p ^ e;
+  have n := (q + 1) / 4 * (4 * q - 3) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ (q % 3 = 1 → Book.KTwo.IsRamsey n (4 * n - 3))
+Book.tile_joint_odd_powers (p j : ℕ) (hp : Nat.Prime p) (hr : p % 24 = 19) :
+  have q := p ^ (2 * j + 1);
+  have n := (q + 1) / 4 * (4 * q - 3) + 1;
+  j < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.value_364_366 : Book.IsBookRamsey 364 366 1461
+Book.KTwo.value_366 : Book.KTwo.IsRamsey 366 1461
+Book.value_734_736 : Book.IsBookRamsey 734 736 2941
+Book.value_1858_1860 : Book.IsBookRamsey 1858 1860 7437
+Book.KTwo.value_1860 : Book.KTwo.IsRamsey 1860 7437
+Book.plane_pair (p e a b : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ha : Nat.Prime a) (hb : b ≠ 0) (hr : a ^ b % 4 = 1)
+  (eq : p ^ e = a ^ b + 2) :
+  have r := a ^ b;
+  have n := (p ^ e + 1) / 4 * ((r + 1) * r + 1) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧
+    ((4 * n - 3) % 9 = 3 ∨ (4 * n - 3) % 9 = 6 → Book.KTwo.IsRamsey n (4 * n - 3))
+Book.value_272_274 : Book.IsBookRamsey 272 274 1093
+Book.plane_prime_power (r p e : ℕ) (hr : r = 5 ∨ r = 9 ∨ r = 13) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3)
+  (ha : p ^ e % (r + 1) = 1) :
+  have q := p ^ e;
+  have n := (q + 1) / 4 * ((q - 1) * r + 1) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧
+    ((4 * n - 3) % 9 = 3 ∨ (4 * n - 3) % 9 = 6 → Book.KTwo.IsRamsey n (4 * n - 3))
+Book.plane_joint_odd_powers (r p j : ℕ) (hr : r = 5 ∨ r = 9 ∨ r = 13) (hp : Nat.Prime p) (h8 : p % 8 = 3)
+  (h9 : p % 9 = 1) (ha : p % (r + 1) = 1) :
+  have q := p ^ (2 * j + 1);
+  have n := (q + 1) / 4 * ((q - 1) * r + 1) + 1;
+  j < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.plane_unbounded (r : ℕ) (hr : r = 5 ∨ r = 9 ∨ r = 13) (j : ℕ) :
+  ∃ n,
+    j < n ∧
+      Even n ∧
+        Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧
+          Book.KTwo.IsRamsey n (4 * n - 3) ∧
+            ∃ p, Nat.Prime p ∧ n = (p ^ (2 * j + 1) + 1) / 4 * ((p ^ (2 * j + 1) - 1) * r + 1) + 1
+Book.value_454_456 : Book.IsBookRamsey 454 456 1821
+Book.KTwo.value_456 : Book.KTwo.IsRamsey 456 1821
+Book.value_6016_6018 : Book.IsBookRamsey 6016 6018 24069
+Book.KTwo.value_6018 : Book.KTwo.IsRamsey 6018 24069
+Book.Bip.upper (n : ℕ) (hn : 2 ≤ n) : Book.Bip.Forces (4 * n - 3) n
+Book.Bip.exact_of_good {V : Type} [Fintype V] {n : ℕ} {A : V → V → ℤ} (h : Book.Bip.Full A) (a : Book.Bip.Good A)
+  (b : Book.Bip.Good (Book.Bip.tr A)) (hn : 2 ≤ n) (size : Fintype.card V + 4 = 4 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.exact_of_symmetric {V : Type} [Fintype V] {n : ℕ} {A : V → V → ℤ} (h : Book.Bip.Full A)
+  (hs : ∀ (i j : V), A i j = A j i) (hr : ∀ (i : V), Book.row A i = 0) (hc : ∀ (i j : V), i ≠ j → Book.dot A i j ≤ 0)
+  (hn : 2 ≤ n) (size : Fintype.card V + 4 = 4 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.regular {V : Type} [Fintype V] {n : ℕ} {A : V → V → ℤ} (h : Book.Valid A) (hd : ∀ (i : V), A i i = -1)
+  (hr : ∀ (i : V), Book.row A i = 0) (hc : ∀ (i j : V), i ≠ j → Book.dot A i j ≤ 0) (hn : 2 ≤ n)
+  (size : Fintype.card V + 4 = 4 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.hadamard {n : ℕ} {X : Type} [Fintype X] {H : X → X → ℤ} (h : Book.Design.Hadamard H) (hx : 0 < Fintype.card X)
+  (hn : 2 ≤ n) (he : (Fintype.card X - 1) * Fintype.card X + 4 = 4 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.prime_power {n : ℕ} (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (hn : 2 ≤ n)
+  (size : p ^ e * (p ^ e + 1) + 4 = 4 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_34 : Book.Bip.IsRamsey 34 133
+Book.Bip.value_96 : Book.Bip.IsRamsey 96 381
+Book.Bip.value_190 : Book.Bip.IsRamsey 190 757
+Book.Bip.Limited.mass_small {V : Type} [Fintype V] {A : V → V → ℤ} (h : Book.Bip.Limited A) (hn : 8 ≤ Fintype.card V) :
+  Book.Bip.mass A < 2 * ↑(Fintype.card V)
+Book.Bip.Limited.quadratic {V : Type} [Fintype V] {A : V → V → ℤ} (h : Book.Bip.Limited A)
+  (ht : Book.Bip.Limited (Book.Bip.tr A)) :
+  4 * (↑(Fintype.card V) - 1) * Book.Bip.mass A - Book.Bip.mass A ^ 2 + 4 * Book.Bip.mass (Book.Bip.tr A) ≤
+    2 * ↑(Fintype.card V) ^ 2
+Book.Bip.rigidity {V : Type} [Fintype V] {A : V → V → ℤ} {n : ℕ} (hn : 3 ≤ n) (size : Fintype.card V + 4 = 4 * n)
+  (h : Book.Bip.Full A) (p : Book.Bip.AvoidRows A n) (q : Book.Bip.AvoidRows (Book.Bip.tr A) n) :
+  Book.Bip.Good A ∧ Book.Bip.Good (Book.Bip.tr A)
+Book.Bip.characterization (n : ℕ) (hn : 3 ≤ n) :
+  Book.Bip.IsRamsey n (4 * n - 3) ↔ ∃ A, Book.Bip.Full A ∧ Book.Bip.Good A ∧ Book.Bip.Good (Book.Bip.tr A)
+Book.Bip.unbalanced_at_two :
+  ∃ A, Book.Bip.Full A ∧ Book.Bip.AvoidRows A 2 ∧ Book.Bip.AvoidRows (Book.Bip.tr A) 2 ∧ Book.row A 3 ≠ 0
+Book.Bip.four_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.Bip.IsRamsey (p ^ e + 1) (4 * p ^ e + 1)
+Book.Bip.value_60 : Book.Bip.IsRamsey 60 237
+Book.triple_odd_powers (p j : ℕ) (hp : Nat.Prime p) (hr : p % 24 = 19) :
+  have q := p ^ (2 * j + 1);
+  have n := (q + 1) / 4 * q + 1;
+  j < n ∧
+    Even n ∧
+      Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.triple_unbounded (B : ℕ) :
+  ∃ n,
+    B < n ∧
+      Even n ∧
+        Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.triple_96 : Book.IsBookRamsey 94 96 381 ∧ Book.KTwo.IsRamsey 96 381 ∧ Book.Bip.IsRamsey 96 381
+Book.triple_34 : Book.IsBookRamsey 32 34 133 ∧ Book.KTwo.IsRamsey 34 133 ∧ Book.Bip.IsRamsey 34 133
+Book.Wide.verify {N : ℕ} (w : Fin N → ℕ) (small : N < 255) (size : ∀ (i : Fin N), w i >>> (8 * N) = 0)
+  (bin : ∀ (i j : Fin N), Book.Wide.digit (w i) ↑j ≤ 1) (diag : ∀ (i : Fin N), Book.Wide.digit (w i) ↑i = 0)
+  (symm : ∀ (i j : Fin N), Book.Wide.digit (w i) ↑j = Book.Wide.digit (w j) ↑i)
+  (wt : ∀ (i : Fin N), 2 * (w i % 255) + 1 = N)
+  (dist : ∀ (i j : Fin N), i ≠ j → 2 * ((w i ^^^ w j) % 255) + 1 = N + 4 * Book.Wide.digit (w i) ↑j) :
+  Book.Conference (Book.Wide.entry w)
+Book.Mathon.checked : Book.Conference (Book.Wide.entry Book.Mathon.rows)
+Book.value_91_93 : Book.IsBookRamsey 91 93 369
+Book.KTwo.value_12 : Book.KTwo.IsRamsey 12 46
+Book.Ridge153.conference : Book.Conference (Book.Wide.entry Book.Ridge153.word)
+Book.value_153_155 : Book.IsBookRamsey 153 155 617
+Book.value_305_307 : Book.IsBookRamsey 305 307 1225
+Book.Verma85.checked : Book.Conference (Book.Wide.entry Book.Verma85.rows)
+Book.value_171_173 : Book.IsBookRamsey 171 173 689
+Book.value_183_185 : Book.IsBookRamsey 183 185 737
+Book.KTwo.value_22 : Book.KTwo.IsRamsey 22 86
+Book.Ridge185.conference : Book.Conference (Book.Wide.entry Book.Ridge185.word)
+Book.value_185_187 : Book.IsBookRamsey 185 187 745
+Book.value_369_371 : Book.IsBookRamsey 369 371 1481
+Book.five_exact {X : Type} [Fintype X] {H : X → X → ℤ} {u : ℕ} (h : Book.Design.Hadamard H) (hu : 2 ≤ u)
+  (hc : Fintype.card X = 4 * u) :
+  have n := u * (20 * u - 9) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧
+    ((4 * n - 3) % 9 = 3 ∨ (4 * n - 3) % 9 = 6 → Book.KTwo.IsRamsey n (4 * n - 3))
+Book.five_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (hl : 7 ≤ p ^ e) :
+  have q := p ^ e;
+  have n := (q + 1) / 4 * (5 * q - 4) + 1;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧
+    ((4 * n - 3) % 9 = 3 ∨ (4 * n - 3) % 9 = 6 → Book.KTwo.IsRamsey n (4 * n - 3))
+Book.five_joint_odd_powers (j : ℕ) :
+  have q := 3 ^ (2 * j + 3);
+  have n := (q + 1) / 4 * (5 * q - 4) + 1;
+  j < n ∧ Even n ∧ Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3)
+Book.value_152_154 : Book.IsBookRamsey 152 154 613
+Book.value_916_918 : Book.IsBookRamsey 916 918 3669
+Book.KTwo.value_918 : Book.KTwo.IsRamsey 918 3669
+Book.Walsh.Kit.exact_value {G I X : Type} [AddCommGroup G] [Fintype I] [Fintype X] {A : I → I → ℤ} {f : I → G}
+  {v : I → X → ℤ} (h : Book.Walsh.Kit A f v) [Fintype G] {n : ℕ} (card : Fintype.card G * Fintype.card X + 4 = 4 * n)
+  (hn : 3 ≤ n) (he : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Walsh.Case189.checked : Book.Walsh.Kit Book.Walsh.Case189.pattern Book.Walsh.Case189.label Book.Walsh.vectors16
+Book.value_187_189 : Book.IsBookRamsey 187 189 753
+Book.KTwo.lower_189 (m : ℕ) : m < 753 → ¬Book.KTwo.Forces m 189
+Book.WalshShift.Kit.exact_value {G I X : Type} [AddCommGroup G] [Fintype G] [Fintype X] {i : G → I} {s : G → ℤ}
+  {m : G → G → G} {v : I → X → ℤ} (h : Book.WalshShift.Kit i s m v) {n : ℕ}
+  (card : Fintype.card G * Fintype.card X + 4 = 4 * n) (hn : 3 ≤ n) (he : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.WalshShift.Case269.checked :
+  Book.WalshShift.Kit Book.WalshShift.Case269.idx Book.WalshShift.Case269.phase Book.WalshShift.Case269.mate
+    Book.Walsh.vectors16
+Book.value_267_269 : Book.IsBookRamsey 267 269 1073
+Book.KTwo.lower_269 (m : ℕ) : m < 1073 → ¬Book.KTwo.Forces m 269
+Book.Ridge117.conference : Book.Conference (Book.Wide.entry Book.Ridge117.word)
+Book.value_235_237 : Book.IsBookRamsey 235 237 945
+Book.value_233_235 : Book.IsBookRamsey 233 235 937
+Book.BipSix.checked : Book.KFour.Balanced Book.BipSix.entry
+Book.Bip.value_6 : Book.Bip.IsRamsey 6 21
+Book.KTwo.value_6 : Book.KTwo.IsRamsey 6 21
+Book.six_comparison : Book.IsBookRamsey 4 6 22 ∧ Book.KTwo.IsRamsey 6 21 ∧ Book.Bip.IsRamsey 6 21
+Book.Transfer.ordinary_iff {V : Type} [Fintype V] {A : V → V → ℤ} {n : ℕ} [DecidableEq V] (h : Book.Barrier.Signed A)
+  (size : Fintype.card V + 4 = 4 * n) (r : ∀ (i : V), Book.row A i = 0) :
+  Book.Transfer.Ordinary A n ↔ Book.KFour.Balanced A
+Book.Transfer.symmetric_iff {V : Type} [Fintype V] {A : V → V → ℤ} {n : ℕ} [DecidableEq V] (h : Book.Barrier.Signed A)
+  (hn : 3 ≤ n) (size : Fintype.card V + 4 = 4 * n) :
+  Book.Bip.AvoidRows A n ↔ (∀ (i : V), Book.row A i = 0) ∧ Book.Transfer.Ordinary A n
+Book.Transfer.books_iff {V : Type} [Fintype V] {A : V → V → ℤ} {n : ℕ} [DecidableEq V] (h : Book.Barrier.Signed A)
+  (hn : 3 ≤ n) (size : Fintype.card V + 4 = 4 * n) (diag : ∀ (i : V), A i i = -1) (r : ∀ (i : V), Book.row A i = 0) :
+  Book.Transfer.Books A n ↔ Book.KFour.Balanced A
+Book.Transfer.three_iff {V : Type} [Fintype V] {A : V → V → ℤ} {n : ℕ} [DecidableEq V] (h : Book.Barrier.Signed A)
+  (hn : 3 ≤ n) (size : Fintype.card V + 4 = 4 * n) (diag : ∀ (i : V), A i i = -1) (r : ∀ (i : V), Book.row A i = 0) :
+  (Book.Transfer.Books A n ↔ Book.Transfer.Ordinary A n) ∧ (Book.Transfer.Ordinary A n ↔ Book.Bip.AvoidRows A n)
+Book.Bip.cut_balanced {V : Type} [Fintype V] [DecidableEq V] {P : V → V → ℤ} (h : Book.Conference P) (p : V) :
+  Book.KFour.Balanced (Book.Bip.cut P p)
+Book.Bip.of_conference {V : Type} [Fintype V] [DecidableEq V] {P : V → V → ℤ} (h : Book.Conference P) {n : ℕ}
+  (hn : 2 ≤ n) (size : Fintype.card V = 4 * n - 3) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.of_prime_order (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) {n : ℕ} (hn : 2 ≤ n) (hc : p ^ e = 4 * n - 3) :
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.of_upper_endpoint {n : ℕ} (hn : 2 ≤ n) (h : Book.KTwo.IsRamsey n (4 * n - 2)) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_12 : Book.Bip.IsRamsey 12 45
+Book.Bip.value_22 : Book.Bip.IsRamsey 22 85
+Book.BipEight.prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  ∃ T x K, Fintype.card T = 4 * p ^ e ∧ Book.Bip.Full K ∧ Book.Bip.Good K ∧ Book.Bip.Good (Book.Bip.tr K)
+Book.Bip.eight_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  Book.Bip.IsRamsey (p ^ e + 1) (4 * p ^ e + 1)
+Book.Bip.odd_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.Bip.IsRamsey (p ^ e + 1) (4 * p ^ e + 1)
+Book.Bip.value_18 : Book.Bip.IsRamsey 18 69
+Book.Bip.value_42 : Book.Bip.IsRamsey 42 165
+Book.Bip.value_54 : Book.Bip.IsRamsey 54 213
+Book.KLift.Witness.lower {q : ℕ} (a : Book.KLift.Witness q) (j : ℕ) : j < 4 * q + 1 → ¬Book.KTwo.Forces j (q + 1)
+Book.KLift.Witness.nonsquare {q : ℕ} (a : Book.KLift.Witness q) (h : 3 ≤ q) (bad : ¬∃ x y, 4 * q + 1 = x ^ 2 + y ^ 2) :
+  Book.KTwo.IsRamsey (q + 1) (4 * q + 1)
+Book.KLift.Witness.bip {q : ℕ} (a : Book.KLift.Witness q) (h : 0 < q) : Book.Bip.IsRamsey (q + 1) (4 * q + 1)
+Book.KLift.Witness.multiply {X : Type} [Fintype X] {H : X → X → ℤ} {q m : ℕ} (a : Book.KLift.Witness q)
+  (h : Book.Barrier.Hadamard H) (c : Fintype.card X = m) : Book.KLift.Witness (m * q)
+Book.KLift.Witness.amicable {q m : ℕ} (a : Book.KLift.Witness q) (h : Book.Amicable.Available m) :
+  Book.KLift.Witness (m * q)
+Book.KLift.Witness.pow_two_mul {q : ℕ} (a : Book.KLift.Witness q) (k : ℕ) : Book.KLift.Witness (2 ^ k * q)
+Book.KLift.dyadic (k : ℕ) : Book.KLift.Witness (2 ^ k)
+Book.KLift.skew_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) : Book.KLift.Witness (p ^ e)
+Book.Bip.tensor_hadamard {q m : ℕ} (a : Book.Bip.IsRamsey (q + 1) (4 * q + 1)) (hq : 0 < q) {X : Type} [Fintype X]
+  {H : X → X → ℤ} (h : Book.Design.Hadamard H) (c : Fintype.card X = m) (hm : 0 < m) :
+  Book.Bip.IsRamsey (m * q + 1) (4 * (m * q) + 1)
+Book.Bip.pow_two_mul {q : ℕ} (a : Book.Bip.IsRamsey (q + 1) (4 * q + 1)) (hq : 0 < q) (k : ℕ) :
+  Book.Bip.IsRamsey (2 ^ k * q + 1) (4 * (2 ^ k * q) + 1)
+Book.KLift.twice_conference {V : Type} [Fintype V] {P : V → V → ℤ} (hp : Book.Conference P) :
+  Book.KLift.Witness (2 * Fintype.card V)
+Book.KLift.twice_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.KLift.Witness (2 * p ^ e)
+Book.KLift.dyadic_prime_power (p e k : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.KLift.Witness (2 ^ (k + 1) * p ^ e)
+Book.Bip.dyadic_prime_power (p e k : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (ho : Odd (p ^ e)) :
+  Book.Bip.IsRamsey (2 ^ k * p ^ e + 1) (4 * (2 ^ k * p ^ e) + 1)
+Book.Bip.all_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) : Book.Bip.IsRamsey (p ^ e + 1) (4 * p ^ e + 1)
+Book.KLift.skew_next (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) : Book.KLift.Witness (2 * p ^ e + 1)
+Book.Bip.of_skew {X : Type} [Fintype X] {S : X → X → ℤ} (h : Book.BipSkew.Conference S) {n : ℕ} (hn : 2 ≤ n)
+  (card : Fintype.card X = n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.of_amicable {n : ℕ} (a : Book.Amicable.Available n) (hn : 2 ≤ n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.twice_skew_prime_power (p e k : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) :
+  Book.Bip.IsRamsey (2 ^ k * (p ^ e + 1)) (4 * (2 ^ k * (p ^ e + 1)) - 3)
+Book.Bip.dyadic_order (k : ℕ) (hk : k ≠ 0) : Book.Bip.IsRamsey (2 ^ k) (4 * 2 ^ k - 3)
+Book.Wide.verify_skew {N : ℕ} (w : Fin N → ℕ) (small : N < 255) (size : ∀ (i : Fin N), w i >>> (8 * N) = 0)
+  (bin : ∀ (i j : Fin N), Book.Wide.digit (w i) ↑j ≤ 1) (diag : ∀ (i : Fin N), Book.Wide.digit (w i) ↑i = 0)
+  (skew : ∀ (i j : Fin N), i ≠ j → Book.Wide.digit (w i) ↑j + Book.Wide.digit (w j) ↑i = 1)
+  (dist : ∀ (i j : Fin N), i ≠ j → 2 * ((w i ^^^ w j) % 255) = N) : Book.BipSkew.Conference (Book.Wide.entry w)
+Book.GoodBlocks.checked36 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words36)
+Book.GoodBlocks.checked52 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words52)
+Book.GoodBlocks.checked76 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words76)
+Book.Bip.value_36 : Book.Bip.IsRamsey 36 141
+Book.Bip.value_52 : Book.Bip.IsRamsey 52 205
+Book.Bip.value_76 : Book.Bip.IsRamsey 76 301
+Book.BipEight.Sides.exact_value {R : Type} [Fintype R] [DecidableEq R] (p : Book.BipEight.Sides R) {n : ℕ} (hn : 2 ≤ n)
+  (card : 2 * Fintype.card R + 2 = n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.from_conference_order {V : Type} [Fintype V] {P : V → V → ℤ} (h : Book.Conference P)
+  (hp : 0 < Fintype.card V) : Book.Bip.IsRamsey (Fintype.card V + 1) (4 * Fintype.card V + 1)
+Book.Gritsenko.checked : Book.Conference (Book.Wide.entry Book.Gritsenko.rows)
+Book.KTwo.value_17 : Book.KTwo.IsRamsey 17 66
+Book.Bip.value_17 : Book.Bip.IsRamsey 17 65
+Book.Bip.value_66 : Book.Bip.IsRamsey 66 261
+Book.Bip.value_86 : Book.Bip.IsRamsey 86 341
+Book.gap_two_odd_through_265 (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 265) (ho : Odd n) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Walsh.Kit.bipartite {G I X : Type} [AddCommGroup G] [Fintype G] [Fintype I] [Fintype X] {A : I → I → ℤ} {f : I → G}
+  {v : I → X → ℤ} (h : Book.Walsh.Kit A f v) {n : ℕ} (card : Fintype.card G * Fintype.card X + 4 = 4 * n) (hn : 2 ≤ n) :
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.KTwo.value_189 : Book.KTwo.IsRamsey 189 753
+Book.Bip.value_189 : Book.Bip.IsRamsey 189 753
+Book.triple_189 : Book.IsBookRamsey 187 189 753 ∧ Book.KTwo.IsRamsey 189 753 ∧ Book.Bip.IsRamsey 189 753
+Book.triple_60 : Book.IsBookRamsey 58 60 237 ∧ Book.KTwo.IsRamsey 60 237 ∧ Book.Bip.IsRamsey 60 237
+Book.Tile.bipartite {T C X : Type} [Fintype T] [Fintype C] [Fintype X] {r : ℕ} {W : C → T → T → ℤ}
+  (h : Book.Tile.Tiling r W) {H : X → X → ℤ} (g : Book.Design.Hadamard H) (hx : 2 ≤ Fintype.card X)
+  (hs : Fintype.card T = (Fintype.card X - 2) * r + 1) {n : ℕ} (hc : Fintype.card T * Fintype.card X + 4 = 4 * n)
+  (hn : 2 ≤ n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.tile_bipartite_host {X : Type} [Fintype X] {H : X → X → ℤ} {u : ℕ} (h : Book.Design.Hadamard H) (hu : 4 ≤ u)
+  (hc : Fintype.card X = 4 * u) :
+  have n := u * (16 * u - 7) + 1;
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.tile_bipartite_pp (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) (hl : 15 ≤ p ^ e) :
+  have u := (p ^ e + 1) / 4;
+  have n := u * (16 * u - 7) + 1;
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_366 : Book.Bip.IsRamsey 366 1461
+Book.triple_366 : Book.IsBookRamsey 364 366 1461 ∧ Book.KTwo.IsRamsey 366 1461 ∧ Book.Bip.IsRamsey 366 1461
+Book.Bip.through_77 (n : ℕ) (lo : 2 ≤ n) (hi : n ≤ 77) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.TwentyFour.checked : Book.Anticommuting.Pair Book.TwentyFour.H Book.TwentyFour.C
+Book.twentyfour_conference {V : Type} [Fintype V] {P : V → V → ℤ} (hp : Book.Conference P) (hq : 0 < Fintype.card V) :
+  Book.IsBookRamsey (6 * Fintype.card V - 1) (6 * Fintype.card V + 1) (24 * Fintype.card V + 1)
+Book.twentyfour_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) :
+  Book.IsBookRamsey (6 * p ^ e - 1) (6 * p ^ e + 1) (24 * p ^ e + 1)
+Book.value_245_247 : Book.IsBookRamsey 245 247 985
+Book.Bip.Pair.exact_value {G : Type} [Fintype G] [AddCommGroup G] {A B : G → ℤ} (sa : ∀ (x : G), Book.Sign (A x))
+  (sb : ∀ (x : G), Book.Sign (B x)) (ha : ∑ z, A z = 0) (hb : ∑ z, B z = 0)
+  (bound : ∀ (d : G), d ≠ 0 → Book.Double.corr A B d ≤ 0) {n : ℕ} (hn : 2 ≤ n) (size : Fintype.card G + 2 = 2 * n) :
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.Pair.of_words (n m : ℕ) [NeZero m] (a b : ℕ) (h : Book.Bip.Pair.Check Fin.val a b) (hm : m + 2 = 2 * n)
+  (hn : 2 ≤ n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_78 : Book.Bip.IsRamsey 78 309
+Book.Bip.value_134 : Book.Bip.IsRamsey 134 533
+Book.Bip.value_146 : Book.Bip.IsRamsey 146 581
+Book.GoodBlocks.checked92 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words92)
+Book.GoodBlocks.checked124 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words124)
+Book.Bip.value_92 : Book.Bip.IsRamsey 92 365
+Book.Bip.value_124 : Book.Bip.IsRamsey 124 493
+Book.Bip.through_129 (n : ℕ) (lo : 2 ≤ n) (hi : n ≤ 129) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.KOrbit.balanced {I G : Type} [Fintype I] [Fintype G] [AddCommGroup G] (a : I → I → G → ℤ)
+  (full : ∀ (i j : I) (t : G), Book.Sign (a i j t)) (symm : ∀ (i j : I) (t : G), a i j t = a j i (-t))
+  (rows : ∀ (i : I), ∑ k, ∑ t, a i k t = 0)
+  (prod : ∀ (i j : I) (d : G), i ≠ j ∨ d ≠ 0 → ∑ k, ∑ t, a i k t * a j k (t + d) ≤ 0) :
+  Book.KFour.Balanced (Book.KOrbit.matrix a)
+Book.KLift.seventeen : Book.KLift.Witness 17
+Book.KTwo.value_18 : Book.KTwo.IsRamsey 18 69
+Book.KCross.balanced {V : Type} [Fintype V] {D X : V → V → ℤ} [DecidableEq V] (d : Book.BipSkew.Core D)
+  (h : Book.KCross.Companion X) : Book.KFour.Balanced (Book.KCross.array D X)
+Book.KLift.of_skew_symmetric {I J : Type} [Fintype I] [Fintype J] {S : I → I → ℤ} {H : J → J → ℤ}
+  (s : Book.BipSkew.Conference S) (h : Book.Barrier.Hadamard H) {q : ℕ} (si : Fintype.card I = q + 1)
+  (sj : Fintype.card J = q + 1) : Book.KLift.Witness q
+Book.KLift.of_amicable {q : ℕ} (a : Book.Amicable.Available (q + 1)) : Book.KLift.Witness q
+Book.KLift.skew_and_conference {I J : Type} [Fintype I] [Fintype J] {S : I → I → ℤ} {A : J → J → ℤ}
+  (s : Book.BipSkew.Conference S) (a : Book.Conference A) {q : ℕ} (si : Fintype.card I = q + 1)
+  (sj : 2 * (Fintype.card J + 1) = q + 1) (hj : 0 < Fintype.card J) : Book.KLift.Witness q
+Book.KLift.skew_and_paley {I : Type} [Fintype I] {S : I → I → ℤ} (s : Book.BipSkew.Conference S) (p e : ℕ)
+  (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 1) (si : Fintype.card I = 2 * (p ^ e + 1)) :
+  Book.KLift.Witness (2 * p ^ e + 1)
+Book.KLift.thirtyfive : Book.KLift.Witness 35
+Book.KLift.fiftyone : Book.KLift.Witness 51
+Book.KLift.seventyfive : Book.KLift.Witness 75
+Book.KTwo.value_36 : Book.KTwo.IsRamsey 36 141
+Book.KTwo.lower_52 (m : ℕ) : m < 205 → ¬Book.KTwo.Forces m 52
+Book.KTwo.value_76 : Book.KTwo.IsRamsey 76 301
+Book.KPropus.checked92 : Book.Barrier.Hadamard (Book.KPropus.mat Book.KPropus.words92)
+Book.KPropus.checked124 : Book.Barrier.Hadamard (Book.KPropus.mat Book.KPropus.words124)
+Book.KLift.ninetyone : Book.KLift.Witness 91
+Book.KLift.oneTwentyThree : Book.KLift.Witness 123
+Book.KTwo.lower_92 (m : ℕ) : m < 365 → ¬Book.KTwo.Forces m 92
+Book.KTwo.lower_124 (m : ℕ) : m < 493 → ¬Book.KTwo.Forces m 124
+Book.WalshShift.Balanced.multiply {a b : ℕ} (A : Book.WalshShift.Balanced a) (B : Book.WalshShift.Balanced b) :
+  Book.WalshShift.Balanced (a * b * 2)
+Book.WalshShift.Balanced.binary (k : ℕ) : Book.WalshShift.Balanced (2 ^ k)
+Book.WalshShift.triangle {a b c : ℕ} (A : Book.WalshShift.Balanced a) (B : Book.WalshShift.Balanced b)
+  (C : Book.WalshShift.Balanced c) (ha : a < b + c) (hb : b < a + c) (hc : c < a + b) :
+  have n := 13 + 16 * (a + b + c);
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ (∀ m < 4 * n - 3, ¬Book.KTwo.Forces m n) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.binary_paths (u v : ℕ) (hu : u ≤ v) :
+  have n := 13 + 16 * 2 ^ u + 32 * 2 ^ v;
+  Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ (∀ m < 4 * n - 3, ¬Book.KTwo.Forces m n) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.binary_paths_joint (k : ℕ) :
+  have n := 77 + 256 * 64 ^ k;
+  k < n ∧
+    n % 144 = 45 ∧
+      Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.WalshShift.Balanced.five : Book.WalshShift.Balanced 5
+Book.WalshShift.Balanced.thirteen : Book.WalshShift.Balanced 13
+Book.WalshShift.Balanced.extend {a b : ℕ} (A : Book.WalshShift.Balanced a) (B : Book.WalshShift.Balanced b) (k : ℕ) :
+  Book.WalshShift.Balanced (a * (2 * b) ^ k)
+Book.WalshShift.Balanced.golay (u v w : ℕ) : Book.WalshShift.Balanced (2 ^ u * 10 ^ v * 26 ^ w)
+Book.WalshShift.Kit.bipartite {G I X : Type} [AddCommGroup G] [Fintype G] [Fintype X] {i : G → I} {s : G → ℤ}
+  {m : G → G → G} {v : I → X → ℤ} (h : Book.WalshShift.Kit i s m v) {n : ℕ}
+  (card : Fintype.card G * Fintype.card X + 4 = 4 * n) (hn : 2 ≤ n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_269 : Book.Bip.IsRamsey 269 1073
+Book.triple_333 : Book.IsBookRamsey 331 333 1329 ∧ Book.KTwo.IsRamsey 333 1329 ∧ Book.Bip.IsRamsey 333 1329
+Book.triple_parity (B r : ℕ) (hr : r < 2) :
+  ∃ n,
+    B < n ∧
+      n % 2 = r ∧
+        Book.IsBookRamsey (n - 2) n (4 * n - 3) ∧ Book.KTwo.IsRamsey n (4 * n - 3) ∧ Book.Bip.IsRamsey n (4 * n - 3)
+Book.KLift.of_conference_mate {I J : Type} [Fintype I] [Fintype J] {D : I → I → ℤ} {X : J → J → ℤ}
+  (s : Book.Conference D) (h : Book.KPolarity.Mate X) {q : ℕ} (si : Fintype.card I = q) (sj : Fintype.card J = q) :
+  Book.KLift.Witness q
+Book.KLift.paley_mate {J : Type} [Fintype J] {X : J → J → ℤ} (h : Book.KPolarity.Mate X) (p e : ℕ) (hp : Nat.Prime p)
+  (he : e ≠ 0) (hq : p ^ e % 4 = 1) (sj : Fintype.card J = p ^ e) : Book.KLift.Witness (p ^ e)
+Book.KLift.fortyone : Book.KLift.Witness 41
+Book.KTwo.value_42 : Book.KTwo.IsRamsey 42 165
+Book.KReflect.of_words (q : ℕ) [NeZero (2 * q)] (s : Fin (2 * q)) (a b : ℕ) (h : Book.KReflect.Check Fin.val s a b) :
+  Book.KLift.Witness q
+Book.KLift.seventyseven : Book.KLift.Witness 77
+Book.KTwo.value_78 : Book.KTwo.IsRamsey 78 309
+Book.KLift.fiftythree : Book.KLift.Witness 53
+Book.KTwo.value_54 : Book.KTwo.IsRamsey 54 213
+Book.KTwist.balanced {G : Type} [AddCommGroup G] [Fintype G] {A B : G → ℤ} (t : Book.KTwist.Involution G)
+  (sa : ∀ (x : G), Book.Sign (A x)) (sb : ∀ (x : G), Book.Sign (B x)) (ra : ∀ (x : G), A (-t.r x) = A x)
+  (rb : ∀ (x : G), B (t.r x) = B x) (ha : ∑ x, A x = 0) (hb : ∑ x, B x = 0)
+  (bound : ∀ (d : G), d ≠ 0 → Book.Double.corr A B d ≤ 0) : Book.KFour.Balanced (Book.KTwist.mat t A B)
+Book.KTwist.gap_exact {G : Type} [AddCommGroup G] [Fintype G] {A B : G → ℤ} (t : Book.KTwist.Involution G)
+  (sa : ∀ (x : G), Book.Sign (A x)) (sb : ∀ (x : G), Book.Sign (B x)) (ra : ∀ (x : G), A (-t.r x) = A x)
+  (rb : ∀ (x : G), B (t.r x) = B x) (ha : ∑ x, A x = 2) (hb : ∑ x, B x = 2) (hd : ∀ (x : G), A (t.r x - x) = 1)
+  (bound : ∀ (d : G), d ≠ 0 → Book.Double.corr A B d ≤ 0) {n : ℕ} (hn : Fintype.card G + 2 = 2 * n) (h3 : 3 ≤ n)
+  (he : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.KTwist.of_product (q p r : ℕ) [NeZero p] [NeZero r] (a b : ℕ)
+  (h : Book.KTwist.Check Book.KTwist.reflect Book.EvenPair.index3 a b 0) (size : p * r = q) : Book.KLift.Witness q
+Book.KTwist.gap_product (n p r : ℕ) [NeZero p] [NeZero r] (a b : ℕ)
+  (h : Book.KTwist.Check Book.KTwist.reflect Book.EvenPair.index3 a b 2)
+  (diag : ∀ (x : Fin p × Fin r × Fin 2), Book.EvenPair.word a (Book.EvenPair.index3 (Book.KTwist.reflect.r x - x)) = 1)
+  (size : p * r + 1 = n) (h3 : 3 ≤ n) (he : n ≠ 6) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.value_64_66 : Book.IsBookRamsey 64 66 261
+Book.KLift.sixtyfive : Book.KLift.Witness 65
+Book.KTwo.lower_66 (m : ℕ) : m < 261 → ¬Book.KTwo.Forces m 66
+Book.Szekeres.skew_data (F : Type) [Field F] [Fintype F] [DecidableEq F] [Fintype (Book.Szekeres.G F)]
+  (hq : Fintype.card F % 4 = 3) :
+  2 * Fintype.card (Book.Szekeres.G F) + 1 = Fintype.card F ∧
+    (∀ (x : Book.Szekeres.G F), Book.Sign (Book.Szekeres.X x)) ∧
+      (∀ (x : Book.Szekeres.G F), Book.Sign (Book.Szekeres.Y x)) ∧
+        ∑ x, Book.Szekeres.X x = -1 ∧
+          ∑ x, Book.Szekeres.Y x = 1 ∧
+            (∀ (x : Book.Szekeres.G F), 0 ≤ Book.Szekeres.Y x + Book.Szekeres.Y (-x)) ∧
+              ∀ (t : Book.Szekeres.G F), t ≠ 0 → Book.Double.corr Book.Szekeres.X Book.Szekeres.Y t = -2
+Book.Bip.Interleave.normalized {G : Type} [Fintype G] [AddCommGroup G] [DecidableEq G] {U V : G → ℤ}
+  (s : ∀ (z : G), Book.Sign (U z)) (t : ∀ (z : G), Book.Sign (V z)) (su : ∑ z, U z = 1) (sv : ∑ z, V z = 1)
+  (e : U 0 = 1) (odd : ∀ (d : G), 0 ≤ V d + V (-d)) (lags : ∀ (d : G), d ≠ 0 → Book.Double.corr U V d = -2) {n : ℕ}
+  (size : Fintype.card G + 1 = n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.Interleave.from_pair {G : Type} [Fintype G] [AddCommGroup G] {X Y : G → ℤ} (s : ∀ (z : G), Book.Sign (X z))
+  (t : ∀ (z : G), Book.Sign (Y z)) (sx : ∑ z, X z = -1) (sy : ∑ z, Y z = 1) (odd : ∀ (d : G), 0 ≤ Y d + Y (-d))
+  (lags : ∀ (d : G), d ≠ 0 → Book.Double.corr X Y d = -2) {n : ℕ} (size : Fintype.card G + 1 = n) :
+  Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.half_field (F : Type) [Field F] [Fintype F] (hq : Fintype.card F % 4 = 3) {n : ℕ}
+  (hs : Fintype.card F + 1 = 2 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.half_prime_power (p e : ℕ) (hp : Nat.Prime p) (he : e ≠ 0) (hq : p ^ e % 4 = 3) {n : ℕ}
+  (hs : p ^ e + 1 = 2 * n) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Bip.value_142 : Book.Bip.IsRamsey 142 565
+Book.Bip.value_130 : Book.Bip.IsRamsey 130 517
+Book.GoodBlocks.checked148 : Book.BipSkew.Conference (Book.Wide.entry Book.GoodBlocks.words148)
+Book.Bip.value_148 : Book.Bip.IsRamsey 148 589
+Book.Bip.through_161 (n : ℕ) (lo : 2 ≤ n) (hi : n ≤ 161) : Book.Bip.IsRamsey n (4 * n - 3)
+Book.Propus.Twin.exact_value {V : Type} [Fintype V] [DecidableEq V] {W : V × Bool → V × Bool → ℤ} {w : ℤ}
+  (f : Book.Propus.Twin W w) (hw : 2 ≤ w) {n : ℕ} (size : Fintype.card V + 1 = n) (hn : 3 ≤ n) (he : n ≠ 6) :
+  Book.IsBookRamsey (n - 2) n (4 * n - 3)
+Book.Propus.Triple.orth {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {a c d : G → ℤ}
+  (h : Book.Propus.Triple a c d) (u v : (Bool × G) × Bool) :
+  Book.Amicable.gram (Book.Propus.weigh a c d) (Book.Propus.weigh a c d) u v =
+    if u = v then 4 * ↑(Fintype.card G) - 2 else 0
+Book.Propus.Triple.exact_value {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] {a c d : G → ℤ}
+  (h : Book.Propus.Triple a c d) (hp : 0 < Fintype.card G) :
+  Book.IsBookRamsey (2 * Fintype.card G - 1) (2 * Fintype.card G + 1) (8 * Fintype.card G + 1)
+Book.Propus.Case267.checked : Book.Propus.Triple Book.Propus.Case267.a Book.Propus.Case267.c Book.Propus.Case267.d
+Book.value_265_267 : Book.IsBookRamsey 265 267 1065
+Book.gap_two_odd_through_267 (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 267) (ho : Odd n) : Book.IsBookRamsey (n - 2) n (4 * n - 3)
+'Book.consecutive_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Double.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.W59.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_58_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.gap_two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.of_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.powers_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_25_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_33_35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_49_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_57_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.W103.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_102_103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.W183.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_182_183' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Quartic.even_exists_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Quartic.EvenChar.norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Quartic.EvenChar.real_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Quartic.from_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.quartic_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.quartic_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.arithmetic_102_103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.arithmetic_182_183' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_222_223' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_282_283' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_482_483' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_702_703' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_842_843' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_1122_1123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_1422_1423' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Double.gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.EvenPair.of_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_30_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_32_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_34_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_36_38' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_38_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_40_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_42_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_43_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_44_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_46_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_48_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_50_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_52_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_54_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_56_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_58_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_60_62' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.necessary_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.even_books' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.even_books_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.gap_two_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.gap_two_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Barrier.gap_two_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.tile_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.trivial_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Szekeres.legendre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Szekeres.of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Szekeres.of_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.szekeres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Six.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Six.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.gap_two_through_63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.gap_two_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Anticommuting.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Sixteen.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.sixteen_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.sixteen_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.sixteen_powers_of_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_67_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.ThirtyTwo.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.thirtytwo_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.thirtytwo_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_135_137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_231_233' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Ternary.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.Border.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.Border.mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.seventeen_mod' depends on axioms: [propext, Quot.sound]
+'Book.seventeen_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.seventeen_not_square' depends on axioms: [propext, Quot.sound]
+'Book.seventeen_no_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.of_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.design_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.design_even_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.design_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.design_32_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_94_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_188_190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_472_474' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Skew.Pattern.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.skew_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_87_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.Bounds.group_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.Bounds.conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.mod_three_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.hadamard_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.prime_power_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_474' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.joint_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.joint_even_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Compact.Frame.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.compact_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.odd_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.compact_43_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_139_141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_331_333' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Compact.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Compact.not_square' depends on axioms: [propext, Quot.sound]
+'Book.Compact.no_board' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Compact.no_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Compact.no_design' depends on axioms: [propext, Quot.sound]
+'Book.Amicable.of_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Amicable.Input.double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.amicable_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.amicable_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.amicable_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.amicable_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Reflected.Kernel.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.reflected_eight_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.double_odd_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_93_95' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_117_119' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_141_143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_157_159' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.mirror_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.mirror_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.odd_pair_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.odd_pair_prime_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_475_477' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.OddPair.sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.OddPair.no_prime_plus_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.OddPair.no_amicable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.OddPair.no_four_tile' depends on axioms: [propext, Quot.sound]
+'Book.Circle.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Orthogonal.align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Orthogonal.remove_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Orthogonal.two_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Board.Border.two_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.of_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.conference_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.upper_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.diagonal_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.nonsquare_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.not_two_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.nonsquare_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_139' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_1744' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.joint_powers_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KFour.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.four_prime_power_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.four_prime_power_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.four_powers_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Tile.of_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Tile.shape_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_joint_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_364_366' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_366' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_734_736' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_1858_1860' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_1860' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.plane_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_272_274' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.plane_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.plane_joint_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.plane_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_454_456' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_456' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_6016_6018' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_6018' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.exact_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.exact_of_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_190' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Limited.mass_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Limited.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.unbalanced_at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.four_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Wide.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Mathon.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_91_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Ridge153.conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_153_155' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_305_307' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Verma85.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_171_173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_183_185' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Ridge185.conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_185_187' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_369_371' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.five_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.five_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.five_joint_odd_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_152_154' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_916_918' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_918' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Walsh.Kit.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Walsh.Case189.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_187_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Kit.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Case269.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_267_269' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_269' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Ridge117.conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_235_237' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_233_235' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.BipSix.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.six_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Transfer.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Transfer.symmetric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Transfer.books_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Transfer.three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.cut_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.of_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.of_prime_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.of_upper_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.BipEight.prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.eight_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.odd_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.amicable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.Witness.pow_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.skew_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.tensor_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.pow_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.twice_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.twice_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.dyadic_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.dyadic_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.all_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.skew_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.of_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.of_amicable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.twice_skew_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.dyadic_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Wide.verify_skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.BipEight.Sides.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.from_conference_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Gritsenko.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_86' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.gap_two_odd_through_265' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Walsh.Kit.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_189' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Tile.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_bipartite_host' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.tile_bipartite_pp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_366' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_366' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.through_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.TwentyFour.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.twentyfour_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.twentyfour_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_245_247' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Pair.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Pair.of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_134' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_146' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.through_129' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KOrbit.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.seventeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KCross.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.of_skew_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.of_amicable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.skew_and_conference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.skew_and_paley' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.thirtyfive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.fiftyone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.seventyfive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_36' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KPropus.checked92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KPropus.checked124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.ninetyone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.oneTwentyThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_92' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_124' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.multiply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.binary_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.binary_paths_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Balanced.golay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.WalshShift.Kit.bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_269' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_333' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.triple_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.of_conference_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.paley_mate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.fortyone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KReflect.of_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.seventyseven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.fiftythree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.value_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwist.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwist.gap_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwist.of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwist.gap_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_64_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KLift.sixtyfive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.lower_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Szekeres.skew_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Interleave.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.Interleave.from_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.half_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.half_prime_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_142' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_130' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.GoodBlocks.checked148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.value_148' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Bip.through_161' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Propus.Twin.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Propus.Triple.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Propus.Triple.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.Propus.Case267.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.value_265_267' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.gap_two_odd_through_267' depends on axioms: [propext, Classical.choice, Quot.sound]

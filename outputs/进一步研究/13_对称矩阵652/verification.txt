@@ -1,0 +1,47 @@
+Lean 4.36.0 on x86_64-w64-windows-gnu
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+All commands used a local dependency cache.
+
+Symmetric652.lean SHA-256 f4257abd5252ddf71145b6d96ac148818cd13a07d89d1b48bed976ada8610346
+lean -j1 -DwarningAsError=true -o Symmetric652.olean Symmetric652.lean
+Book.Symmetric.order_652 : ∃ A, A.IsSymm ∧ A.IsHadamard
+'Book.Symmetric.order_652' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+leanchecker -v Symmetric652
+replaying Symmetric652
+leanchecker exit status 0
+
+Ordinary652.lean SHA-256 f6ff06d9790d2dbb2a4392abfed3a27378c5ddd7787278afd90c39f6c04e6d7b
+lean -j1 -DwarningAsError=true -o Ordinary652.olean Ordinary652.lean
+Book.KTwo.Contains {V : Type} (c : V → V → Bool) (t : Bool) (k : ℕ) : Prop
+Book.KTwo.Offset.Forces (N a b : ℕ) : Prop
+Book.KTwo.Offset.IsRamsey (a b N : ℕ) : Prop
+Book.KTwo.Offset.adjacent_upper {k : ℕ} (hk : 1 ≤ k) : Book.KTwo.Offset.Forces (4 * k) k (k + 1)
+Book.KTwo.Offset.of_hadamard {V : Type} [Fintype V] {k : ℕ} {H : V → V → ℤ} (h : Book.Barrier.Hadamard H)
+  (hc : Fintype.card V = 4 * k) (hk : 1 ≤ k) : Book.KTwo.Offset.IsRamsey k (k + 1) (4 * k)
+Book.KTwo.Offset.value_163_164 : Book.KTwo.Offset.IsRamsey 163 164 652
+'Book.KTwo.Offset.odd_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.Offset.of_hadamard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Book.KTwo.Offset.value_163_164' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+leanchecker -v Ordinary652
+replaying Ordinary652
+leanchecker exit status 0
+
+Rows652.lean SHA-256 e64862d89948d94c7384a5198bc0e538b07bf7054d6ee883933ca48e7e68d5df
+lean -j1 -DwarningAsError=true -o Rows652.olean Rows652.lean
+Book.Rows652.order_652 : ∃ A, A.IsSymm ∧ A.IsHadamard
+'Book.Rows652.order_652' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean exit status 0
+leanchecker -v Rows652
+replaying Rows652
+leanchecker exit status 0
+order 652 symmetric trace 0
+Hamming distance between distinct rows -> unordered pairs {326: 212226}
+H * H^T = 652 I
+The ternary data, block signs and all packed rows agree with both Lean files.
+red common neighbours -> unordered pairs {160: 26325, 161: 52650, 162: 132600}
+blue common neighbours -> unordered pairs {161: 26325, 162: 53300, 163: 131950}
+H652.txt SHA-256 (ASCII, LF) 0574308fb08c3607e72105114b5026e9bbeb8bd00843fcc1a5cc249152878e7e
+Red651.txt SHA-256 (ASCII, LF) 4505fa32f97bf80a253365a900fa5588eeb36ff99bbdff198b86fe1a52d291c3
+Certified lower bound for ordinary R(K_{2,163}, K_{2,164}): 652
